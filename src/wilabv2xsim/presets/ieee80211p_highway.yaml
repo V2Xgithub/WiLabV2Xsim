@@ -1,0 +1,12 @@
+# IEEE 802.11p (10 MHz, MCS 2) on a 3GPP highway, periodic 300-byte packets
+simulation: {duration_s: 10, warmup_s: 1, seed: 1}
+scenario: {type: highway, road_length_m: 2000, lanes_per_direction: 3, density_per_km: 100, speed_kmh: 70, speed_std_kmh: 7}
+traffic:
+  interval: {type: periodic, period_s: 0.1}
+  size: {type: fixed, bytes: 300}
+channel:
+  path_loss: {model: 3gpp_highway}
+  shadowing_std_db: 3
+technology:
+  type: ieee80211p
+  mcs: 2

@@ -1,0 +1,24 @@
+# MATLAB regression scenario (benchmark_test_runner): sb_ds, 450 B every 100 ms, 400 vehicles on 8 km; the MATLAB values where they differ from EN 303 798 (threshold, DMRS)
+simulation: {duration_s: 6, warmup_s: 0, seed: 10}
+scenario: {type: highway, road_length_m: 8000, lanes_per_direction: 3, lane_width_m: 4, density_per_km: 50, speed_kmh: 110, speed_std_kmh: 11, wrap_around: false}
+traffic:
+  interval: {type: periodic, period_s: 0.1}
+  size: {type: fixed, bytes: 450}
+  delay_budget_s: 0.1
+channel:
+  path_loss: {model: single_slope, l0_db: 47.86, beta: 2.2}
+  shadowing_std_db: 3
+  decorrelation_m: 25
+technology:
+  type: nr_sidelink
+  scheduling: sb_ds
+  bandwidth_mhz: 20
+  scs_khz: 30
+  sl_subchannel_size: 10
+  mcs: 12
+  rri_ms: 100
+  sl_thres_rsrp_dbm: -126
+  sl_pssch_dmrs_time_pattern_list: [4]
+  power_mode: fixed_total
+  shrink_policy: pad
+metrics: {max_distance_m: 1000, prr_bin_m: 10}

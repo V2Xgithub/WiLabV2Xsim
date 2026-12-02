@@ -1,0 +1,62 @@
+{
+  "ieee80211p_highway": {
+    "digest": "7fd0afd379effc5cf4f0872dc5e9f7cf1be1dc93b3dcc8f9dd74db19d64d9289",
+    "summary": {
+      "generated": 3006,
+      "transmissions": 3002,
+      "received": 420098,
+      "intended": 544432,
+      "paoi_samples": 73392
+    }
+  },
+  "nr_sbds_highway": {
+    "digest": "8749bd872ff64c27424208786b4f0ced62da5aa6e9037f6425183dc0375a3934",
+    "summary": {
+      "generated": 1492,
+      "transmissions": 1198,
+      "received": 81170,
+      "intended": 129585,
+      "paoi_samples": 14280
+    }
+  },
+  "nr_sbsps_highway": {
+    "digest": "b78bca2e96abf643d2e7b3b977eca08992803c0bb8bcb9a8264b190adec18875",
+    "summary": {
+      "generated": 3006,
+      "transmissions": 2905,
+      "received": 336176,
+      "intended": 525328,
+      "paoi_samples": 71928
+    }
+  },
+  "validation_aloha": {
+    "digest": "de525fb609a17637d54934e6eba6cc9d1b6bcb0f5ae204778d4dd8b9c66a7ca7",
+    "summary": {
+      "generated": 1496,
+      "transmissions": 1443,
+      "received": 79398,
+      "intended": 130383,
+      "paoi_samples": 73854
+    }
+  },
+  "wilab_benchmark_ds": {
+    "digest": "a59e16cb27daa2bf270a03529f2dfc7c3dde4338c6ba8034de6a71c440aff0eb",
+    "summary": {
+      "generated": 6182,
+      "transmissions": 5968,
+      "received": 231305,
+      "intended": 502229,
+      "paoi_samples": 68130
+    }
+  },
+  "wilab_benchmark_sps": {
+    "digest": "29abf67ad009ff00a868ba98070d6ef5be7bb0da3fb0ad437f17766e9c7c093c",
+    "summary": {
+      "generated": 6182,
+      "transmissions": 5972,
+      "received": 335204,
+      "intended": 502650,
+      "paoi_samples": 76904
+    }
+  }
+}

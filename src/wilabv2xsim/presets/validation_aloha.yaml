@@ -1,0 +1,15 @@
+# Validation: SB-DS, one transmission, co-located fixed nodes, one subchannel = slotted ALOHA
+simulation: {duration_s: 20, warmup_s: 1, seed: 1}
+scenario: {type: fixed, n_nodes: 100}
+traffic:
+  interval: {type: periodic, period_s: 0.1}
+  size: {type: fixed, bytes: 300}
+channel:
+  path_loss: {model: constant, loss_db: 80}
+  shadowing_std_db: 0
+technology:
+  type: nr_sidelink
+  scheduling: sb_ds
+  mcs: 7
+  sl_subchannel_size: 50
+  t2_ms: 100

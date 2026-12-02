@@ -1,0 +1,5 @@
+<routes>
+  <vType id="car" length="4.5" maxSpeed="33.3" speedFactor="1" speedDev="0.1"/>
+  <flow id="toEast" type="car" from="east" to="east" begin="0" end="30" period="2.5" departLane="random" departSpeed="max"/>
+  <flow id="toWest" type="car" from="west" to="west" begin="0" end="30" period="3" departLane="random" departSpeed="max"/>
+</routes>

@@ -1,0 +1,47 @@
+cff-version: 1.2.0
+message: >-
+  If you use WiLabV2Xsim in published work, please cite the paper below and
+  name the version and the implementation you used, for example
+  "WiLabV2Xsim 7.0 (Python)".
+title: WiLabV2Xsim (Python)
+abstract: >-
+  Open-source system-level simulator of V2X networks: IEEE 802.11p/ITS-G5
+  and 5G NR sidelink Mode 2 (SB-SPS and SB-DS). This is the Python version,
+  the official one from release 7.0.
+type: software
+authors:
+  - given-names: Vittorio
+    family-names: Todisco
+    affiliation: University of Bologna
+license: GPL-3.0-only
+repository-code: "https://github.com/V2Xgithub/WiLabV2Xsim"
+keywords:
+  - V2X
+  - sidelink
+  - NR-V2X
+  - IEEE 802.11p
+  - simulator
+  - Mode 2
+version: 7.0.0b1
+preferred-citation:
+  type: article
+  title: "Performance Analysis of Sidelink 5G-V2X Mode 2 Through an Open-Source Simulator"
+  authors:
+    - given-names: Vittorio
+      family-names: Todisco
+    - given-names: Stefania
+      family-names: Bartoletti
+    - given-names: Claudia
+      family-names: Campolo
+    - given-names: Antonella
+      family-names: Molinaro
+    - given-names: Antoine O.
+      family-names: Berthet
+    - given-names: Alessandro
+      family-names: Bazzi
+  journal: IEEE Access
+  volume: 9
+  start: 145648
+  end: 145661
+  year: 2021
+  doi: 10.1109/ACCESS.2021.3121151

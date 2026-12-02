@@ -1,0 +1,37 @@
+name: Bug report (Python)
+description: Something in WiLabV2Xsim does not work or gives a wrong result.
+labels: ["python", "bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you ran, what you expected, what you got.
+    validations:
+      required: true
+  - type: textarea
+    id: command
+    attributes:
+      label: Command or Python call
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: config
+    attributes:
+      label: Configuration
+      description: The config.yaml of the run folder, or your YAML file.
+      render: yaml
+  - type: textarea
+    id: manifest
+    attributes:
+      label: Manifest
+      description: The manifest.json of the run folder, if the run finished (it records version, seed and diagnostics).
+      render: json
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Output of `python -c "import wilabv2xsim; print(wilabv2xsim.__version__)"`, Python version and operating system.
+    validations:
+      required: true

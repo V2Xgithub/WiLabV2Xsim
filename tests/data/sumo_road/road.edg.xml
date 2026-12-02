@@ -1,0 +1,4 @@
+<edges>
+  <edge id="east" from="W" to="E" numLanes="2" speed="33.3"/>
+  <edge id="west" from="E" to="W" numLanes="2" speed="33.3"/>
+</edges>

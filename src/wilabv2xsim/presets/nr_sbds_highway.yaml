@@ -1,0 +1,16 @@
+# NR sidelink SB-DS on a 3GPP highway, aperiodic traffic with variable size 200..1000 B (TR 37.885 style)
+simulation: {duration_s: 10, warmup_s: 1, seed: 1}
+scenario: {type: highway, road_length_m: 2000, lanes_per_direction: 3, density_per_km: 50, speed_kmh: 70, speed_std_kmh: 7}
+traffic:
+  interval: {type: aperiodic, min_interval_s: 0.05, mean_extra_s: 0.05}
+  size: {type: uniform_steps, min_bytes: 200, max_bytes: 1000, step_bytes: 200}
+  delay_budget_s: 0.1
+channel:
+  path_loss: {model: 3gpp_highway}
+  shadowing_std_db: 3
+technology:
+  type: nr_sidelink
+  scheduling: sb_ds
+  bandwidth_mhz: 20
+  scs_khz: 30
+  mcs: 11

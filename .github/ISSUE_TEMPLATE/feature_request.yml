@@ -1,0 +1,24 @@
+name: Feature or model request (Python)
+description: A model, a metric or an option that WiLabV2Xsim lacks.
+labels: ["python", "enhancement"]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What you need and why
+      description: The study you want to run, and what is missing for it.
+    validations:
+      required: true
+  - type: textarea
+    id: reference
+    attributes:
+      label: Reference
+      description: The 3GPP, ETSI or IEEE clause, or the paper, that defines the model.
+  - type: dropdown
+    id: help
+    attributes:
+      label: Would you like to contribute it?
+      options:
+        - "Yes, I can open a pull request"
+        - "I can help test it"
+        - "No"
