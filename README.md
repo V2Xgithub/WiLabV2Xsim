@@ -12,8 +12,9 @@ and is kept for parity and backward compatibility as long as it is useful.
 The Python version is a reimplementation, not a wrapper: it neither calls
 nor needs MATLAB. Porting the models found problems, now corrected, and points where
 the MATLAB code departed from the 3GPP and IEEE specifications, now aligned
-with them. The changes are listed in the [changelog](CHANGELOG.md); the
-wiki page
+with them. The changes are listed in the
+[changelog](https://github.com/V2Xgithub/WiLabV2Xsim/blob/Python-version/CHANGELOG.md);
+the wiki page
 [Versions and porting](https://github.com/V2Xgithub/WiLabV2Xsim/wiki/Versions-and-porting)
 explains how the two versions relate.
 
@@ -55,7 +56,8 @@ prr = result.prr()          # dict of numpy arrays: distance_m, prr, received, t
 A configuration is one YAML file; anything you do not write keeps its
 default. Unknown or misspelled parameters are errors, with the closest valid
 names. The full list of parameters, with types, ranges and descriptions, is
-[`src/wilabv2xsim/config.py`](src/wilabv2xsim/config.py), and the
+[`src/wilabv2xsim/config.py`](https://github.com/V2Xgithub/WiLabV2Xsim/blob/Python-version/src/wilabv2xsim/config.py),
+and the
 [parameter reference](https://github.com/V2Xgithub/WiLabV2Xsim/wiki/Parameter-reference)
 of the wiki.
 
@@ -73,7 +75,8 @@ consequence and a hint, in the terminal and in the manifest. `--strict` turns th
 The [wiki](https://github.com/V2Xgithub/WiLabV2Xsim/wiki) explains how to
 configure and run WiLabV2Xsim, what each model does and why, how to read the
 results and how far to trust them, with examples. Its pages, except the
-five under **MATLAB version**, are written in [`docs/wiki/`](docs/wiki).
+five under **MATLAB version**, are written in
+[`docs/wiki/`](https://github.com/V2Xgithub/WiLabV2Xsim/tree/Python-version/docs/wiki).
 
 ## What is inside
 
@@ -111,14 +114,15 @@ will be published, so that anyone can repeat it.
 LTE-V2X and the coexistence of technologies, congestion control (CBR and
 CR), pre-emption and priorities, HARQ feedback, traffic traces, PER/BLER
 curves, urban scenarios. Contributions are welcome: see
-[CONTRIBUTING.md](CONTRIBUTING.md).
+[CONTRIBUTING.md](https://github.com/V2Xgithub/WiLabV2Xsim/blob/Python-version/CONTRIBUTING.md).
 
 ## How to cite
 
 If you use WiLabV2Xsim in published work, please cite the paper below and
 name the version and the implementation you used, for example "WiLabV2Xsim
-7.0 (Python)" (see [CITATION.cff](CITATION.cff); GitHub shows it under "Cite
-this repository"):
+7.0 (Python)" (see
+[CITATION.cff](https://github.com/V2Xgithub/WiLabV2Xsim/blob/Python-version/CITATION.cff);
+GitHub shows it under "Cite this repository"):
 
 > V. Todisco, S. Bartoletti, C. Campolo, A. Molinaro, A. O. Berthet and
 > A. Bazzi, "Performance Analysis of Sidelink 5G-V2X Mode 2 Through an
@@ -127,5 +131,7 @@ this repository"):
 
 ## Licence
 
-GPL-3.0-only (see [LICENSE](LICENSE)). Models and parts of the code are
-ported from the MATLAB version of WiLabV2Xsim, distributed under GPL-3.0.
+GPL-3.0-only (see
+[LICENSE](https://github.com/V2Xgithub/WiLabV2Xsim/blob/Python-version/LICENSE)).
+Models and parts of the code are ported from the MATLAB version of
+WiLabV2Xsim, distributed under GPL-3.0.
