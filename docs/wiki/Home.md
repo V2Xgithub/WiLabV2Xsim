@@ -27,8 +27,7 @@ is going.
 ## WiLabV2Xsim in one minute
 
 ```bash
-git clone https://github.com/V2Xgithub/WiLabV2Xsim.git && cd WiLabV2Xsim
-pip install -e ".[dev]"                  # better in a virtual environment: see Getting started
+pip install wilabv2xsim                  # better in a virtual environment: see Getting started
 wilabv2xsim run nr_sbsps_highway         # NR SB-SPS on a 2 km highway, 10 s simulated
 ```
 
@@ -40,6 +39,7 @@ files. [Getting started](Getting-started) goes through it step by step.
 
 | I want to... | Page |
 |---|---|
+| learn the mechanisms with lessons that run in the browser, or try the simulator with nothing to install | the [site](https://v2xgithub.github.io/WiLabV2Xsim/) |
 | install and run a first simulation | [Getting started](Getting-started) |
 | see what a small study looks like | [Examples](Examples) |
 | change the scenario, the traffic or the technology | [Configuration](Configuration), [Parameter reference](Parameter-reference) |

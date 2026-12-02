@@ -27,7 +27,7 @@ explains how the two versions relate.
 Python 3.11 or later.
 
 ```bash
-pip install wilabv2xsim          # once released on PyPI
+pip install wilabv2xsim          # the latest release, from PyPI
 pip install -e ".[dev]"         # from a clone, with pytest, scipy and matplotlib
 ```
 
@@ -77,6 +77,11 @@ configure and run WiLabV2Xsim, what each model does and why, how to read the
 results and how far to trust them, with examples. Its pages, except the
 five under **MATLAB version**, are written in
 [`docs/wiki/`](https://github.com/V2Xgithub/WiLabV2Xsim/tree/Python-version/docs/wiki).
+
+The [site](https://v2xgithub.github.io/WiLabV2Xsim/) teaches the mechanisms in five short
+lessons with small models that run in the page, shows the results of the
+presets and of the validation, and runs the simulator in the browser, with
+nothing to install.
 
 ## What is inside
 

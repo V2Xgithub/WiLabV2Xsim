@@ -6,6 +6,13 @@ The Python version of WiLabV2Xsim needs Python 3.11 or later. It depends on nump
 PyYAML, which `pip` installs.
 
 ```bash
+pip install wilabv2xsim          # the latest release, from PyPI
+```
+
+That is enough to run the simulator. To change the code or run its tests,
+install it from a clone instead:
+
+```bash
 git clone https://github.com/V2Xgithub/WiLabV2Xsim.git
 cd WiLabV2Xsim
 python3 -m venv .venv            # a virtual environment for the simulator
@@ -13,8 +20,7 @@ source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -e ".[dev]"          # the simulator, plus pytest, scipy and matplotlib
 ```
 
-Once WiLabV2Xsim is on PyPI, `pip install wilabv2xsim` is enough. From a
-clone, `pytest` checks the installation (a few minutes).
+From a clone, `pytest` checks the installation (a few minutes).
 
 ## A first run
 
