@@ -9,7 +9,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and the project uses [semantic versioning](https://semver.org/); the beta
 releases before 7.0 may still change the interfaces.
 
-## [Unreleased]
+## [7.0.0b1] - 2026-12-02
 
 ### Added
 

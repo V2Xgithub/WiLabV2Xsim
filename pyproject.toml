@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "wilabv2xsim"
-version = "7.0.0b1.dev0"
+version = "7.0.0b1"
 description = "WiLabV2Xsim is an open-source system-level simulator of V2X networks: IEEE 802.11p/ITS-G5 and 5G NR sidelink Mode 2 (sensing-based semi-persistent and dynamic scheduling), with variable packet sizes and analytical validation. This is its Python version, the official one from release 7.0; the MATLAB version is kept for parity and backward compatibility."
 readme = "README.md"
 license = "GPL-3.0-only"
