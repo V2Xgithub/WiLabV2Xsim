@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- head:start -->
+<script>try{var t=localStorage.getItem("wilabv2xsim-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 22 22%22%3E%3Cstyle%3E.f{fill:%23eceae4}.t{fill:%235a90d6}.o{fill:%23173c6e}.c{fill:%23c02222}%40media (prefers-color-scheme:dark){.f{fill:%232a2a28}.t{fill:%233369ab}.o{fill:%23b0d1f8}.c{fill:%23e67373}}%3C/style%3E%3Crect class=%22f%22 x=%221%22 y=%221%22 width=%226%22 height=%226%22 rx=%221.5%22/%3E%3Crect class=%22t%22 x=%228%22 y=%221%22 width=%226%22 height=%226%22 rx=%221.5%22/%3E%3Crect class=%22f%22 x=%2215%22 y=%221%22 width=%226%22 height=%226%22 rx=%221.5%22/%3E%3Crect class=%22o%22 x=%221%22 y=%228%22 width=%226%22 height=%226%22 rx=%221.5%22/%3E%3Crect class=%22t%22 x=%228%22 y=%228%22 width=%226%22 height=%226%22 rx=%221.5%22/%3E%3Crect class=%22c%22 x=%2215%22 y=%228%22 width=%226%22 height=%226%22 rx=%221.5%22/%3E%3Crect class=%22o%22 x=%221%22 y=%2215%22 width=%226%22 height=%226%22 rx=%221.5%22/%3E%3Crect class=%22f%22 x=%228%22 y=%2215%22 width=%226%22 height=%226%22 rx=%221.5%22/%3E%3Crect class=%22c%22 x=%2215%22 y=%2215%22 width=%226%22 height=%226%22 rx=%221.5%22/%3E%3C/svg%3E">
+<meta name="theme-color" content="#f9f9f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d0d0d" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://v2xgithub.github.io/WiLabV2Xsim/learn/resource-grid.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="WiLabV2Xsim">
+<meta property="og:title" content="The resource grid of the NR sidelink">
+<meta property="og:description" content="Subcarriers, resource blocks, slots and subchannels of the NR sidelink, and what one resource carries besides the data: AGC and guard symbols, PSCCH, PSSCH, DMRS and the transport block.">
+<meta property="og:url" content="https://v2xgithub.github.io/WiLabV2Xsim/learn/resource-grid.html">
+<meta property="og:image" content="https://v2xgithub.github.io/WiLabV2Xsim/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The grid logo of WiLabV2Xsim and its name">
+<meta name="twitter:card" content="summary_large_image">
+<!-- head:end -->
+<title>The resource grid of the NR sidelink · WiLabV2Xsim</title>
+<meta name="description" content="Subcarriers, resource blocks, slots and subchannels of the NR sidelink, and what one resource carries besides the data: AGC and guard symbols, PSCCH, PSSCH, DMRS and the transport block.">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/lesson.css">
+<script type="module" src="../assets/site.js"></script>
+<style>
+  .bg { max-width: 720px; }
+  .bg h2 { font-size: 1.25rem; font-weight: 600; margin: 2em 0 0.5em; }
+  .bg p, .bg li { line-height: 1.6; }
+  .bg p { margin: 0 0 0.8em; }
+  .bg ul { padding-left: 1.3em; margin: 0 0 0.8em; }
+  .bg li + li { margin-top: 0.35em; }
+  .bg p.note { font-size: 0.9rem; color: var(--text-secondary); }
+  .bg p.note b { color: var(--text-primary); font-weight: 600; }
+  .bg code { background: none; padding: 0; font-size: 0.86em; }
+  .bg figure.panel { margin: 1.4em 0 1.6em; }
+  @media (min-width: 800px) { .bg figure.panel { margin-inline: -19px; } }
+  .bg figcaption { font-size: 0.8rem; line-height: 1.5; color: var(--text-secondary); margin-top: 10px; }
+  .bg figcaption b { color: var(--text-primary); font-weight: 600; }
+  .fig-controls { display: flex; flex-wrap: wrap; gap: 10px 26px; margin: 0 0 12px; }
+  .grid-svg svg, .slot-svg { display: block; width: 100%; height: auto; }
+  .slot-svg { max-width: 480px; }
+  .bg svg text { font-family: var(--font); font-size: 11px; fill: var(--text-primary); }
+  @media (max-width: 520px) { .bg .slot-svg text { font-size: 13px; } }
+  .bg svg .t-muted { fill: var(--text-muted); }
+  .bg svg .t-strong { font-weight: 600; }
+  .bg svg .t-inv { fill: var(--page); font-weight: 600; }
+  .bg svg .chan { fill: none; stroke: var(--axis); stroke-width: 1; }
+  .bg svg .free, .bg svg .pssch { fill: var(--cell-free); }
+  .bg svg .pkt, .bg svg .pscch { fill: var(--cell-own); }
+  .bg svg .agc { fill: var(--axis); }
+  .bg svg .unused { fill: url(#hatch); }
+  .bg svg .hatch-line { stroke: var(--text-muted); stroke-width: 1; }
+  .bg svg .guard { fill: none; stroke: var(--text-muted); stroke-width: 1; stroke-dasharray: 3 2; }
+  .bg svg .tick { stroke: var(--axis); stroke-width: 1; }
+  .bg svg .lead { stroke: var(--text-muted); stroke-width: 0.75; fill: none; }
+  .bg svg .re-line { stroke: var(--surface-1); stroke-width: 0.75; }
+  .bg svg .sc-line { stroke: var(--text-secondary); stroke-width: 1; }
+  .swatch.free { background: var(--cell-free); outline: 1px solid var(--axis); outline-offset: -1px; }
+  .swatch.pkt { background: var(--cell-own); }
+  .swatch.unused { background: repeating-linear-gradient(-45deg, var(--text-muted) 0 1px, transparent 1px 4px); }
+  .swatch.guard-band { background: transparent; outline: 1px dashed var(--axis); outline-offset: -1px; }
+  .bg .lab-counts-3 tbody td { padding-left: 1em; }
+  @media (max-width: 520px) {                      /* on a phone the three columns wrap instead of widening the page */
+    .bg .lab-counts-3 { font-size: 0.85rem; }
+    .bg .lab-counts-3 tbody td { padding-left: 0.7em; }
+    .bg .lab-counts-3 thead th { white-space: nowrap; }
+  }
+  .lab-counts-3 thead th.sel, .lab-counts-3 td.sel { font-weight: 600; }
+  .bg .lab-counts .total > * { border-top: 0.75px solid var(--text-primary); }
+  .grid-note { font-size: 0.85rem; line-height: 1.5; margin: 10px 0 0; }
+</style>
+</head>
+<body>
+<!-- header:start -->
+<header class="site-header">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="inner">
+    <a class="brand" href="../">
+      <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true">
+        <rect x="1" y="1" width="6" height="6" rx="1.5" fill="var(--cell-free)"/><rect x="8" y="1" width="6" height="6" rx="1.5" fill="var(--cell-tx)"/><rect x="15" y="1" width="6" height="6" rx="1.5" fill="var(--cell-free)"/>
+        <rect x="1" y="8" width="6" height="6" rx="1.5" fill="var(--cell-own)"/><rect x="8" y="8" width="6" height="6" rx="1.5" fill="var(--cell-tx)"/><rect x="15" y="8" width="6" height="6" rx="1.5" fill="var(--cell-collision)"/>
+        <rect x="1" y="15" width="6" height="6" rx="1.5" fill="var(--cell-own)"/><rect x="8" y="15" width="6" height="6" rx="1.5" fill="var(--cell-free)"/><rect x="15" y="15" width="6" height="6" rx="1.5" fill="var(--cell-collision)"/>
+      </svg>
+      <span>WiLabV2Xsim</span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../learn/" aria-current="true">Learn</a>
+      <a href="../results/presets.html">Results</a>
+      <a href="../tools/try.html">Try it</a>
+      <a class="optional" href="https://github.com/V2Xgithub/WiLabV2Xsim/wiki">Wiki</a>
+      <a class="optional" href="https://github.com/V2Xgithub/WiLabV2Xsim">GitHub</a>
+      <button class="theme-toggle" type="button" aria-label="Theme: follows the system" title="Theme: follows the system">
+        <svg class="i-auto" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg>
+        <svg class="i-light" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3 3l1.4 1.4M11.6 11.6L13 13M3 13l1.4-1.4M11.6 4.4L13 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <svg class="i-dark" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 10.2A6 6 0 0 1 5.8 2.5a6 6 0 1 0 7.7 7.7z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+<!-- header:end -->
+<main id="main" class="lesson-sober">
+  <!-- noscript:start -->
+  <noscript><p class="callout notice">JavaScript is turned off in this browser: the buttons above the figures do not change them, and the terms do not open their definitions. The text and the figures read without it.</p></noscript>
+  <!-- noscript:end -->
+  <div class="bg">
+    <div class="eyebrow"><a href="./">Learn</a> · Background</div>
+    <h1>The resource grid of the NR sidelink</h1>
+    <div class="lesson-meta"><span>About 5 minutes</span><span>TS 38.211, TS 38.214, TS 38.331</span><span>Background for <a href="sharing-the-channel.html">lessons 1</a> and <a href="choosing-a-resource.html">2</a></span></div>
+
+    <p class="overview">On the NR sidelink a vehicle transmits on a <dfn data-term="resource">resource</dfn>: one
+      <dfn data-term="slot">slot</dfn> in time and one or more adjacent <dfn data-term="subchannel">subchannels</dfn> in
+      frequency. This page builds that unit from subcarriers and resource blocks, and counts what a resource carries
+      besides the data. The lessons are written in these units; the numbers are those of WiLabV2Xsim, whose default
+      channel is 20&nbsp;MHz wide at 30&nbsp;kHz.</p>
+
+    <h2 id="blocks">Subcarriers, resource blocks and slots</h2>
+    <p>NR transmits with OFDM: the channel is divided into subcarriers, and time into OFDM symbols. The subcarrier
+      spacing is 15·2<sup><i>μ</i></sup>&nbsp;kHz, where <i>μ</i> is the <dfn data-term="numerology">numerology</dfn>
+      (TS&nbsp;38.211 Sec.&nbsp;4.2, and 8.2.2 for the sidelink). Twelve adjacent subcarriers form a
+      <dfn data-term="resource-block">resource block</dfn> (Sec.&nbsp;4.4.4.1), and 14 symbols, with the normal
+      cyclic prefix, form a slot (Sec.&nbsp;4.3.2). One subcarrier during one symbol is a resource element, the unit in which the standard counts
+      what a transmission carries.</p>
+    <p>Doubling the spacing halves the symbols: the resource blocks become twice as wide and the slots half as long,
+      1&nbsp;ms at 15&nbsp;kHz, 0.5&nbsp;ms at 30&nbsp;kHz and 0.25&nbsp;ms at 60&nbsp;kHz. How many resource blocks fit
+      in a channel is fixed by TS&nbsp;38.101-1 (Table&nbsp;5.3.2-1); the rest of the band is a guard at its edges. So a
+      channel holds about the same number of resource blocks per millisecond at every spacing: in 20&nbsp;MHz, 106 at
+      15&nbsp;kHz, 2&nbsp;×&nbsp;51 at 30&nbsp;kHz and 4&nbsp;×&nbsp;24 at 60&nbsp;kHz.</p>
+
+    <figure class="panel" id="fig-grid" aria-labelledby="fig-grid-cap">
+      <div class="fig-controls">
+        <div class="control"><span class="label" id="lbl-scs">Subcarrier spacing</span>
+          <div class="segmented" role="group" aria-labelledby="lbl-scs" data-key="scs">
+            <button type="button" data-value="15">15 kHz</button><button type="button" data-value="30" aria-pressed="true">30 kHz</button><button type="button" data-value="60">60 kHz</button>
+          </div></div>
+        <div class="control"><span class="label" id="lbl-bw">Channel</span>
+          <div class="segmented" role="group" aria-labelledby="lbl-bw" data-key="bw">
+            <button type="button" data-value="10">10 MHz</button><button type="button" data-value="20" aria-pressed="true">20 MHz</button><button type="button" data-value="40">40 MHz</button>
+          </div></div>
+      </div>
+      <div class="grid-svg" id="grid-svg"></div>
+      <ul class="legend" aria-label="Legend of Figure 1">
+        <li><span class="swatch free" aria-hidden="true"></span>one slot of one subchannel</li>
+        <li id="legend-pkt"><span class="swatch pkt" aria-hidden="true"></span>a 300-byte packet at MCS 7</li>
+        <li><span class="swatch unused" aria-hidden="true"></span>resource blocks left over</li>
+        <li><span class="swatch guard-band" aria-hidden="true"></span>guard band</li>
+      </ul>
+      <p class="grid-note" id="grid-note" aria-live="polite">At 30&nbsp;kHz a 20&nbsp;MHz channel holds 51 resource
+        blocks: 5 subchannels of 10, and 1 left over, in slots of 0.5&nbsp;ms. A 300-byte packet at MCS&nbsp;7 takes 3
+        subchannels of one slot.</p>
+      <table class="lab-counts lab-counts-3" id="grid-table">
+        <caption id="grid-table-cap">The 20&nbsp;MHz channel at the three spacings, with the default subchannels</caption>
+        <thead><tr><td></td><th scope="col" data-scs="15">15 kHz</th><th scope="col" data-scs="30" class="sel">30 kHz</th><th scope="col" data-scs="60">60 kHz</th></tr></thead>
+        <tbody id="grid-rows">
+          <tr><th scope="row">Numerology <i>μ</i></th><td>0</td><td class="sel">1</td><td>2</td></tr>
+          <tr><th scope="row">Resource block</th><td>180 kHz</td><td class="sel">360 kHz</td><td>720 kHz</td></tr>
+          <tr><th scope="row">Slot</th><td>1 ms</td><td class="sel">0.5 ms</td><td>0.25 ms</td></tr>
+          <tr><th scope="row">Resource blocks in the channel</th><td>106</td><td class="sel">51</td><td>24</td></tr>
+          <tr><th scope="row">Resource blocks per subchannel</th><td>10</td><td class="sel">10</td><td>10</td></tr>
+          <tr><th scope="row">Subchannels</th><td>10</td><td class="sel">5</td><td>2</td></tr>
+          <tr><th scope="row">Resource blocks left over</th><td>6</td><td class="sel">1</td><td>4</td></tr>
+          <tr><th scope="row">Slots of one subchannel per ms</th><td>10</td><td class="sel">10</td><td>8</td></tr>
+          <tr><th scope="row">Subchannels of a 300-byte packet at MCS 7</th><td>3</td><td class="sel">3</td><td>does not fit</td></tr>
+        </tbody>
+      </table>
+      <figcaption id="fig-grid-cap"><b>Figure 1.</b> Two milliseconds of the channel: time across, frequency up, both
+        to scale. Each cell is one slot of one subchannel; the packet takes the adjacent subchannels it needs in the
+        first slot. Resource blocks per channel from TS&nbsp;38.101-1 Table&nbsp;5.3.2-1; subchannels of the size the
+        simulator takes by default, from ETSI EN&nbsp;303&nbsp;798: 12 resource blocks at 10&nbsp;MHz with 30&nbsp;kHz,
+        10 otherwise.</figcaption>
+    </figure>
+
+    <p>A wider spacing gives shorter symbols, which tolerate the frequency shifts of fast vehicles (the Doppler
+      effect), and shorter slots, so a lower latency. A narrower spacing gives longer symbols, whose cyclic prefix
+      absorbs longer echoes. The spacing is a setting of the sidelink bandwidth part (TS&nbsp;38.331).</p>
+    <p class="note"><b>In WiLabV2Xsim.</b> The spacing (<code>technology.scs_khz</code>: 15, 30 or 60&nbsp;kHz) sets
+      the slot and, with the channel (<code>technology.bandwidth_mhz</code>), the number of resource blocks. The radio
+      channel is modelled per transmission, not per subcarrier, so Doppler and echoes are outside the model. What the
+      spacing changes is the time grid, the number of subchannels and their width: a packet on subchannels twice as
+      wide collects twice the noise, so with the default transmit power, spread over the allocation
+      (<code>technology.power_mode: fixed_total</code>), its SNR is 3&nbsp;dB lower each time the spacing
+      doubles.</p>
+
+    <h2 id="pool">Subchannels and the resource pool</h2>
+    <p>The sidelink does not allocate single resource blocks. It uses a
+      <dfn data-term="resource-pool">resource pool</dfn>, configured by RRC or pre-configured (TS&nbsp;38.331,
+      <i>SL-ResourcePool</i>): a set of slots, given by a bitmap, and a band of adjacent resource blocks cut into
+      subchannels of 10, 12, 15, 20, 25, 50, 75 or 100 resource blocks (<i>sl-SubchannelSize</i>). A resource, the unit
+      a vehicle selects, is one slot and <i>L</i> adjacent subchannels of the pool (TS&nbsp;38.214 Sec.&nbsp;8.1.4);
+      <i>L</i> depends on the size of the packet. Two packets in the same slot on different subchannels do not collide,
+      but a vehicle that transmits in a slot cannot receive in it (<dfn data-term="half-duplex">half duplex</dfn>).</p>
+    <p class="note"><b>In WiLabV2Xsim.</b> The pool is every slot and the whole channel: as many subchannels of
+      <code>technology.sl_subchannel_size</code> resource blocks as fit, with the resource blocks left over unused, as
+      the standard prescribes (TS&nbsp;38.331, <i>sl-RB-Number</i>) and as in the MATLAB version. By default a
+      subchannel has 12 resource blocks at 10&nbsp;MHz with 30&nbsp;kHz and 10 otherwise, as in the preconfiguration
+      of ETSI EN&nbsp;303&nbsp;798 (2 subchannels of 12 at 10&nbsp;MHz, 5 of 10 at 20&nbsp;MHz).</p>
+
+    <h2 id="inside">Inside a resource</h2>
+    <p>A resource carries more than the data. Figure&nbsp;2 shows a transmission on two subchannels as the simulator
+      counts it, following TS&nbsp;38.214 Sec.&nbsp;8.1.3.2:</p>
+    <ul>
+      <li>the first symbol repeats the second, so that the receiver can set its gain (automatic gain control, AGC),
+        and the last symbol is left empty, a guard for the switch between transmission and reception;</li>
+      <li>the <dfn data-term="pscch-pssch">PSCCH</dfn>, the control channel, carries the first stage of the
+        <dfn data-term="sci">SCI</dfn>, which every vehicle reads when it senses the channel: 3 symbols on 10 resource
+        blocks of the first subchannel (the standard allows 2 or 3 symbols and 10, 12, 15, 20 or 25 resource blocks;
+        the simulator takes 12 at 10&nbsp;MHz with 30&nbsp;kHz, as ETSI EN&nbsp;303&nbsp;798);</li>
+      <li>the PSSCH, the shared channel, carries the data and the second stage of the SCI, which tells the receiver how
+        to decode them, together with the <dfn data-term="dmrs">DMRS</dfn>, reference signals from which the receiver
+        estimates the channel.</li>
+    </ul>
+
+    <figure class="panel" id="fig-slot" aria-labelledby="fig-slot-cap">
+      <svg class="slot-svg" viewBox="-22 0 422 208" role="img" aria-label="One slot of 14 symbols on two subchannels of 10 resource blocks. Symbol 0 is the AGC symbol and symbol 13 the guard, on both subchannels. Symbols 1 to 3 of the first subchannel are the PSCCH. Everything else is the PSSCH, with the data, the second-stage SCI and the DMRS.">
+        <rect class="agc" x="80" y="4" width="22" height="160"/>
+        <rect class="pssch" x="102" y="4" width="66" height="80"/>
+        <rect class="pscch" x="102" y="84" width="66" height="80"/>
+        <rect class="pssch" x="168" y="4" width="198" height="160"/>
+        <g class="re-lines">
+          <path class="re-line" d="M80 12H366M80 20H366M80 28H366M80 36H366M80 44H366M80 52H366M80 60H366M80 68H366M80 76H366M80 92H366M80 100H366M80 108H366M80 116H366M80 124H366M80 132H366M80 140H366M80 148H366M80 156H366"/>
+          <path class="re-line" d="M102 4V164M124 4V164M146 4V164M168 4V164M190 4V164M212 4V164M234 4V164M256 4V164M278 4V164M300 4V164M322 4V164M344 4V164"/>
+        </g>
+        <rect class="guard" x="366.5" y="4.5" width="21" height="159"/>
+        <path class="sc-line" d="M60 84H366"/>
+        <path class="sc-line" d="M60 4.5H80M60 163.5H80"/>
+        <text x="91" y="84" transform="rotate(-90 91 84)" text-anchor="middle" dominant-baseline="central">AGC</text>
+        <text x="135" y="124" class="t-inv" text-anchor="middle" dominant-baseline="central">PSCCH</text>
+        <text x="267" y="36" class="t-strong" text-anchor="middle">PSSCH</text>
+        <text x="267" y="52" text-anchor="middle">data, second-stage SCI</text>
+        <text x="267" y="66" text-anchor="middle">and DMRS</text>
+        <text x="377" y="84" transform="rotate(-90 377 84)" text-anchor="middle" dominant-baseline="central" class="t-muted">guard</text>
+        <text x="56" y="40" text-anchor="end">subchannel 2</text>
+        <text x="56" y="54" text-anchor="end" class="t-muted">10 RBs</text>
+        <text x="56" y="120" text-anchor="end">subchannel 1</text>
+        <text x="56" y="134" text-anchor="end" class="t-muted">10 RBs</text>
+        <g class="t-muted" text-anchor="middle">
+          <text x="91" y="180" class="t-muted">0</text><text x="113" y="180" class="t-muted">1</text><text x="135" y="180" class="t-muted">2</text><text x="157" y="180" class="t-muted">3</text><text x="179" y="180" class="t-muted">4</text><text x="201" y="180" class="t-muted">5</text><text x="223" y="180" class="t-muted">6</text><text x="245" y="180" class="t-muted">7</text><text x="267" y="180" class="t-muted">8</text><text x="289" y="180" class="t-muted">9</text><text x="311" y="180" class="t-muted">10</text><text x="333" y="180" class="t-muted">11</text><text x="355" y="180" class="t-muted">12</text><text x="377" y="180" class="t-muted">13</text>
+        </g>
+        <text x="234" y="200" text-anchor="middle" class="t-muted">symbols of one slot, 0.5 ms at 30 kHz</text>
+      </svg>
+      <table class="lab-counts lab-counts-3">
+        <caption>Resource elements of the transmission, and its transport block at MCS&nbsp;7</caption>
+        <thead><tr><td></td><th scope="col">1 subchannel</th><th scope="col">2 subchannels</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">12 symbols (14, less AGC and guard) × 12 subcarriers per resource block</th><td>1440</td><td>2880</td></tr>
+          <tr><th scope="row">DMRS, 18 per resource block</th><td>−180</td><td>−360</td></tr>
+          <tr><th scope="row">PSCCH, 3 symbols × 10 resource blocks</th><td>−360</td><td>−360</td></tr>
+          <tr><th scope="row">Second-stage SCI (format 2-A), in QPSK</th><td>−65</td><td>−65</td></tr>
+          <tr class="total"><th scope="row">Data</th><td>835</td><td>2095</td></tr>
+          <tr><th scope="row">Transport block at MCS 7</th><td>888 bits, 111 B</td><td>2152 bits, 269 B</td></tr>
+        </tbody>
+      </table>
+      <figcaption id="fig-slot-cap"><b>Figure 2.</b> One slot on two subchannels of 10 resource blocks: symbols
+        across, resource blocks up, one cell per resource block and symbol (12 resource elements). The DMRS and the
+        second-stage SCI lie inside the PSSCH; the table counts them, the figure does not place them. TS&nbsp;38.214
+        counts 12 to 24 DMRS resource elements per resource block, by the DMRS patterns of the pool
+        (<i>sl-PSSCH-DMRS-TimePatternList</i>); the simulator takes by default the patterns of 2, 3 and 4 symbols of
+        ETSI EN&nbsp;303&nbsp;798, 18 resource elements (<code>technology.sl_pssch_dmrs_time_pattern_list</code>). The
+        second-stage SCI has the 35 bits of format 2-A, the format of broadcast (TS&nbsp;38.212
+        Sec.&nbsp;8.4.1.1). The simulator has no feedback channel (PSFCH), so no symbol is set aside for it.</figcaption>
+    </figure>
+
+    <p>At <dfn data-term="mcs">MCS</dfn>&nbsp;7 of the default MCS table (TS&nbsp;38.214 Table&nbsp;5.1.3.1-1),
+      QPSK with code rate 0.514, the 835 data resource elements of one subchannel carry 857 bits, which TS&nbsp;38.214 Sec.&nbsp;5.1.3.2 rounds to a transport block of 888 bits, 111
+      bytes. The PSCCH and the second-stage SCI are paid once per transmission, so each further subchannel adds about
+      160 bytes: 269, 437, 592 and 752 bytes on 2 to 5 subchannels. A 300-byte packet takes 3 subchannels whatever the
+      spacing, which is why a 20&nbsp;MHz channel at 60&nbsp;kHz, with 2 subchannels, cannot carry it
+      (Figure&nbsp;1).</p>
+    <p><a href="sharing-the-channel.html">Lesson&nbsp;1</a> shows how vehicles share these resources, and
+      <a href="choosing-a-resource.html">lesson&nbsp;2</a> how one vehicle chooses one. The wiki page
+      <a href="https://github.com/V2Xgithub/WiLabV2Xsim/wiki/NR-Mode-2-Resource-pool">Resource pool and packet
+      size</a> gives the model in full, with its parameters.</p>
+    <p><a href="lte-and-nr.html">LTE-V2X and NR-V2X</a> compares this grid with that of the previous generation, the
+      LTE sidelink.</p>
+  </div>
+</main>
+<!-- footer:start -->
+<footer class="site-footer">
+  <div class="inner">
+    <span>WiLabV2Xsim: a system-level simulator of V2X networks, in Python, MATLAB and Octave.</span>
+    <a href="https://github.com/V2Xgithub/WiLabV2Xsim">GitHub</a>
+    <a href="https://github.com/V2Xgithub/WiLabV2Xsim/wiki">Wiki</a>
+    <a href="../learn/glossary.html">Glossary</a>
+    <a href="../learn/misconceptions.html">Misconceptions</a>
+    <a href="../#cite">How to cite</a>
+  </div>
+</footer>
+<!-- footer:end -->
+<script type="module">
+  import { initGlossary } from "../assets/lesson.js";
+
+  // Figure 1: two milliseconds of the channel, to scale in time and frequency, for the spacing and channel chosen.
+  // Resource blocks per channel: TS 38.101-1 Table 5.3.2-1, as in wilabv2xsim/nr/phy.py.
+  const PRBS = { 15: { 10: 52, 20: 106, 40: 216 }, 30: { 10: 24, 20: 51, 40: 106 }, 60: { 10: 11, 20: 24, 40: 51 } };
+  // Resource blocks per subchannel and of the PSCCH, the defaults of technology.sl_subchannel_size and
+  // technology.sl_freq_resource_pscch: 12 at 10 MHz with 30 kHz, 10 otherwise (ETSI EN 303 798, rows 16, 31, 33).
+  const subOf = (scs, bw) => (scs === 30 && bw === 10 ? 12 : 10);
+  // Subchannels of a 300-byte packet at MCS 7 (sidelink_tbs of wilabv2xsim.nr.phy): with subchannels and PSCCH of 10
+  // resource blocks, 437 bytes on 3 and 269 on 2 (Figure 2); of 12, 325 bytes on 2 and 133 on 1.
+  const NEED = { 10: 3, 12: 2 };
+  const SPAN = 2;                 // milliseconds drawn
+  const SCS = [15, 30, 60];
+  const state = { scs: 30, bw: 20 };
+  const $ = (id) => document.getElementById(id);
+  const NS = "http://www.w3.org/2000/svg";
+
+  function facts(scs, bw) {
+    const sub = subOf(scs, bw), n = PRBS[scs][bw], f = Math.floor(n / sub);
+    return { mu: Math.log2(scs / 15), rb: 12 * scs, slot: 15 / scs, n, sub, need: NEED[sub], f, left: n - f * sub,
+             perMs: f * scs / 15 };
+  }
+
+  function draw() {
+    const box = $("grid-svg");
+    const W = Math.max(280, Math.round(box.clientWidth));
+    const narrow = W < 520;
+    const L = narrow ? 46 : 54, R = narrow ? 6 : 124, T = 8, H = narrow ? 190 : 230;
+    const x0 = L, x1 = W - R, y0 = T, y1 = T + H;
+    const { rb, n, sub, need, f, left } = facts(state.scs, state.bw);
+    const perMHz = H / state.bw;
+    const rbH = (rb / 1000) * perMHz;                       // pixels of one resource block
+    const guard = (state.bw - (n * rb) / 1000) / 2 * perMHz;
+    const yb = y1 - guard;                                  // the lowest resource block
+    const slots = SPAN * state.scs / 15, sw = (x1 - x0) / slots;
+    const svg = document.createElementNS(NS, "svg");
+    svg.setAttribute("viewBox", `0 0 ${W} ${y1 + 34}`);
+    svg.setAttribute("role", "img");
+    const add = (tag, attrs, text) => {
+      const e = document.createElementNS(NS, tag);
+      for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+      if (text != null) e.textContent = text;
+      svg.append(e);
+      return e;
+    };
+    const defs = add("defs", {});
+    defs.innerHTML = `<pattern id="hatch" patternUnits="userSpaceOnUse" width="5" height="5" patternTransform="rotate(45)">
+      <line class="hatch-line" x1="0" y1="0" x2="0" y2="5"/></pattern>`;
+    add("rect", { class: "chan", x: x0 - 0.5, y: y0 - 0.5, width: x1 - x0 + 1, height: H + 1 });
+    for (let s = 0; s < slots; s++) {
+      for (let k = 0; k < f; k++) {
+        const top = yb - (k + 1) * sub * rbH, h = sub * rbH;
+        const gap = Math.min(1, h / 6);
+        add("rect", { class: s === 0 && k < need && f >= need ? "pkt" : "free",
+          x: x0 + s * sw + 1, y: top + gap, width: Math.max(1, sw - 2), height: Math.max(1, h - 2 * gap) });
+      }
+    }
+    if (left) add("rect", { class: "unused", x: x0, y: yb - n * rbH, width: x1 - x0, height: left * rbH });
+    for (let s = 0; s <= slots; s++) add("path", { class: "tick", d: `M${x0 + s * sw} ${y1} v4` });
+    for (let ms = 0; ms <= SPAN; ms++) {
+      add("text", { x: x0 + (ms * (x1 - x0)) / SPAN, y: y1 + 16, "text-anchor": ms ? (ms === SPAN ? "end" : "middle") : "start",
+        class: "t-muted" }, ms ? `${ms} ms` : "0");
+    }
+    add("text", { x: x0 - 6, y: y0 + 4, "text-anchor": "end", "dominant-baseline": "hanging", class: "t-muted" },
+      `${state.bw} MHz`);
+    add("text", { x: x0 - 6, y: y1, "text-anchor": "end", class: "t-muted" }, "0");
+    if (!narrow) {                                           // what the bands are, at the right of the channel
+      const notes = [];
+      if (guard >= 0.5) notes.push({ y: y0 + guard / 2, text: "guard band" });
+      if (left) notes.push({ y: yb - n * rbH + (left * rbH) / 2, text: `${left} RB${left > 1 ? "s" : ""} left over` });
+      notes.push({ y: yb - (sub * rbH) / 2, text: `subchannel: ${sub} RBs`, sub: `${(sub * rb) / 1000} MHz` });
+      let last = -Infinity;
+      for (const nt of notes) {
+        const ty = Math.max(nt.y, last + 14);
+        last = ty + (nt.sub ? 13 : 0);
+        add("path", { class: "lead", d: `M${x1 + 2} ${nt.y} H${x1 + 10} L${x1 + 16} ${ty} H${x1 + 20}` });
+        add("text", { x: x1 + 23, y: ty, "dominant-baseline": "central" }, nt.text);
+        if (nt.sub) add("text", { x: x1 + 23, y: ty + 13, "dominant-baseline": "central", class: "t-muted" }, nt.sub);
+      }
+    }
+    box.replaceChildren(svg);
+    svg.setAttribute("aria-label", summary());
+  }
+
+  function summary() {
+    const { n, sub, need, f, left, slot } = facts(state.scs, state.bw);
+    const fits = f >= need;
+    return `At ${state.scs} kHz a ${state.bw} MHz channel holds ${n} resource blocks: ${f} subchannel${f > 1 ? "s" : ""} `
+      + `of ${sub}${left ? `, and ${left} left over` : ""}, in slots of ${slot} ms. `
+      + (fits ? `A 300-byte packet at MCS 7 takes ${need} subchannels of one slot.`
+              : `A 300-byte packet at MCS 7 needs ${need} subchannels, more than the pool has: the simulator stops with `
+                + `CFG_NR_PACKET_TOO_LARGE.`);
+  }
+
+  function table() {
+    const cols = SCS.map((s) => facts(s, state.bw));
+    const row = (label, cell) => `<tr><th scope="row">${label}</th>`
+      + cols.map((c, i) => `<td${SCS[i] === state.scs ? ' class="sel"' : ""}>${cell(c)}</td>`).join("") + "</tr>";
+    $("grid-rows").innerHTML = [
+      row("Numerology <i>μ</i>", (c) => c.mu),
+      row("Resource block", (c) => `${c.rb} kHz`),
+      row("Slot", (c) => `${c.slot} ms`),
+      row("Resource blocks in the channel", (c) => c.n),
+      row("Resource blocks per subchannel", (c) => c.sub),
+      row("Subchannels", (c) => c.f),
+      row("Resource blocks left over", (c) => c.left),
+      row("Slots of one subchannel per ms", (c) => c.perMs),
+      row("Subchannels of a 300-byte packet at MCS 7", (c) => (c.f >= c.need ? c.need : "does not fit")),
+    ].join("");
+    for (const th of document.querySelectorAll("#grid-table thead th")) th.classList.toggle("sel", +th.dataset.scs === state.scs);
+    $("grid-table-cap").textContent = `The ${state.bw} MHz channel at the three spacings, with the default subchannels`;
+  }
+
+  function render() {
+    for (const g of document.querySelectorAll("#fig-grid .segmented")) {
+      for (const b of g.querySelectorAll("button")) b.setAttribute("aria-pressed", String(+b.dataset.value === state[g.dataset.key]));
+    }
+    draw();
+    table();
+    $("grid-note").textContent = summary();
+    const c = facts(state.scs, state.bw);
+    $("legend-pkt").hidden = c.f < c.need;
+  }
+
+  for (const g of document.querySelectorAll("#fig-grid .segmented")) {
+    g.addEventListener("click", (e) => {
+      const b = e.target.closest("button");
+      if (!b) return;
+      state[g.dataset.key] = +b.dataset.value;
+      render();
+    });
+  }
+  render();
+  new ResizeObserver(() => draw()).observe($("grid-svg"));
+  initGlossary(document.querySelector("main"));
+</script>
+</body>
+</html>

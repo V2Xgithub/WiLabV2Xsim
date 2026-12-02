@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- head:start -->
+<script>try{var t=localStorage.getItem("wilabv2xsim-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 22 22%22%3E%3Cstyle%3E.f{fill:%23eceae4}.t{fill:%235a90d6}.o{fill:%23173c6e}.c{fill:%23c02222}%40media (prefers-color-scheme:dark){.f{fill:%232a2a28}.t{fill:%233369ab}.o{fill:%23b0d1f8}.c{fill:%23e67373}}%3C/style%3E%3Crect class=%22f%22 x=%221%22 y=%221%22 width=%226%22 height=%226%22 rx=%221.5%22/%3E%3Crect class=%22t%22 x=%228%22 y=%221%22 width=%226%22 height=%226%22 rx=%221.5%22/%3E%3Crect class=%22f%22 x=%2215%22 y=%221%22 width=%226%22 height=%226%22 rx=%221.5%22/%3E%3Crect class=%22o%22 x=%221%22 y=%228%22 width=%226%22 height=%226%22 rx=%221.5%22/%3E%3Crect class=%22t%22 x=%228%22 y=%228%22 width=%226%22 height=%226%22 rx=%221.5%22/%3E%3Crect class=%22c%22 x=%2215%22 y=%228%22 width=%226%22 height=%226%22 rx=%221.5%22/%3E%3Crect class=%22o%22 x=%221%22 y=%2215%22 width=%226%22 height=%226%22 rx=%221.5%22/%3E%3Crect class=%22f%22 x=%228%22 y=%2215%22 width=%226%22 height=%226%22 rx=%221.5%22/%3E%3Crect class=%22c%22 x=%2215%22 y=%2215%22 width=%226%22 height=%226%22 rx=%221.5%22/%3E%3C/svg%3E">
+<meta name="theme-color" content="#f9f9f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d0d0d" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://v2xgithub.github.io/WiLabV2Xsim/results/validation.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="WiLabV2Xsim">
+<meta property="og:title" content="Validation">
+<meta property="og:description" content="Validation of WiLabV2Xsim against exact results: SB-DS as slotted ALOHA, SB-SPS with co-located vehicles, how the labs are checked, how to reproduce.">
+<meta property="og:url" content="https://v2xgithub.github.io/WiLabV2Xsim/results/validation.html">
+<meta property="og:image" content="https://v2xgithub.github.io/WiLabV2Xsim/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The grid logo of WiLabV2Xsim and its name">
+<meta name="twitter:card" content="summary_large_image">
+<!-- head:end -->
+<title>Validation · WiLabV2Xsim</title>
+<meta name="description" content="Validation of WiLabV2Xsim against exact results: SB-DS as slotted ALOHA, SB-SPS with co-located vehicles, how the labs are checked, how to reproduce.">
+<link rel="stylesheet" href="../assets/site.css">
+<script type="module" src="../assets/site.js"></script>
+<style>
+  .controls-row { display: flex; flex-wrap: wrap; gap: 12px 24px; margin-top: 14px; }
+  .controls-row .control { flex: 1 1 220px; max-width: 320px; }
+  .three-col { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 14px; }
+  @media (max-width: 1060px) { .three-col { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 700px) { .three-col { grid-template-columns: minmax(0, 1fr); } }
+  .point-tables { display: grid; gap: 22px; max-width: 760px; }
+  .point-tables caption { caption-side: top; text-align: left; font-weight: 600; padding: 0 0 6px; }
+  figure.panel > h3:first-child { font-size: 0.95rem; }
+  .point-tables tr.beyond > * { background: color-mix(in srgb, var(--warning) 18%, transparent); }
+  .point-tables tr.beyond > th { box-shadow: inset 3px 0 0 var(--warning); }
+</style>
+</head>
+<body>
+<!-- header:start -->
+<header class="site-header">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="inner">
+    <a class="brand" href="../">
+      <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true">
+        <rect x="1" y="1" width="6" height="6" rx="1.5" fill="var(--cell-free)"/><rect x="8" y="1" width="6" height="6" rx="1.5" fill="var(--cell-tx)"/><rect x="15" y="1" width="6" height="6" rx="1.5" fill="var(--cell-free)"/>
+        <rect x="1" y="8" width="6" height="6" rx="1.5" fill="var(--cell-own)"/><rect x="8" y="8" width="6" height="6" rx="1.5" fill="var(--cell-tx)"/><rect x="15" y="8" width="6" height="6" rx="1.5" fill="var(--cell-collision)"/>
+        <rect x="1" y="15" width="6" height="6" rx="1.5" fill="var(--cell-own)"/><rect x="8" y="15" width="6" height="6" rx="1.5" fill="var(--cell-free)"/><rect x="15" y="15" width="6" height="6" rx="1.5" fill="var(--cell-collision)"/>
+      </svg>
+      <span>WiLabV2Xsim</span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../learn/">Learn</a>
+      <a href="../results/presets.html" aria-current="true">Results</a>
+      <a href="../tools/try.html">Try it</a>
+      <a class="optional" href="https://github.com/V2Xgithub/WiLabV2Xsim/wiki">Wiki</a>
+      <a class="optional" href="https://github.com/V2Xgithub/WiLabV2Xsim">GitHub</a>
+      <button class="theme-toggle" type="button" aria-label="Theme: follows the system" title="Theme: follows the system">
+        <svg class="i-auto" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg>
+        <svg class="i-light" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3 3l1.4 1.4M11.6 11.6L13 13M3 13l1.4-1.4M11.6 4.4L13 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <svg class="i-dark" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 10.2A6 6 0 0 1 5.8 2.5a6 6 0 1 0 7.7 7.7z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+<!-- header:end -->
+<main id="main">
+  <!-- noscript:start -->
+  <noscript><p class="callout notice">JavaScript is turned off in this browser, so the figures and the tables of this page are not drawn; the text reads without it. The points are in <a href="../data/aloha.json">data/aloha.json</a> and <a href="../data/colocated.json">data/colocated.json</a>.</p></noscript>
+  <!-- noscript:end -->
+  <div class="prose">
+    <div class="eyebrow">Results</div>
+    <h1>Validation</h1>
+    <p class="lead">Each check builds a scenario in which an analytical result is exact, and compares the simulator
+      with it. A systematic difference, or one that does not shrink with more seeds, is a bug, in the simulator or in
+      the formula.</p>
+    <p>The figures show 95% confidence intervals, so about one point in twenty lies outside its interval by chance.
+      The tests, which run with every change of the code (<code>pytest</code>), allow 4 standard errors of each
+      estimator, computed for the test: exact where the theory gives it, and taken from the spread of several seeds
+      where the losses come in bursts, as with SB-SPS. The wiki's
+      <a href="https://github.com/V2Xgithub/WiLabV2Xsim/wiki/Validation">Validation</a> page describes each
+      check.<span data-model hidden> With sensing, SB-SPS has no exact
+      result, only a model: the test that uses it allows the model's own error, 12% of its collision probability, on
+      top of 4 standard errors.</span> The figures are made again with every release.</p>
+    <p class="small muted" id="meta"></p>
+  </div>
+  <nav class="subnav" aria-label="Results">
+    <a href="presets.html">Preset gallery</a>
+    <a href="validation.html" aria-current="page">Validation</a>
+  </nav>
+
+  <h2 id="aloha">SB-DS with one subchannel is slotted ALOHA</h2>
+  <div class="prose">
+    <p>SB-DS, the sensing-based dynamic scheduling of NR sidelink Mode&nbsp;2, picks a new resource for every packet.
+      Here the vehicles are co-located, with one subchannel, one transmission per packet and a selection window as
+      long as the period, which has W&nbsp;=&nbsp;200 slots (slots of 0.5&nbsp;ms: 30&nbsp;kHz subcarrier spacing,
+      the default). For every packet a vehicle picks at random one of the 199 slots that follow the slot of
+      generation: the 200th would end after the delay budget of 100&nbsp;ms. The vehicles generate at independent
+      random instants, so on the average over those instants each of them is in a given slot with probability 1/W.
+      A packet is received if nobody else picked its slot, so the packet reception ratio is
+      PRR&nbsp;=&nbsp;(1&nbsp;−&nbsp;1/W)<sup>N−1</sup>.</p>
+    <p>The successes per slot are G&nbsp;·&nbsp;PRR, with the load G&nbsp;=&nbsp;N/W. For a large population (N and W
+      large at fixed G) they become G·exp(−G), the throughput of slotted ALOHA; with W&nbsp;=&nbsp;200 the two curves
+      are indistinguishable. The best case is G&nbsp;=&nbsp;1: only 1/e&nbsp;≈&nbsp;37% of the slots carry a packet
+      that is received.</p>
+  </div>
+  <div class="two-col">
+    <figure class="panel"><h3 style="margin:0 0 4px">Packet reception ratio</h3><div id="aloha-prr"></div></figure>
+    <figure class="panel"><h3 style="margin:0 0 4px">Successes per slot</h3><div id="aloha-s"></div></figure>
+  </div>
+  <p class="small muted prose" id="aloha-caption"></p>
+
+  <h2 id="sps">SB-SPS with co-located vehicles</h2>
+  <div class="prose">
+    <p>SB-SPS, the sensing-based semi-persistent scheduling, keeps a resource for several periods: a reselection
+      counter, drawn from 5 to 15, counts the transmissions, and when it runs out the vehicle keeps its resource with
+      probability P<sub>keep</sub>, or selects a new one. The scenario is that of
+      <a href="../learn/sharing-the-channel.html">lesson 1</a>: S&nbsp;=&nbsp;100 slots of 1&nbsp;ms per period
+      (15&nbsp;kHz subcarrier spacing), F subchannels, every vehicle at the same place.</p>
+    <p>Without sensing no reservation is excluded, and the PRR has a closed form, exact for SB-DS and for SB-SPS with
+      any counter and keep probability:</p>
+    <p><span class="formula">PRR = (1 − 1/S) (1 − 1/(S·F))<sup>N−2</sup></span></p>
+    <p>The first factor is half duplex: the receiver must not transmit in the slot of the packet. The second says
+      that none of the other N&nbsp;−&nbsp;2 vehicles uses the same resource, one of S·F. Keeping a resource makes the
+      losses come in bursts, but each vehicle still holds a resource picked at random, independently of the others,
+      so the mean does not depend on the counter or on P<sub>keep</sub>.</p>
+    <p>With sensing, a vehicle that selects excludes the resources whose reservations it decoded (in this scenario,
+      every one it decoded). That cannot remove every collision: two vehicles that select in the same period do not
+      see each other's choice, a reservation whose sidelink control information (SCI) collided is not decoded, and a
+      vehicle that transmits in a slot cannot hear the SCIs of that slot (half duplex). <a href="../learn/choosing-a-resource.html">Lesson 2</a>
+      follows one selection step by step.<span data-model hidden> There is no exact result with sensing; a model
+      gives the collision probability.</span></p>
+    <p data-model hidden id="model-error"></p>
+    <div class="controls-row">
+      <div class="control"><span class="label" id="pkeep-label">Keep probability P<sub>keep</sub></span>
+        <div class="segmented" id="pkeep" role="group" aria-labelledby="pkeep-label">
+          <button type="button" data-value="0" aria-pressed="true">0</button><button type="button" data-value="0.4" aria-pressed="false">0.4</button><button type="button" data-value="0.8" aria-pressed="false">0.8</button>
+        </div></div>
+      <div class="control"><span class="label" id="scale-label">Scale</span>
+        <div class="segmented" id="scale" role="group" aria-labelledby="scale-label">
+          <button type="button" data-value="prr" aria-pressed="true">PRR</button><button type="button" data-value="loss" aria-pressed="false">Loss 1 − PRR, log</button>
+        </div></div>
+    </div>
+  </div>
+  <div class="three-col">
+    <figure class="panel"><h3 style="margin:0 0 4px">One subchannel</h3><div id="sps-f1"></div></figure>
+    <figure class="panel"><h3 style="margin:0 0 4px">Two subchannels</h3><div id="sps-f2"></div></figure>
+    <figure class="panel"><h3 style="margin:0 0 4px">Five subchannels</h3><div id="sps-f5"></div></figure>
+  </div>
+  <p class="small muted prose" id="sps-caption"></p>
+
+  <h3 id="sps-points">Every point</h3>
+  <div class="prose">
+    <p class="small">The column (simulator − reference)&nbsp;/&nbsp;SE is the difference in standard errors of the
+      simulator's mean, estimated from the spread of the seeds. When the reference is exact it behaves like
+      Student's t with one degree of freedom less than the seeds: beyond ±<span id="t-quantile">2.6</span> in about
+      one row in twenty. The tests allow 4; a row beyond that is marked.</p>
+  </div>
+  <div class="point-tables">
+    <div class="table-scroll"><table id="sps-exact"></table></div>
+    <div class="table-scroll"><table id="sps-model"></table></div>
+  </div>
+
+  <h2 id="labs">How the labs are checked</h2>
+  <div class="prose">
+    <p>The lessons run small JavaScript models written from the rules of the simulator, so that they can animate them
+      in the browser. An internal check page of the site compares them with the package:</p>
+    <ul>
+      <li>the selection of a resource (<a href="../learn/choosing-a-resource.html">lesson 2</a>) gives exactly the
+        counts of the package's <code>select_resources</code> on 160 random cases: the
+        candidates, the survivors and the final RSRP threshold;</li>
+      <li>the MAC of co-located vehicles (lessons <a href="../learn/sharing-the-channel.html">1</a> and
+        <a href="../learn/age-of-information.html">3</a>) and the IEEE 802.11p model
+        (<a href="../learn/listen-before-talking.html">lesson 4</a>) agree with the simulator's points within the
+        Monte Carlo error: every case within 4 standard errors of the difference;</li>
+      <li><a href="../tools/try.html">Try it</a> runs the package itself in the browser, with Pyodide, and gives
+        exactly the numbers of ordinary Python: every counter, the mean peak age of information and the PRR of every
+        distance bin;</li>
+      <li>the positions that <a href="../learn/one-link.html">lesson 5</a> draws from its trace agree with those the
+        simulator recorded within a few millimetres.</li>
+    </ul>
+  </div>
+
+  <h2 id="reproduce">Reproduce</h2>
+  <div class="prose">
+<pre><code id="reproduce-code"># from PyPI once released; until then: pip install -e . in a clone of the repository
+pip install wilabv2xsim
+wilabv2xsim validate aloha    # prints the ALOHA points above
+wilabv2xsim validate sps      # four SB-SPS points, 40 vehicles on 1 and 2 subchannels
+pytest                        # in a clone: a subset of these checks (4 SE), and more</code></pre>
+    <p>The SB-SPS figures run every point of this page, <span id="sps-seeds">6 seeds of 40&nbsp;s</span> each:
+      <code>python generate/make_data.py --only colocated --no-model</code> in the
+      <a href="https://github.com/V2Xgithub/WiLabV2Xsim/tree/gh-pages">gh-pages branch of the repository</a>
+      makes them. The wiki's <a href="https://github.com/V2Xgithub/WiLabV2Xsim/wiki/Validation">Validation</a>
+      page lists every test, with its scenario and tolerance.</p>
+  </div>
+</main>
+<!-- footer:start -->
+<footer class="site-footer">
+  <div class="inner">
+    <span>WiLabV2Xsim: a system-level simulator of V2X networks, in Python, MATLAB and Octave.</span>
+    <a href="https://github.com/V2Xgithub/WiLabV2Xsim">GitHub</a>
+    <a href="https://github.com/V2Xgithub/WiLabV2Xsim/wiki">Wiki</a>
+    <a href="../learn/glossary.html">Glossary</a>
+    <a href="../learn/misconceptions.html">Misconceptions</a>
+    <a href="../#cite">How to cite</a>
+  </div>
+</footer>
+<!-- footer:end -->
+<script type="module">
+  import { lineChart } from "../assets/chart.js";
+  import { loadInto, num, sci, pm } from "../assets/site.js";
+
+  const $ = (id) => document.getElementById(id);
+  const same = (a, b) => Math.abs(a - b) < 1e-9;
+  // a signed number, '+' only when it does not round to zero: "+2.2", "−0.6", "0.0"
+  const signed = (v, d = 1) => (Number.isFinite(v) ? (+v.toFixed(d) > 0 ? "+" : "") + num(v, d) : "–");
+  const percent = (v) => (Number.isFinite(v) ? `${signed(100 * v, 0)}%` : "–");
+  const F_NAMES = { 1: "one subchannel", 2: "two subchannels", 5: "five subchannels" };
+  const TEST_SE = 4;                       // the tolerance of the tests, in standard errors
+  const tick = (v) => String(+v.toFixed(3));   // 0.2, not 0.20
+
+  function interp(xs, ys, x) {
+    for (let i = 1; i < xs.length; i++) if (x <= xs[i]) return ys[i - 1] + (ys[i] - ys[i - 1]) * (x - xs[i - 1]) / (xs[i] - xs[i - 1]);
+    return ys[ys.length - 1];
+  }
+
+  // ------------------------------------------------------------------ the version of the figures
+
+  function writeMeta(aloha, colo) {
+    const files = [[aloha, "slotted ALOHA"], [colo, "SB-SPS"]].filter(([d]) => d);
+    if (!files.length) return;
+    const m = files[0][0].meta;
+    const one = files.every(([d]) => d.meta.version === m.version && d.meta.generated === m.generated);
+    $("meta").textContent = one
+      ? `Figures generated with WiLabV2Xsim ${m.version} (Python) on ${m.generated}.`
+      : "Figures generated with WiLabV2Xsim (Python): " +
+        files.map(([d, what]) => `${what} with ${d.meta.version} on ${d.meta.generated}`).join("; ") + ".";
+    const code = $("reproduce-code");
+    code.textContent = code.textContent.replace(/^pip install wilabv2xsim.*$/m, `pip install wilabv2xsim==${m.version}`);
+  }
+
+  // ------------------------------------------------------------------ slotted ALOHA
+
+  function drawAloha(aloha) {
+    const rows = aloha.rows;
+    const w = Math.round(rows[0].n_nodes / rows[0].load_G);
+    const nMax = Math.max(...rows.map((r) => r.n_nodes)), gMax = Math.max(...rows.map((r) => r.load_G));
+    lineChart($("aloha-prr"), {
+      xLabel: "vehicles N", yLabel: "PRR", height: 260, xDomain: [0, nMax * 1.05], yDomain: [0, 1],
+      tipFormat: (v) => num(v, 4), yTickFormat: tick,
+      title: "PRR of SB-DS against the number of vehicles, simulator and slotted ALOHA",
+    }).update([
+      { name: "closed form", color: "--series-1", kind: "line", data: rows.map((r) => ({ x: r.n_nodes, y: r.prr_theory })) },
+      { name: "simulator", color: "--series-1", kind: "points",
+        data: rows.map((r) => ({ x: r.n_nodes, y: r.prr_sim, lo: r.prr_sim - r.prr_ci95, hi: r.prr_sim + r.prr_ci95 })) },
+    ]);
+    lineChart($("aloha-s"), {
+      xLabel: "load G = N / W", yLabel: "successes per slot", height: 260, xDomain: [0, gMax * 1.05], yDomain: [0, 0.4],
+      xFormat: (v) => num(v, 1), xTipFormat: (v) => num(v, 3), tipFormat: (v) => num(v, 4), yTickFormat: tick,
+      title: "Successes per slot against the load G, simulator, closed form and G·exp(−G)",
+    }).update([
+      { name: `closed form, W = ${w}`, color: "--series-1", kind: "line",
+        data: rows.map((r) => ({ x: r.load_G, y: r.throughput_theory })) },
+      { name: "G·exp(−G)", color: "--series-2", kind: "line", dashed: true,
+        data: rows.map((r) => ({ x: r.load_G, y: r.throughput_G_exp_minus_G })) },
+      { name: "simulator", color: "--series-1", kind: "points",       // G times the PRR and its interval
+        data: rows.map((r) => ({ x: r.load_G, y: r.throughput_sim,
+                                 lo: r.load_G * (r.prr_sim - r.prr_ci95), hi: r.load_G * (r.prr_sim + r.prr_ci95) })) },
+    ]);
+    const gap = Math.max(...rows.map((r) => Math.abs(r.throughput_theory - r.throughput_G_exp_minus_G)));
+    const one = rows.find((r) => same(r.load_G, 1));
+    $("aloha-caption").innerHTML =
+      "Bars: 95% confidence intervals from the exact standard error of the PRR of one run. The packets are not " +
+      "independent (a collision destroys at least two at once, and every vehicle transmits exactly once per " +
+      "period), so it is not the binomial one. On the right, G times the interval of " +
+      `the PRR. The closed form for W&nbsp;=&nbsp;${w} and its limit G·exp(−G) differ by at most ${sci(gap, 1)} ` +
+      "here, so their lines coincide" +
+      (one ? `; at G&nbsp;=&nbsp;1 they give ${num(one.throughput_theory, 4)} and ${num(one.throughput_G_exp_minus_G, 4)}` : "") +
+      `. One run of ${num(aloha.meta.duration_s, 0)}&nbsp;s per point, seed ${aloha.meta.seed}: ` +
+      "<code>wilabv2xsim validate aloha</code> prints these numbers.";
+  }
+
+  // ------------------------------------------------------------------ SB-SPS with co-located vehicles
+
+  function setupSps(colo) {
+    const withModel = colo.meta.model_included !== false && colo.curves.some((c) => c.model);
+    for (const e of document.querySelectorAll("[data-model]")) e.hidden = !withModel;
+    const curve = (f, pk) => colo.curves.find((c) => c.subchannels === f && same(c.p_keep, pk));
+    const se = (p) => p.se;                                    // make_data.py stores it with every point
+    const reference = (p) => {
+      const c = curve(p.subchannels, p.p_keep);
+      if (!p.sensing) return Number.isFinite(p.exact) ? p.exact : interp(c.n, c.exact, p.n);
+      if (!withModel) return NaN;
+      return Number.isFinite(p.model) ? p.model : interp(c.n, c.model, p.n);
+    };
+    const lossError = (p) => (1 - reference(p)) / (1 - p.prr) - 1;     // relative error of the reference in 1 − PRR
+    const fs = [...new Set(colo.curves.map((c) => c.subchannels))].filter((f) => $(`sps-f${f}`));
+    const pKeeps = [...new Set(colo.curves.map((c) => c.p_keep))];
+    for (const b of document.querySelectorAll("#pkeep button")) {
+      if (!pKeeps.some((v) => same(v, Number(b.dataset.value)))) b.remove();   // no data for this value
+    }
+
+    // the lowest decade of the loss scale, the same for every P_keep so that the axis stays still
+    const floor = {};
+    for (const f of fs) {
+      const ys = [];
+      for (const c of colo.curves.filter((k) => k.subchannels === f)) ys.push(...c.exact, ...(withModel && c.model ? c.model : []));
+      for (const p of colo.simulation.filter((k) => k.subchannels === f)) ys.push(p.prr);
+      const lo = Math.min(...ys.map((y) => 1 - y).filter((v) => v > 0));
+      floor[f] = Math.max(1e-4, 10 ** Math.floor(Math.log10(lo)));
+    }
+    const charts = {};
+    for (const f of fs) {
+      charts[f] = lineChart($(`sps-f${f}`), { xLabel: "vehicles N", yLabel: "PRR", height: 280,
+        xDomain: [0, curve(f, pKeeps[0]).n.at(-1)], yDomain: [0.4, 1], tipFormat: (v) => num(v, 4), yTickFormat: tick,
+        title: `Co-located SB-SPS, ${F_NAMES[f] || `${f} subchannels`}` });
+    }
+
+    // the t quantile of the intervals, from all the points: one ratio wobbles with the rounding of ci95 and se
+    const ratios = colo.simulation.map((p) => p.ci95 / se(p)).filter(Number.isFinite).sort((a, b) => a - b);
+    const t = ratios.length ? ratios[ratios.length >> 1] : NaN;
+    if (Number.isFinite(t)) $("t-quantile").textContent = num(t, 1);
+    $("sps-seeds").textContent = `${colo.meta.seeds} seeds of ${num(colo.meta.duration_s, 0)} s`;
+    if (withModel) modelError(colo, lossError);
+
+    const state = { pk: 0, scale: "prr" };
+    function draw() {
+      const { pk, scale } = state;
+      const log = scale === "loss";
+      const y = (v) => (log ? 1 - v : v);
+      for (const f of fs) {
+        const c = curve(f, pk);
+        const pts = colo.simulation.filter((p) => p.subchannels === f && same(p.p_keep, pk));
+        const series = [
+          { name: "without sensing: exact", color: "--series-1", kind: "line", data: c.n.map((x, i) => ({ x, y: y(c.exact[i]) })) },
+        ];
+        if (withModel && c.model) series.push({ name: "with sensing: model", color: "--series-2", kind: "line", dashed: true,
+                                                data: c.n.map((x, i) => ({ x, y: y(c.model[i]) })) });
+        for (const s of [false, true]) {
+          series.push({ name: `simulator, ${s ? "with" : "without"} sensing`, color: s ? "--series-2" : "--series-1", kind: "points",
+            data: pts.filter((p) => p.sensing === s).map((p) => ({ x: p.n, y: y(p.prr),
+              lo: log ? 1 - (p.prr + p.ci95) : p.prr - p.ci95, hi: log ? 1 - (p.prr - p.ci95) : p.prr + p.ci95 })) });
+        }
+        charts[f].setOptions({
+          log, yLabel: log ? "loss 1 − PRR, log scale" : "PRR", yDomain: log ? [floor[f], 1] : [0.4, 1],
+          tipFormat: log ? (v) => sci(v, 2) : (v) => num(v, 4), yTickFormat: log ? undefined : tick,
+          title: `Co-located SB-SPS, ${F_NAMES[f] || `${f} subchannels`}: ${log ? "loss probability 1 − PRR" : "PRR"} ` +
+                 `against the number of vehicles, keep probability ${pk}`,
+        });
+        charts[f].update(series);
+      }
+      $("sps-caption").innerHTML = `P<sub>keep</sub>&nbsp;=&nbsp;${pk}. Simulator: ${colo.meta.seeds} seeds of ` +
+        `${num(colo.meta.duration_s, 0)}&nbsp;s per point; bars are 95% confidence intervals, Student t over the seeds ` +
+        "(SB-SPS loses packets in bursts, so its packets are not independent)." +
+        (log ? " On the log scale of the loss probability 1&nbsp;−&nbsp;PRR the small losses, and the gaps between " +
+               "them, become visible." : "");
+      tables(pk);
+    }
+
+    function table(el, caption, head, rows) {
+      el.replaceChildren();
+      el.createCaption().innerHTML = caption;
+      const tr = el.createTHead().insertRow();
+      for (const h of head) {
+        const th = document.createElement("th");
+        th.scope = "col";
+        th.textContent = h;
+        tr.appendChild(th);
+      }
+      const body = el.createTBody();
+      for (const r of rows) {
+        const row = body.insertRow();
+        if (r.beyond) row.className = "beyond";
+        const th = document.createElement("th");
+        th.scope = "row";
+        th.textContent = r.cells[0];
+        row.appendChild(th);
+        for (const v of r.cells.slice(1)) row.insertCell().textContent = v;
+      }
+    }
+
+    function tables(pk) {
+      const rows = colo.simulation.filter((p) => same(p.p_keep, pk))
+        .sort((a, b) => a.subchannels - b.subchannels || a.n - b.n);
+      const key = (p) => `F = ${p.subchannels}, N = ${p.n}`;
+      table($("sps-exact"), `Without sensing: the exact closed form (P<sub>keep</sub> = ${pk})`,
+        ["F, N", "simulator", "exact", "(simulator − exact) / SE"],
+        rows.filter((p) => !p.sensing).map((p) => {
+          const ref = reference(p), z = (p.prr - ref) / se(p);
+          const beyond = Math.abs(z) > TEST_SE;
+          return { beyond, cells: [key(p), pm(p.prr, p.ci95), num(ref, 4), signed(z) + (beyond ? ` (beyond ${TEST_SE})` : "")] };
+        }));
+      table($("sps-model"), withModel
+        ? `With sensing: the model, an approximation; its error is not a test (P<sub>keep</sub> = ${pk})`
+        : `With sensing: no reference published with these data (P<sub>keep</sub> = ${pk})`,
+        ["F, N", "simulator", withModel ? "model" : "reference", `(simulator − ${withModel ? "model" : "reference"}) / SE`,
+         `${withModel ? "model" : "reference"} error in 1 − PRR`],
+        rows.filter((p) => p.sensing).map((p) => {
+          const ref = reference(p);
+          return { beyond: false, cells: [key(p), pm(p.prr, p.ci95), num(ref, 4), signed((p.prr - ref) / se(p)), percent(lossError(p))] };
+        }));
+    }
+
+    for (const [id, field, parse] of [["pkeep", "pk", Number], ["scale", "scale", String]]) {
+      $(id).addEventListener("click", (e) => {
+        const b = e.target.closest("button");
+        if (!b) return;
+        for (const x of $(id).querySelectorAll("button")) x.setAttribute("aria-pressed", String(x === b));
+        state[field] = parse(b.dataset.value);
+        draw();
+      });
+    }
+    draw();
+  }
+
+  // One sentence on the error of the sensing model, from the points of this page. Only the points where the
+  // simulator's loss probability is known to within PRECISION (half-width of its 95% interval, relative) count:
+  // elsewhere the relative error says more about the seeds than about the model.
+  const PRECISION = 0.25;
+  function modelError(colo, lossError) {
+    const rows = colo.simulation.filter((p) => p.sensing && p.ci95 <= PRECISION * (1 - p.prr));
+    const errs = (sel) => rows.filter(sel).map((p) => ({ p, e: lossError(p) })).filter((r) => Number.isFinite(r.e));
+    const at0 = errs((p) => same(p.p_keep, 0)), atK = errs((p) => p.p_keep > 0);
+    if (!at0.length) return;
+    const pc = (v) => num(100 * Math.abs(v), 0);
+    const range = (rs) => {
+      const lo = Math.min(...rs.map((r) => r.e)), hi = Math.max(...rs.map((r) => r.e));
+      return lo >= 0 ? `above the simulator's by ${pc(lo)} to ${pc(hi)}%`
+        : hi <= 0 ? `below the simulator's by ${pc(hi)} to ${pc(lo)}%`
+          : `from ${pc(lo)}% below to ${pc(hi)}% above the simulator's`;
+    };
+    const top = at0.reduce((a, r) => (Math.abs(r.e) > Math.abs(a.e) ? r : a));
+    let s = `Where the simulator's loss probability 1&nbsp;−&nbsp;PRR is known to within ±${num(100 * PRECISION, 0)}% ` +
+      `(${at0.length + atK.length} of the ${colo.simulation.filter((p) => p.sensing).length} points with sensing), the ` +
+      `model's is, for P<sub>keep</sub>&nbsp;=&nbsp;0, ${range(at0)} (a relative error, not PRR points), the largest gap ` +
+      `at F&nbsp;=&nbsp;${top.p.subchannels}, N&nbsp;=&nbsp;${top.p.n}, where the PRR is ${num(top.p.prr, 2)}.`;
+    if (atK.length) {
+      s += ` For P<sub>keep</sub>&nbsp;&gt;&nbsp;0 the model is not characterised; here it is ${range(atK)}.`;
+    }
+    $("model-error").innerHTML = s + " The last column of the second table gives the error at every point.";
+  }
+
+  // ------------------------------------------------------------------ start
+
+  const [aloha, colo] = await Promise.all([
+    loadInto("../data/aloha.json", "aloha-caption", "The data of the slotted-ALOHA figures"),
+    loadInto("../data/colocated.json", "sps-caption", "The data of the SB-SPS figures"),
+  ]);
+  try {
+    writeMeta(aloha, colo);
+    if (aloha) drawAloha(aloha);
+    if (colo) setupSps(colo);
+  } catch (err) {
+    console.error(err);
+    $("meta").textContent = `The figures could not be drawn: ${err.message}. Reload the page to try again.`;
+  }
+</script>
+</body>
+</html>

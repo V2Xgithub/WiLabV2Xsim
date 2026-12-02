@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- head:start -->
+<script>try{var t=localStorage.getItem("wilabv2xsim-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 22 22%22%3E%3Cstyle%3E.f{fill:%23eceae4}.t{fill:%235a90d6}.o{fill:%23173c6e}.c{fill:%23c02222}%40media (prefers-color-scheme:dark){.f{fill:%232a2a28}.t{fill:%233369ab}.o{fill:%23b0d1f8}.c{fill:%23e67373}}%3C/style%3E%3Crect class=%22f%22 x=%221%22 y=%221%22 width=%226%22 height=%226%22 rx=%221.5%22/%3E%3Crect class=%22t%22 x=%228%22 y=%221%22 width=%226%22 height=%226%22 rx=%221.5%22/%3E%3Crect class=%22f%22 x=%2215%22 y=%221%22 width=%226%22 height=%226%22 rx=%221.5%22/%3E%3Crect class=%22o%22 x=%221%22 y=%228%22 width=%226%22 height=%226%22 rx=%221.5%22/%3E%3Crect class=%22t%22 x=%228%22 y=%228%22 width=%226%22 height=%226%22 rx=%221.5%22/%3E%3Crect class=%22c%22 x=%2215%22 y=%228%22 width=%226%22 height=%226%22 rx=%221.5%22/%3E%3Crect class=%22o%22 x=%221%22 y=%2215%22 width=%226%22 height=%226%22 rx=%221.5%22/%3E%3Crect class=%22f%22 x=%228%22 y=%2215%22 width=%226%22 height=%226%22 rx=%221.5%22/%3E%3Crect class=%22c%22 x=%2215%22 y=%2215%22 width=%226%22 height=%226%22 rx=%221.5%22/%3E%3C/svg%3E">
+<meta name="theme-color" content="#f9f9f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d0d0d" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://v2xgithub.github.io/WiLabV2Xsim/results/presets.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="WiLabV2Xsim">
+<meta property="og:title" content="Preset gallery">
+<meta property="og:description" content="WiLabV2Xsim presets run with ten seeds: what each simulates, the command that runs it, its PRR by distance, delay and peak age of information.">
+<meta property="og:url" content="https://v2xgithub.github.io/WiLabV2Xsim/results/presets.html">
+<meta property="og:image" content="https://v2xgithub.github.io/WiLabV2Xsim/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The grid logo of WiLabV2Xsim and its name">
+<meta name="twitter:card" content="summary_large_image">
+<!-- head:end -->
+<title>Preset gallery · WiLabV2Xsim</title>
+<meta name="description" content="WiLabV2Xsim presets run with ten seeds: what each simulates, the command that runs it, its PRR by distance, delay and peak age of information.">
+<link rel="stylesheet" href="../assets/site.css">
+<script type="module" src="../assets/site.js"></script>
+<style>
+  .chips { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px; margin: 12px 0 6px; }
+  .chip { display: flex; align-items: flex-start; gap: 8px; text-align: left; font: inherit; font-size: 0.85rem; padding: 7px 11px;
+          border-radius: 3px; border: 1px solid var(--rule); background: transparent; color: var(--text-secondary); cursor: pointer; }
+  .chip:hover { border-color: var(--text-muted); }
+  .chip .chip-name { display: block; font-family: var(--mono); font-size: 0.82rem; color: var(--text-primary); }
+  .chip .chip-title { display: block; font-size: 0.78rem; line-height: 1.35; margin-top: 2px; }
+  .chip[aria-pressed="true"] { border-color: var(--text-primary); box-shadow: inset 0 0 0 1px var(--text-primary); }
+  .chip[aria-pressed="true"] .chip-name { font-weight: 700; }
+  .chip:disabled { opacity: 0.45; cursor: not-allowed; }
+  .chip i { width: 10px; height: 10px; margin-top: 5px; border-radius: 50%; border: 1.5px solid var(--axis); flex: none; }
+  .chip[aria-pressed="true"] i { border-color: transparent; }
+  /* phones: one row of presets that scrolls sideways, so that the chart stays near the top */
+  @media (max-width: 640px) {
+    .chips { display: flex; overflow-x: auto; scroll-snap-type: x proximity; padding-bottom: 4px; }
+    .chip { flex: 0 0 78%; max-width: 270px; scroll-snap-align: start; }
+  }
+  #chip-note { min-height: 1.6em; }
+  .preset-list { display: grid; gap: 14px; }
+  .preset .mechanism { margin: 8px 0 0; }
+  .preset h3 { margin: 0; font-size: 1.1rem; }
+  .preset h3 code { background: none; padding: 0; }
+  .preset .title { margin: 2px 0 8px; color: var(--text-secondary); }
+  .preset .body { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 18px; }
+  @media (max-width: 860px) { .preset .body { grid-template-columns: minmax(0, 1fr); } }
+  .facts { display: grid; grid-template-columns: auto 1fr; gap: 3px 14px; margin: 10px 0; font-size: 0.9rem; }
+  .facts dt { color: var(--text-secondary); }
+  .facts dd { margin: 0; }
+  .preset .stats { margin-top: 0; }
+  .preset pre { font-size: 0.8rem; margin: 8px 0; }
+  .preset details { margin-top: 6px; font-size: 0.9rem; }
+  .preset details summary { cursor: pointer; color: var(--text-secondary); }
+  .preset details pre { max-height: 340px; overflow: auto; }
+  .actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  .actions .button { padding: 6px 12px; font-size: 0.88rem; }
+  .glance td, .glance th { white-space: nowrap; }
+  .glance td:nth-child(2) { text-align: left; color: var(--text-secondary); }
+  .preset sup { line-height: 0; }
+  .glance th:nth-child(2) { text-align: left; }
+</style>
+</head>
+<body>
+<!-- header:start -->
+<header class="site-header">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="inner">
+    <a class="brand" href="../">
+      <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true">
+        <rect x="1" y="1" width="6" height="6" rx="1.5" fill="var(--cell-free)"/><rect x="8" y="1" width="6" height="6" rx="1.5" fill="var(--cell-tx)"/><rect x="15" y="1" width="6" height="6" rx="1.5" fill="var(--cell-free)"/>
+        <rect x="1" y="8" width="6" height="6" rx="1.5" fill="var(--cell-own)"/><rect x="8" y="8" width="6" height="6" rx="1.5" fill="var(--cell-tx)"/><rect x="15" y="8" width="6" height="6" rx="1.5" fill="var(--cell-collision)"/>
+        <rect x="1" y="15" width="6" height="6" rx="1.5" fill="var(--cell-own)"/><rect x="8" y="15" width="6" height="6" rx="1.5" fill="var(--cell-free)"/><rect x="15" y="15" width="6" height="6" rx="1.5" fill="var(--cell-collision)"/>
+      </svg>
+      <span>WiLabV2Xsim</span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../learn/">Learn</a>
+      <a href="../results/presets.html" aria-current="page">Results</a>
+      <a href="../tools/try.html">Try it</a>
+      <a class="optional" href="https://github.com/V2Xgithub/WiLabV2Xsim/wiki">Wiki</a>
+      <a class="optional" href="https://github.com/V2Xgithub/WiLabV2Xsim">GitHub</a>
+      <button class="theme-toggle" type="button" aria-label="Theme: follows the system" title="Theme: follows the system">
+        <svg class="i-auto" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg>
+        <svg class="i-light" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3 3l1.4 1.4M11.6 11.6L13 13M3 13l1.4-1.4M11.6 4.4L13 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <svg class="i-dark" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 10.2A6 6 0 0 1 5.8 2.5a6 6 0 1 0 7.7 7.7z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+<!-- header:end -->
+<main id="main">
+  <!-- noscript:start -->
+  <noscript><p class="callout notice">JavaScript is turned off in this browser, so the comparison and the cards of the presets are not drawn. Their numbers are in <a href="../data/presets.json">data/presets.json</a>, with the configuration and the seeds of every run.</p></noscript>
+  <!-- noscript:end -->
+  <div class="lesson-head prose">
+    <div class="eyebrow">Results</div>
+    <h1>Preset gallery</h1>
+    <p class="lead">Ready-made configurations of the simulator, each run ten times with different seeds: what it
+      simulates, the command that runs it, and what comes out of it.</p>
+  </div>
+  <nav class="subnav" aria-label="Results">
+    <a href="presets.html" aria-current="page">Preset gallery</a>
+    <a href="validation.html">Validation</a>
+  </nav>
+  <p class="prose">A preset is a configuration file that ships with the package: <code>wilabv2xsim run nr_sbsps_highway</code>
+    runs one and writes its results to a folder. Each is meant as a starting point, to copy and change. The numbers below are the
+    mean of ten runs, seeds 1 to 10, with a 95% confidence interval from the spread between the runs: the packet
+    reception ratio (PRR) by distance, the delay, and the peak age of information (PAoI).</p>
+  <p class="small muted prose" id="meta"></p>
+
+  <h2 id="compare">Compare</h2>
+  <section class="panel" aria-label="Compare presets">
+    <div class="segmented" id="metric" role="group" aria-label="What to compare">
+      <button type="button" data-metric="prr" aria-pressed="true">PRR by distance</button>
+      <button type="button" data-metric="delay" aria-pressed="false">Delay</button>
+      <button type="button" data-metric="paoi" aria-pressed="false">Age of information</button>
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="Presets on the chart, up to three"></div>
+    <p class="small muted" id="chip-note" style="margin:0 0 6px" aria-live="polite"></p>
+    <div id="chart"></div>
+    <p class="small muted" id="chart-caption" style="margin-bottom:0"></p>
+  </section>
+
+  <h2>At a glance</h2>
+  <div class="table-scroll">
+    <table class="glance" id="glance"></table>
+  </div>
+  <p class="small muted">PRR at a distance: the 10&nbsp;m bin that ends there. Delay: from generation to decoding, one
+    value per receiver that decoded the packet. PAoI: peak age of information on links up to 150&nbsp;m.</p>
+
+  <h2>The presets</h2>
+  <div class="preset-list" id="presets"></div>
+
+  <h2>Reproduce</h2>
+  <div class="prose">
+    <p>One run of a preset, as it ships (seed 1), and the ten runs of this page:</p>
+<pre><code id="reproduce-code"># from PyPI once released; until then: pip install -e . in a clone of the repository
+pip install wilabv2xsim
+wilabv2xsim presets                                  # the list, with a line on each
+wilabv2xsim run nr_sbsps_highway
+for s in $(seq 1 10); do wilabv2xsim run nr_sbsps_highway --set simulation.seed=$s; done</code></pre>
+    <p>Each run writes a folder with its configuration, a manifest and the metrics as CSV files. The data of this page
+      come from the same runs, made by <code>generate/make_data.py --only gallery</code> in the
+      <a href="https://github.com/V2Xgithub/WiLabV2Xsim/tree/gh-pages">gh-pages branch of the repository</a>, with
+      the version of the package given at the top.</p>
+  </div>
+</main>
+<!-- footer:start -->
+<footer class="site-footer">
+  <div class="inner">
+    <span>WiLabV2Xsim: a system-level simulator of V2X networks, in Python, MATLAB and Octave.</span>
+    <a href="https://github.com/V2Xgithub/WiLabV2Xsim">GitHub</a>
+    <a href="https://github.com/V2Xgithub/WiLabV2Xsim/wiki">Wiki</a>
+    <a href="../learn/glossary.html">Glossary</a>
+    <a href="../learn/misconceptions.html">Misconceptions</a>
+    <a href="../#cite">How to cite</a>
+  </div>
+</footer>
+<!-- footer:end -->
+<script type="module" src="../assets/gallery.js"></script>
+</body>
+</html>

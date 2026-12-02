@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checks of the lab model · WiLabV2Xsim</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<main class="prose">
+  <h1>Checks of the lab model</h1>
+  <p>The lessons animate a small JavaScript model of the MAC (<code>assets/mac.js</code>). This page runs it on the
+    scenarios that the simulator was run on and compares: with the closed form where it is exact, and with the
+    simulator's points everywhere. Each row: 8 seeds of 500 periods (50 s) after 20 periods of warm-up; ± is the 95%
+    interval from the spread of the seeds (Student t). A row passes when the lab model and the simulator differ by at
+    most 4 standard errors of the difference, the tolerance of the package's tests.</p>
+  <h2>The selection of a resource</h2>
+  <p>The lesson on the selection runs <code>assets/selection.js</code>. It must give exactly the counts of
+    <code>select_resources</code> of the Python package on the random cases of <code>data/selection_vectors.json</code>:
+    candidates after half duplex (and step 5a), survivors, final threshold.</p>
+  <p id="sel-status">Running…</p>
+  <div class="table-scroll"><table id="sel-out"></table></div>
+  <h2>One link on the highway</h2>
+  <p>The lesson draws every vehicle at x0 + direction × speed × t on the 2 km ring, from <code>data/highway_link.json</code>.
+    At the instant of each packet the simulator recorded where the transmitter and the receiver were; with t rounded
+    down to the last position update (every 100 ms) the formula must give the same places.</p>
+  <p id="link-status">Running…</p>
+  <h2>Try it in the browser</h2>
+  <p>The page <code>tools/try.html</code> runs the package itself with Pyodide. It must give exactly the numbers of
+    ordinary Python on the runs of <code>data/try_reference.json</code> (written by <code>make_data.py</code>): every
+    counter, the mean PAoI and the PRR of every distance bin.</p>
+  <p id="try-status">Loading Python…</p>
+  <h2>Preset gallery</h2>
+  <p>The page <code>results/presets.html</code> shows <code>data/presets.json</code>. Its presets must be those of the
+    package the site ships, less those withheld from the site (<code>NOT_ON_SITE</code> in
+    <code>assets/wilab_web.py</code>), with the same text and version; each tile must be the value of its curve; the curves must
+    be distributions (between 0 and 1, the delay CDF never decreasing, the PAoI CCDF never increasing); and the ALOHA
+    preset must agree with its closed form within twice the 95% half-width.</p>
+  <p id="gallery-status">Running…</p>
+  <p id="gallery-package">Waiting for Python…</p>
+  <h2>IEEE 802.11p</h2>
+  <p>The lesson on 802.11p runs <code>assets/p11.js</code>. Each row: 3 seeds of 10 s after 1 s of warm-up, against the
+    simulator's points in <code>data/p11.json</code> (4 seeds of 10 s); ± is the 95% interval (Student t). A row passes
+    within 4 standard errors of the difference.</p>
+  <p id="p11-status">Running…</p>
+  <div class="table-scroll"><table id="p11-out"></table></div>
+  <h2>The MAC with co-located nodes</h2>
+  <p>The simulator has no SB-DS points in <code>data/colocated.json</code>: an SB-DS row is compared with the
+    simulator's SB-SPS point without sensing at the same N, F and P_keep (marked so in the simulator column), whose
+    PRR has the same mean by the exact formula.</p>
+  <p id="status">Running…</p>
+  <div class="table-scroll"><table id="out"></table></div>
+</main>
+<script type="module">
+  const tr = await (await fetch("../data/highway_link.json")).json();
+  const L = tr.meta.road_length_m, dt = tr.meta.position_update_s * 1000;
+  let worst = 0, n = 0;
+  for (const p of tr.packets) {
+    if (p.t_ms == null) continue;
+    const k = Math.floor(p.t_ms / dt + 1e-9);
+    for (const [id, xy] of [[tr.meta.tx, p.tx_xy], [tr.meta.rx, p.rx_xy]]) {
+      const v = tr.vehicles[id];
+      let x = (v.x0 + v.dir * v.v * k * dt / 1000) % L;
+      if (x < 0) x += L;
+      const d = Math.abs(((x - xy[0] + L / 2) % L + L) % L - L / 2);
+      worst = Math.max(worst, d);
+      n++;
+    }
+  }
+  window.linkCheck = { positions: n, worstErrorM: worst };
+  document.getElementById("link-status").textContent =
+    `${n} positions compared; largest difference ${worst.toFixed(3)} m (the trace rounds to 1 cm, the speeds to 0.1 mm/s).`;
+</script>
+<script type="module">
+  const ref = await (await fetch("../data/try_reference.json")).json();
+  const w = new Worker("../assets/pyworker.js");
+  const ask = (msg) => new Promise((resolve) => {
+    w.onmessage = (e) => { if (["ready", "result", "error", "fatal"].includes(e.data.type)) resolve(e.data); };
+    w.postMessage(msg);
+  });
+  const init = await ask({ cmd: "init", args: { version: ref.meta.version } });
+  // the gallery describes the presets of this package that the site shows: same names, same files, same version.
+  // presets() of the bridge already leaves out the withheld ones and names them in "withheld".
+  const gal = await (await fetch("../data/presets.json")).json();
+  if (init.type === "ready") {
+    const withheld = init.withheld || [];
+    const pkg = new Map(init.presets.map((p) => [p.name, p.yaml]));
+    const names = gal.presets.map((p) => p.name);
+    const missing = [...pkg.keys()].filter((n) => !names.includes(n));
+    const shown = names.filter((n) => withheld.includes(n));          // withheld, but on the site
+    const extra = names.filter((n) => !pkg.has(n) && !withheld.includes(n));
+    const changed = gal.presets.filter((p) => pkg.has(p.name) && pkg.get(p.name) !== p.yaml).map((p) => p.name);
+    window.galleryPackageCheck = { version: init.version, galleryVersion: gal.meta.version, missing, extra, changed,
+                                   withheld, shown };
+    document.getElementById("gallery-package").textContent = (missing.length || extra.length || changed.length ||
+      shown.length || init.version !== gal.meta.version ? "DIFFERENT: " : "Same presets as the package: ") +
+      `package ${init.version}, gallery ${gal.meta.version}, ${pkg.size} presets` +
+      (missing.length ? `; not in the gallery: ${missing.join(", ")}` : "") +
+      (extra.length ? `; not in the package: ${extra.join(", ")}` : "") +
+      (changed.length ? `; other text: ${changed.join(", ")}` : "") +
+      (shown.length ? `; withheld but in the gallery: ${shown.join(", ")}` : "") +
+      (withheld.length ? `; withheld from the site: ${withheld.join(", ")}` : "") + ".";
+  } else {
+    document.getElementById("gallery-package").textContent = `Python could not start: ${init.message || init.type}.`;
+  }
+  const lines = [];
+  if (init.type !== "ready") lines.push(`could not start: ${init.message}`);
+  else {
+    for (const run of ref.runs) {
+      const r = await ask({ id: 1, cmd: "simulate", args: { yaml: run.yaml } });
+      if (r.type !== "result" || !r.result || !r.result.summary) {
+        lines.push(`${run.name}: DID NOT RUN (${r.message || (r.result && (r.result.failed || "no result")) || r.type})`);
+        continue;
+      }
+      const s = Object.fromEntries(Object.entries(r.result.summary).filter(([k]) => k !== "wallclock_s"));
+      const same = JSON.stringify(s) === JSON.stringify(run.summary) && JSON.stringify(r.result.prr.prr) === JSON.stringify(run.prr);
+      lines.push(`${run.name}: ${same ? "identical" : "DIFFERENT"} (${s.transmissions} transmissions, mean PAoI ${s.paoi_mean_ms} ms)`);
+    }
+  }
+  w.terminate();
+  window.tryCheck = lines;
+  document.getElementById("try-status").textContent = lines.join("; ");
+</script>
+<script type="module">
+  const g = await (await fetch("../data/presets.json")).json();
+  const problems = [];
+  const near = (a, b) => Math.abs(a - b) < 1e-9;
+  for (const p of g.presets) {
+    const s = p.stats;
+    if (p.prr) {
+      for (const key of ["prr_100", "prr_300"]) {
+        const i = p.prr.distance_m.indexOf((s[key].from_m + s[key].to_m) / 2);
+        if (i < 0 || !near(p.prr.mean[i], s[key].mean) || !near(p.prr.ci95[i], s[key].ci95)) problems.push(`${p.name}: ${key} is not on the curve`);
+      }
+      if (p.prr.mean.some((v) => v < 0 || v > 1)) problems.push(`${p.name}: PRR outside [0, 1]`);
+    }
+    const d = p.delay.mean, a = p.paoi.mean;
+    if (d.some((v, i) => v < 0 || v > 1 + 1e-12 || (i && v < d[i - 1] - 1e-12))) problems.push(`${p.name}: the delay CDF is not a CDF`);
+    if (!near(d.at(-1), 1)) problems.push(`${p.name}: the delay CDF does not reach 1`);
+    if (a.some((v, i) => v < 0 || v > 1 + 1e-12 || (i && v > a[i - 1] + 1e-12))) problems.push(`${p.name}: the PAoI CCDF is not a CCDF`);
+    if (!near(a[0], 1)) problems.push(`${p.name}: the PAoI CCDF does not start at 1`);
+    if (s.prr_colocated) {
+      const c = s.prr_colocated;
+      if (Math.abs(c.mean - c.closed_form) > 2 * c.ci95) problems.push(`${p.name}: ${c.mean} ± ${c.ci95} against ${c.closed_form}`);
+      window.galleryAloha = { mean: c.mean, ci95: c.ci95, closedForm: c.closed_form };
+    }
+  }
+  window.galleryCheck = { presets: g.presets.length, problems };
+  const al = window.galleryAloha;
+  document.getElementById("gallery-status").textContent = (problems.length ? `PROBLEMS: ${problems.join("; ")}.` :
+    `${g.presets.length} presets consistent.`) + (al ? ` ALOHA: ${al.mean} ± ${al.ci95} against ${al.closedForm} (closed form).` : "");
+</script>
+<script type="module">
+  import { P11Mac } from "../assets/p11.js";
+  const T975 = { 1: 12.706, 2: 4.303, 3: 3.182, 4: 2.776, 5: 2.571, 6: 2.447, 7: 2.365, 8: 2.306, 9: 2.262, 10: 2.228 };
+  const d = await (await fetch("../data/p11.json")).json();
+  const tbl = document.getElementById("p11-out");
+  const head = tbl.createTHead().insertRow();
+  for (const h of ["case", "lab model", "± 95%", "simulator", "± 95%", "difference / SE", "within 4 SE"]) {
+    const th = document.createElement("th"); th.textContent = h; head.appendChild(th);
+  }
+  const body = tbl.createTBody();
+  const res = [];
+  const cases = d.colocated.map((p) => ({ name: `one point, N=${p.n}`, n: p.n, road: false, sim: p.prr, ci: p.ci95, simse: p.se }));
+  cases.push({ name: "road, 80 vehicles, WINNER+ B1, all links within 1 km", n: 80, road: true, sim: d.road_prr.prr,
+               ci: d.road_prr.ci95, simse: d.road_prr.se });
+  for (const c of cases) {
+    await new Promise((r) => setTimeout(r));
+    const v = [];
+    for (let seed = 1; seed <= 3; seed++) {
+      const positions = c.road ? Array.from({ length: c.n }, (_, i) => i * 25) : new Array(c.n).fill(0);
+      const m = new P11Mac({ positions, pathLoss: c.road ? "winner_b1" : "constant", seed: 40 + seed });
+      m.runUntil(11e9);
+      v.push(m.prr());
+    }
+    const mean = v.reduce((a, b) => a + b) / v.length;
+    const se = Math.sqrt(v.reduce((a, b) => a + (b - mean) ** 2, 0) / (v.length - 1)) / Math.sqrt(v.length);
+    const z = (mean - c.sim) / Math.hypot(se, c.simse);
+    const ok = Math.abs(z) <= 4;
+    res.push({ ...c, lab: mean, labci: T975[v.length - 1] * se, z, ok });
+    const tr = body.insertRow();
+    for (const x of [c.name, mean.toFixed(4), (T975[v.length - 1] * se).toFixed(4), c.sim.toFixed(4), c.ci.toFixed(4),
+                     z.toFixed(1), ok ? "yes" : "NO"]) tr.insertCell().textContent = x;
+  }
+  window.p11Check = res;
+  const bad = res.filter((r) => !r.ok);
+  document.getElementById("p11-status").textContent = (bad.length
+    ? `BEYOND 4 SE: ${bad.map((r) => r.name).join("; ")}.` : `Done: ${res.length} cases, all within 4 standard errors.`) +
+    ` Largest |difference / SE|: ${Math.max(...res.map((r) => Math.abs(r.z))).toFixed(1)}.`;
+</script>
+<script type="module">
+  import { selectionSteps } from "../assets/selection.js";
+  const vec = await (await fetch("../data/selection_vectors.json")).json();
+  // JSON has no infinity: the data write the infinite thresholds as the strings "inf" and "-inf"
+  const inf = (v) => (v === "inf" ? Infinity : v === "-inf" ? -Infinity : v);
+  const th0 = (c) => inf(c.input.params.slThresRsrpDbm);
+  let ok = 0;
+  const bad = [];
+  vec.cases.forEach((c, i) => {
+    const r = selectionSteps({ ...c.input, params: { ...c.input.params, slThresRsrpDbm: th0(c) } });
+    const js = r.survivors === 0 ? null : { candidates: r.candidates, survivors: r.survivors, threshold: r.threshold, undone: r.undone };
+    const py = c.python;
+    const pyTh = py && inf(py.threshold);
+    const same = (js === null && py === null) || (js && py && js.candidates === py.candidates && js.survivors === py.survivors
+      && (js.threshold === pyTh || Math.abs(js.threshold - pyTh) < 1e-9) && js.undone === py.undone);
+    if (same) ok++; else bad.push({ i, js, py });
+  });
+  const t = document.getElementById("sel-out");
+  for (const b of bad.slice(0, 20)) {
+    const tr = t.insertRow();
+    tr.insertCell().textContent = `case ${b.i}`;
+    tr.insertCell().textContent = "JS " + JSON.stringify(b.js);
+    tr.insertCell().textContent = "Python " + JSON.stringify(b.py);
+  }
+  window.selectionCheck = { cases: vec.cases.length, identical: ok, different: bad.length };
+  document.getElementById("sel-status").textContent =
+    `${ok} of ${vec.cases.length} cases identical (${vec.cases.filter((c) => c.python && c.python.undone).length} with step 5a, ` +
+    `${vec.cases.filter((c) => c.python && inf(c.python.threshold) > th0(c)).length} with the threshold raised, ` +
+    `${vec.cases.filter((c) => th0(c) === -Infinity).length} at −∞ and ${vec.cases.filter((c) => th0(c) === Infinity).length} at +∞, ` +
+    `${vec.cases.filter((c) => c.python === null).length} with no resource left).`;
+</script>
+<script type="module">
+  import { ColocatedMac, blindPrr } from "../assets/mac.js";
+  const T975 = { 1: 12.706, 2: 4.303, 3: 3.182, 4: 2.776, 5: 2.571, 6: 2.447, 7: 2.365, 8: 2.306, 9: 2.262, 10: 2.228 };
+  const data = await (await fetch("../data/colocated.json")).json();
+  const cases = [
+    ["ds", false, 0, 1, 20], ["ds", false, 0, 1, 40], ["sps", false, 0, 1, 40], ["sps", false, 0, 2, 40],
+    ["sps", false, 0.8, 1, 20], ["sps", false, 0, 5, 100], ["sps", false, 0.4, 2, 60],
+    ["sps", true, 0, 1, 20], ["sps", true, 0, 1, 40], ["sps", true, 0, 1, 60], ["sps", true, 0, 5, 100],
+    ["sps", true, 0, 5, 200], ["sps", true, 0.8, 1, 40], ["sps", true, 0.8, 5, 200],
+    ["sps", true, 0.4, 2, 80], ["sps", true, 0.4, 5, 100],
+  ];
+  const tbl = document.getElementById("out");
+  const head = tbl.createTHead().insertRow();
+  for (const h of ["case", "lab model", "± 95%", "closed form", "simulator", "± 95%", "lab − simulator / SE", "within 4 SE"]) {
+    const th = document.createElement("th"); th.textContent = h; head.appendChild(th);
+  }
+  const body = tbl.createTBody();
+  const results = [];
+  for (const [sched, sensing, pk, f, n] of cases) {
+    await new Promise((r) => setTimeout(r));
+    const v = [];
+    for (let seed = 1; seed <= 8; seed++) {
+      const m = new ColocatedMac({ n, subchannels: f, scheduling: sched, sensing, pKeep: pk, seed: 100 + seed, warmup: 20 });
+      m.runPeriods(520);
+      v.push(m.prr());
+    }
+    const mean = v.reduce((a, b) => a + b) / v.length;
+    const sd = Math.sqrt(v.reduce((a, b) => a + (b - mean) ** 2, 0) / (v.length - 1));
+    const se = sd / Math.sqrt(v.length);
+    const exact = sensing ? NaN : blindPrr(n, 100, f);
+    const sim = data.simulation.find((p) => p.n === n && p.subchannels === f && p.sensing === (sched === "sps" && sensing)
+                                       && Math.abs(p.p_keep - pk) < 1e-9);
+    const simse = sim ? sim.se : NaN;
+    const z = sim ? (mean - sim.prr) / Math.hypot(se, simse) : NaN;
+    const row = { case: `${sched === "ds" ? "SB-DS" : "SB-SPS"}${sched === "sps" ? (sensing ? " sensing" : " no sensing") : ""}, F=${f}, N=${n}, P_keep=${pk}`,
+                  lab: mean, ci: T975[v.length - 1] * se, exact, sim: sim ? sim.prr : NaN, simci: sim ? sim.ci95 : NaN, z,
+                  ok: Number.isFinite(z) && Math.abs(z) <= 4 };
+    results.push(row);
+    const tr = body.insertRow();
+    for (const x of [row.case, row.lab.toFixed(4), row.ci.toFixed(4), Number.isFinite(exact) ? exact.toFixed(4) : "",
+                     Number.isFinite(row.sim) ? row.sim.toFixed(4) + (sched === "ds" ? " (SB-SPS without sensing)" : "") : "",
+                     Number.isFinite(row.simci) ? row.simci.toFixed(4) : "",
+                     Number.isFinite(z) ? z.toFixed(1) : "", !sim ? "no simulator point" : row.ok ? "yes" : "NO"]) tr.insertCell().textContent = x;
+  }
+  window.checkResults = results;
+  const bad = results.filter((r) => !r.ok);
+  document.getElementById("status").textContent = (bad.length
+    ? `BEYOND 4 SE or without a simulator point: ${bad.map((r) => r.case).join("; ")}.`
+    : `Done: ${results.length} cases, all within 4 standard errors.`) +
+    ` Largest |difference / SE|: ${Math.max(...results.filter((r) => Number.isFinite(r.z)).map((r) => Math.abs(r.z))).toFixed(1)}.`;
+</script>
+</body>
+</html>

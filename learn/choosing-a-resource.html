@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- head:start -->
+<script>try{var t=localStorage.getItem("wilabv2xsim-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 22 22%22%3E%3Cstyle%3E.f{fill:%23eceae4}.t{fill:%235a90d6}.o{fill:%23173c6e}.c{fill:%23c02222}%40media (prefers-color-scheme:dark){.f{fill:%232a2a28}.t{fill:%233369ab}.o{fill:%23b0d1f8}.c{fill:%23e67373}}%3C/style%3E%3Crect class=%22f%22 x=%221%22 y=%221%22 width=%226%22 height=%226%22 rx=%221.5%22/%3E%3Crect class=%22t%22 x=%228%22 y=%221%22 width=%226%22 height=%226%22 rx=%221.5%22/%3E%3Crect class=%22f%22 x=%2215%22 y=%221%22 width=%226%22 height=%226%22 rx=%221.5%22/%3E%3Crect class=%22o%22 x=%221%22 y=%228%22 width=%226%22 height=%226%22 rx=%221.5%22/%3E%3Crect class=%22t%22 x=%228%22 y=%228%22 width=%226%22 height=%226%22 rx=%221.5%22/%3E%3Crect class=%22c%22 x=%2215%22 y=%228%22 width=%226%22 height=%226%22 rx=%221.5%22/%3E%3Crect class=%22o%22 x=%221%22 y=%2215%22 width=%226%22 height=%226%22 rx=%221.5%22/%3E%3Crect class=%22f%22 x=%228%22 y=%2215%22 width=%226%22 height=%226%22 rx=%221.5%22/%3E%3Crect class=%22c%22 x=%2215%22 y=%2215%22 width=%226%22 height=%226%22 rx=%221.5%22/%3E%3C/svg%3E">
+<meta name="theme-color" content="#f9f9f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d0d0d" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://v2xgithub.github.io/WiLabV2Xsim/learn/choosing-a-resource.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="WiLabV2Xsim">
+<meta property="og:title" content="Choosing a resource, step by step">
+<meta property="og:description" content="Step through NR sidelink Mode 2 resource selection (TS 38.214 Sec. 8.1.4): windows, half-duplex and RSRP exclusions, the X% rule and the random choice.">
+<meta property="og:url" content="https://v2xgithub.github.io/WiLabV2Xsim/learn/choosing-a-resource.html">
+<meta property="og:image" content="https://v2xgithub.github.io/WiLabV2Xsim/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The grid logo of WiLabV2Xsim and its name">
+<meta name="twitter:card" content="summary_large_image">
+<!-- head:end -->
+<title>Choosing a resource, step by step · WiLabV2Xsim</title>
+<meta name="description" content="Step through NR sidelink Mode 2 resource selection (TS 38.214 Sec. 8.1.4): windows, half-duplex and RSRP exclusions, the X% rule and the random choice.">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/lesson.css">
+<script type="module" src="../assets/site.js"></script>
+</head>
+<body>
+<!-- header:start -->
+<header class="site-header">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="inner">
+    <a class="brand" href="../">
+      <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true">
+        <rect x="1" y="1" width="6" height="6" rx="1.5" fill="var(--cell-free)"/><rect x="8" y="1" width="6" height="6" rx="1.5" fill="var(--cell-tx)"/><rect x="15" y="1" width="6" height="6" rx="1.5" fill="var(--cell-free)"/>
+        <rect x="1" y="8" width="6" height="6" rx="1.5" fill="var(--cell-own)"/><rect x="8" y="8" width="6" height="6" rx="1.5" fill="var(--cell-tx)"/><rect x="15" y="8" width="6" height="6" rx="1.5" fill="var(--cell-collision)"/>
+        <rect x="1" y="15" width="6" height="6" rx="1.5" fill="var(--cell-own)"/><rect x="8" y="15" width="6" height="6" rx="1.5" fill="var(--cell-free)"/><rect x="15" y="15" width="6" height="6" rx="1.5" fill="var(--cell-collision)"/>
+      </svg>
+      <span>WiLabV2Xsim</span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../learn/" aria-current="true">Learn</a>
+      <a href="../results/presets.html">Results</a>
+      <a href="../tools/try.html">Try it</a>
+      <a class="optional" href="https://github.com/V2Xgithub/WiLabV2Xsim/wiki">Wiki</a>
+      <a class="optional" href="https://github.com/V2Xgithub/WiLabV2Xsim">GitHub</a>
+      <button class="theme-toggle" type="button" aria-label="Theme: follows the system" title="Theme: follows the system">
+        <svg class="i-auto" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg>
+        <svg class="i-light" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3 3l1.4 1.4M11.6 11.6L13 13M3 13l1.4-1.4M11.6 4.4L13 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <svg class="i-dark" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 10.2A6 6 0 0 1 5.8 2.5a6 6 0 1 0 7.7 7.7z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+<!-- header:end -->
+<main id="main" class="lesson-sober">
+  <!-- noscript:start -->
+  <noscript><p class="callout notice">JavaScript is turned off in this browser. The steps of this lesson, its lab and its figures are written by scripts, so the page shows only its introduction and its notes. The <a href="glossary.html">glossary</a> and the background pages read without JavaScript.</p></noscript>
+  <!-- noscript:end -->
+  <div class="lesson-head prose">
+    <!-- lesson-head:start -->
+    <div class="eyebrow"><a href="./">Learn</a> · Lesson 2 of 5</div>
+    <!-- lesson-head:end -->
+    <h1>Choosing a resource, step by step</h1>
+    <div class="lesson-meta"><span>About 15 minutes</span><span>TS 38.214 Sec. 8.1.4</span><span>Builds on <a href="sharing-the-channel.html">lesson 1</a></span></div>
+  </div>
+
+  <p class="prose overview">In NR sidelink <dfn data-term="mode-2">Mode&nbsp;2</dfn> a vehicle selects its own
+    <dfn data-term="resource">resources</dfn>, without a base station: the physical layer excludes the candidates
+    that its sensing shows to be reserved by other vehicles (TS&nbsp;38.214 Sec.&nbsp;8.1.4, the specification
+    below), and the MAC draws one of the remaining candidates at random (TS&nbsp;38.321 Sec.&nbsp;5.22.1.1). The lab runs these steps in the order of the
+    specification, for one vehicle and a packet generated in <dfn data-term="slot">slot</dfn> <i>n</i>, with 1&nbsp;ms
+    slots (15&nbsp;kHz), 5 <dfn data-term="subchannel">subchannels</dfn> and a reservation period of 100&nbsp;ms for
+    every vehicle.</p>
+
+  <section class="lab" aria-labelledby="lab-title">
+    <h2 class="sr-only" id="lab-title">The lab</h2>
+    <div class="lab-main">
+      <figure class="panel sel-figure">
+        <div class="sel-scroll" id="sel-scroll" tabindex="0" role="group" aria-describedby="sel-detail"
+          aria-label="Resource grid: the last 100 ms of the sensing window and the selection window after slot n. The arrow keys move between the cells; their details are written under the grid.">
+          <div id="sel-grid"></div>
+        </div>
+        <p class="sel-detail muted" id="sel-detail"></p>
+        <ul class="legend" id="sel-legend" aria-label="Legend of the grid"></ul>
+        <figcaption>Resource grid of the vehicle: subchannels in rows, 1&nbsp;ms slots in columns. The road is
+          synthetic: <i>K</i> neighbours at random distances between 10&nbsp;m and 2&nbsp;km, received with the
+          highway path loss of TR&nbsp;37.885 at 5.9&nbsp;GHz and a spread of standard deviation 2&nbsp;dB.</figcaption>
+        <details class="table-view" id="sel-table">
+          <summary>Reservations in the selection window (<span id="sel-table-count"></span>), as a table</summary>
+          <div id="sel-table-body"></div>
+        </details>
+      </figure>
+      <div class="panel">
+        <ol class="stepper" id="stepper" aria-label="Steps of the lesson"></ol>
+        <div class="step-nav">
+          <button class="button" type="button" id="prev">← Previous</button>
+          <span class="step-count" id="step-count"></span>
+          <button class="button primary" type="button" id="next">Next step →</button>
+        </div>
+        <figure class="sel-flow" id="sel-flow" aria-labelledby="sel-flow-caption">
+          <svg class="flow-wide" viewBox="0 0 760 178" role="img" aria-label="The procedure as a flow diagram. Steps 1 and 4: the candidates R, and S_A set to R. Steps 2 and 3, the sensing window and the initial threshold Th, feed steps 5 and 6. Step 5 excludes the slots not monitored; step 5a restores every candidate if fewer than X M_total remain; step 6 excludes the reservations with RSRP above Th; step 7 raises Th by 3 dB and repeats from step 4 while fewer than X M_total remain; otherwise the MAC selects one resource of S_A at random.">
+            <defs>
+              <marker id="flw-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0.5 L7.5,4 L0,7.5 z" fill="var(--text-secondary)"/></marker>
+            </defs>
+            <text x="0" y="14" class="hdr">TS 38.214 Sec. 8.1.4</text>
+            <text x="760" y="14" class="hdr" text-anchor="end">TS 38.321 Sec. 5.22.1.1</text>
+            <g data-step="2">
+              <rect class="box" x="128" y="4" width="392" height="34" rx="3"/>
+              <text x="324" y="18" class="lbl" text-anchor="middle">Steps 2, 3</text>
+              <text x="324" y="32" text-anchor="middle">sensing window: SCIs and their RSRP; initial Th</text>
+            </g>
+            <path class="arr" d="M183,38 L183,54"/>
+            <path class="arr" d="M455,38 L455,54"/>
+            <g data-step="1">
+              <rect class="box" x="0" y="56" width="110" height="54" rx="3"/>
+              <text x="55" y="72" class="lbl" text-anchor="middle">Steps 1, 4</text>
+              <text x="55" y="88" text-anchor="middle">candidates ℛ</text>
+              <text x="55" y="103" text-anchor="middle"><tspan font-style="italic">S</tspan><tspan font-size="9" dy="3">A</tspan><tspan dy="-3"> ← ℛ</tspan></text>
+            </g>
+            <g data-step="3">
+              <rect class="box" x="128" y="56" width="110" height="54" rx="3"/>
+              <text x="183" y="72" class="lbl" text-anchor="middle">Step 5</text>
+              <text x="183" y="88" text-anchor="middle">exclude slots</text>
+              <text x="183" y="103" text-anchor="middle">not monitored</text>
+            </g>
+            <g data-step="3">
+              <path class="box" d="M256,83 L272,56 L356,56 L372,83 L356,110 L272,110 z"/>
+              <text x="314" y="78" class="lbl" text-anchor="middle">Step 5a</text>
+              <text x="314" y="95" text-anchor="middle">|<tspan font-style="italic">S</tspan><tspan font-size="9" dy="3">A</tspan><tspan dy="-3">| &lt; </tspan><tspan font-style="italic">X</tspan><tspan> </tspan><tspan font-style="italic">M</tspan><tspan font-size="9" dy="3">total</tspan><tspan dy="-3">?</tspan></text>
+            </g>
+            <g data-step="4">
+              <rect class="box" x="390" y="56" width="130" height="54" rx="3"/>
+              <text x="455" y="72" class="lbl" text-anchor="middle">Step 6</text>
+              <text x="455" y="88" text-anchor="middle">exclude reservations</text>
+              <text x="455" y="103" text-anchor="middle">with RSRP above Th</text>
+            </g>
+            <g data-step="5">
+              <path class="box" d="M538,83 L554,56 L638,56 L654,83 L638,110 L554,110 z"/>
+              <text x="596" y="78" class="lbl" text-anchor="middle">Step 7</text>
+              <text x="596" y="95" text-anchor="middle">|<tspan font-style="italic">S</tspan><tspan font-size="9" dy="3">A</tspan><tspan dy="-3">| &lt; </tspan><tspan font-style="italic">X</tspan><tspan> </tspan><tspan font-style="italic">M</tspan><tspan font-size="9" dy="3">total</tspan><tspan dy="-3">?</tspan></text>
+            </g>
+            <g data-step="6">
+              <rect class="box" x="672" y="56" width="88" height="54" rx="3"/>
+              <text x="716" y="72" class="lbl" text-anchor="middle">MAC</text>
+              <text x="716" y="88" text-anchor="middle">random choice</text>
+              <text x="716" y="103" text-anchor="middle">in <tspan font-style="italic">S</tspan><tspan font-size="9" dy="3">A</tspan></text>
+            </g>
+            <path class="arr" d="M110,83 L126,83"/>
+            <path class="arr" d="M238,83 L254,83"/>
+            <path class="arr" d="M372,83 L388,83"/>
+            <text x="380" y="76" class="t-note" text-anchor="middle">no</text>
+            <path class="arr" d="M520,83 L536,83"/>
+            <path class="arr" d="M654,83 L670,83"/>
+            <text x="662" y="76" class="t-note" text-anchor="middle">no</text>
+            <path class="arr" d="M314,110 L314,124"/>
+            <text x="320" y="121" class="t-note">yes</text>
+            <g data-step="3">
+              <rect class="box" x="268" y="126" width="92" height="24" rx="3"/>
+              <text x="314" y="142" text-anchor="middle"><tspan font-style="italic">S</tspan><tspan font-size="9" dy="3">A</tspan><tspan dy="-3"> ← ℛ</tspan></text>
+            </g>
+            <path class="arr" d="M360,138 L455,138 L455,112"/>
+            <path class="arr" d="M596,110 L596,146"/>
+            <text x="602" y="132" class="t-note">yes</text>
+            <g data-step="5">
+              <rect class="box" x="548" y="148" width="96" height="24" rx="3"/>
+              <text x="596" y="164" text-anchor="middle">Th + 3 dB</text>
+            </g>
+            <path class="arr" d="M548,160 L55,160 L55,112"/>
+            <text x="190" y="154" class="t-note" text-anchor="middle">repeat from step 4</text>
+          </svg>
+          <svg class="flow-narrow" viewBox="0 0 344 348" role="img" aria-label="The procedure as a flow diagram. Steps 1 and 4: the candidates R, and S_A set to R. Steps 2 and 3, the sensing window and the initial threshold Th, feed steps 5 and 6. Step 5 excludes the slots not monitored; step 5a restores every candidate if fewer than X M_total remain; step 6 excludes the reservations with RSRP above Th; step 7 raises Th by 3 dB and repeats from step 4 while fewer than X M_total remain; otherwise the MAC selects one resource of S_A at random.">
+            <defs>
+              <marker id="fln-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0.5 L7.5,4 L0,7.5 z" fill="var(--text-secondary)"/></marker>
+            </defs>
+            <text x="8" y="10" class="hdr">TS 38.214 Sec. 8.1.4</text>
+            <g data-step="1">
+              <rect class="box" x="8" y="16" width="200" height="40" rx="3"/>
+              <text x="108" y="32" class="lbl" text-anchor="middle">Steps 1, 4</text>
+              <text x="108" y="48" text-anchor="middle">candidates ℛ; <tspan font-style="italic">S</tspan><tspan font-size="9" dy="3">A</tspan><tspan dy="-3"> ← ℛ</tspan></text>
+            </g>
+            <g data-step="2">
+              <rect class="box" x="226" y="66" width="102" height="52" rx="3"/>
+              <text x="277" y="82" class="lbl" text-anchor="middle">Steps 2, 3</text>
+              <text x="277" y="97" text-anchor="middle">SCIs and RSRP;</text>
+              <text x="277" y="111" text-anchor="middle">initial Th</text>
+            </g>
+            <g data-step="3">
+              <rect class="box" x="8" y="72" width="200" height="40" rx="3"/>
+              <text x="108" y="88" class="lbl" text-anchor="middle">Step 5</text>
+              <text x="108" y="104" text-anchor="middle">exclude slots not monitored</text>
+            </g>
+            <g data-step="3">
+              <path class="box" d="M8,148 L24,128 L192,128 L208,148 L192,168 L24,168 z"/>
+              <text x="108" y="144" class="lbl" text-anchor="middle">Step 5a</text>
+              <text x="108" y="160" text-anchor="middle">|<tspan font-style="italic">S</tspan><tspan font-size="9" dy="3">A</tspan><tspan dy="-3">| &lt; </tspan><tspan font-style="italic">X</tspan><tspan> </tspan><tspan font-style="italic">M</tspan><tspan font-size="9" dy="3">total</tspan><tspan dy="-3">?</tspan></text>
+            </g>
+            <g data-step="3">
+              <rect class="box" x="234" y="136" width="64" height="24" rx="3"/>
+              <text x="266" y="152" text-anchor="middle"><tspan font-style="italic">S</tspan><tspan font-size="9" dy="3">A</tspan><tspan dy="-3"> ← ℛ</tspan></text>
+            </g>
+            <g data-step="4">
+              <rect class="box" x="8" y="184" width="200" height="40" rx="3"/>
+              <text x="108" y="200" class="lbl" text-anchor="middle">Step 6</text>
+              <text x="108" y="216" text-anchor="middle">exclude reservations above Th</text>
+            </g>
+            <g data-step="5">
+              <path class="box" d="M8,260 L24,240 L192,240 L208,260 L192,280 L24,280 z"/>
+              <text x="108" y="256" class="lbl" text-anchor="middle">Step 7</text>
+              <text x="108" y="272" text-anchor="middle">|<tspan font-style="italic">S</tspan><tspan font-size="9" dy="3">A</tspan><tspan dy="-3">| &lt; </tspan><tspan font-style="italic">X</tspan><tspan> </tspan><tspan font-style="italic">M</tspan><tspan font-size="9" dy="3">total</tspan><tspan dy="-3">?</tspan></text>
+            </g>
+            <g data-step="5">
+              <rect class="box" x="234" y="248" width="72" height="24" rx="3"/>
+              <text x="270" y="264" text-anchor="middle">Th + 3 dB</text>
+            </g>
+            <g data-step="6">
+              <rect class="box" x="8" y="302" width="200" height="40" rx="3"/>
+              <text x="108" y="318" class="lbl" text-anchor="middle">MAC</text>
+              <text x="108" y="334" text-anchor="middle">random choice in <tspan font-style="italic">S</tspan><tspan font-size="9" dy="3">A</tspan></text>
+            </g>
+            <text x="226" y="318" class="hdr">TS 38.321</text>
+            <text x="226" y="332" class="hdr">Sec. 5.22.1.1</text>
+            <path class="arr" d="M108,56 L108,70"/>
+            <path class="arr" d="M226,92 L210,92"/>
+            <path class="arr" d="M108,112 L108,126"/>
+            <path class="arr" d="M208,148 L232,148"/>
+            <text x="212" y="142" class="t-note">yes</text>
+            <path class="arr" d="M266,160 L266,198 L210,198"/>
+            <path class="arr" d="M318,118 L318,212 L210,212"/>
+            <path class="arr" d="M108,168 L108,182"/>
+            <text x="114" y="179" class="t-note">no</text>
+            <path class="arr" d="M108,224 L108,238"/>
+            <path class="arr" d="M208,260 L232,260"/>
+            <text x="212" y="254" class="t-note">yes</text>
+            <path class="arr" d="M306,260 L338,260 L338,36 L210,36"/>
+            <text x="274" y="30" class="t-note" text-anchor="middle">repeat from step 4</text>
+            <path class="arr" d="M108,280 L108,300"/>
+            <text x="114" y="294" class="t-note">no</text>
+          </svg>
+          <figcaption id="sel-flow-caption">The procedure, with the step numbers of the specification; filled:
+            the part this step explains.</figcaption>
+        </figure>
+        <div class="step-body" id="step-body"></div>
+      </div>
+    </div>
+    <section class="panel lab-side" aria-labelledby="controls-title">
+      <h3 id="controls-title" class="side-title">Parameters</h3>
+      <div class="controls">
+        <div class="control"><div class="control-head"><label for="t2"><i>T</i><sub>2</sub><span class="sr-only">, end of the selection window</span></label><output id="t2-out" for="t2" aria-hidden="true"></output></div>
+          <input type="range" id="t2" min="1" max="100" step="1"></div>
+        <div class="control"><div class="control-head"><label for="k">Neighbours <i>K</i></label><output id="k-out" for="k" aria-hidden="true"></output></div>
+          <input type="range" id="k" min="0" max="300" step="5"></div>
+        <div class="control"><div class="control-head"><label for="th">Initial Th<span class="sr-only">, RSRP threshold</span></label><output id="th-out" for="th" aria-hidden="true"></output></div>
+          <input type="range" id="th" min="-128" max="-70" step="2"></div>
+        <div class="control"><span class="label" id="lbl-x"><i>X</i><span class="sr-only">, share of the candidates that must remain</span></span>
+          <div class="segmented" data-key="x" role="group" aria-labelledby="lbl-x">
+            <button type="button" data-value="0.2">20%</button><button type="button" data-value="0.35">35%</button><button type="button" data-value="0.5">50%</button>
+          </div></div>
+        <div class="control"><span class="label" id="lbl-length"><i>L</i><sub>subCH</sub><span class="sr-only">, subchannels of a packet</span></span>
+          <div class="segmented" data-key="length" role="group" aria-labelledby="lbl-length">
+            <button type="button" data-value="1">1 subchannel</button><button type="button" data-value="2">2 subchannels</button>
+          </div></div>
+      </div>
+      <table class="lab-counts" id="sel-counts">
+        <caption>Counts for the configuration shown</caption>
+        <tbody id="sel-counts-body"></tbody>
+      </table>
+      <p class="lab-counts-note" id="sel-rounds" hidden></p>
+    </section>
+  </section>
+
+  <section class="wrap-up" id="wrap-up" aria-labelledby="wrap-up-recap"></section>
+
+  <section class="at-scale prose" aria-labelledby="at-scale">
+    <h2 id="at-scale">See it at scale</h2>
+    <p>In the preset <a href="../results/presets.html#nr_sbsps_highway"><code>nr_sbsps_highway</code></a>, 200
+      vehicles on a 2&nbsp;km highway run this selection whenever they need a new reservation, with the SCIs each of
+      them has decoded: 0.5&nbsp;ms slots, 5 subchannels and an initial threshold of −94&nbsp;dBm, the default, from
+      ETSI EN&nbsp;303&nbsp;798. Its reception
+      ratio, delay and age of information are in the gallery.</p>
+  </section>
+
+  <h2 id="simulator">In the simulator</h2>
+  <div class="prose">
+    <p>The lab runs the steps of <code>select_resources</code> in <code>wilabv2xsim.nr.mode2</code>, a pure
+      function of the Python package: from the window, the SCIs decoded and the vehicle's own transmissions, it
+      returns the chosen resource and the counts of the steps. On 160 random cases both give the same counts
+      (<a href="../results/validation.html#labs">check page</a>). A minimal call:</p>
+<pre><code>import numpy as np
+from wilabv2xsim.nr.mode2 import Mode2Params, Sci, select_resources
+
+params = Mode2Params(hd_rri_slots=(50,) + tuple(range(100, 1001, 100)))   # threshold -94 dBm, X = 20%
+sensed = [(Sci(slot=930, start=2, length=1, rri_slots=100), -85.0)]       # an SCI and its RSRP in dBm
+sel = select_resources(rng=np.random.default_rng(1), now_slot=1001, first_slot=1001, last_slot=1099,
+                       n_subchannels=5, length=1, n_tx=1, params=params,
+                       own_tx_slots=[960], sensed=sensed, rri_slots=100, reselection_counter=10)
+print(sel.slots, sel.starts, sel.candidates, sel.survivors, sel.threshold_dbm)</code></pre>
+    <p>It prints <code>[1048] [0] 485 484 -94.0</code>: the slot and the first subchannel chosen, the candidates
+      left by steps 5 and 5a, |<i>S</i><sub>A</sub>| and the final threshold.</p>
+    <p class="small muted">Not in the lab:
+      <a href="https://github.com/V2Xgithub/WiLabV2Xsim/wiki/Re-evaluation">re-evaluation</a> and
+      <a href="https://github.com/V2Xgithub/WiLabV2Xsim/wiki/Pre-emption">pre-emption</a>, which check a selected
+      resource again just before it is used. The simulator models re-evaluation, off by default
+      (<code>technology.sl_reevaluation_enable</code>); pre-emption is not modelled yet. The wiki page
+      <a href="https://github.com/V2Xgithub/WiLabV2Xsim/wiki/NR-Mode-2-Sensing-and-selection">Sensing and selection</a>
+      describes every parameter.</p>
+  </div>
+
+<!-- lesson-nav:start -->
+<nav class="lesson-pager" aria-label="Previous and next lesson">
+  <a class="prev" href="sharing-the-channel.html" rel="prev"><span class="dir"><span aria-hidden="true">← </span>Previous lesson</span><span class="title">Lesson 1: Sharing the channel</span></a>
+  <a class="next" href="age-of-information.html" rel="next"><span class="dir">Next lesson<span aria-hidden="true"> →</span></span><span class="title">Lesson 3: The age of information</span></a>
+</nav>
+<!-- lesson-nav:end -->
+</main>
+<!-- footer:start -->
+<footer class="site-footer">
+  <div class="inner">
+    <span>WiLabV2Xsim: a system-level simulator of V2X networks, in Python, MATLAB and Octave.</span>
+    <a href="https://github.com/V2Xgithub/WiLabV2Xsim">GitHub</a>
+    <a href="https://github.com/V2Xgithub/WiLabV2Xsim/wiki">Wiki</a>
+    <a href="../learn/glossary.html">Glossary</a>
+    <a href="../learn/misconceptions.html">Misconceptions</a>
+    <a href="../#cite">How to cite</a>
+  </div>
+</footer>
+<!-- footer:end -->
+<script type="module" src="../assets/lesson-select.js"></script>
+</body>
+</html>

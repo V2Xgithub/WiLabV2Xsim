@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- head:start -->
+<script>try{var t=localStorage.getItem("wilabv2xsim-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 22 22%22%3E%3Cstyle%3E.f{fill:%23eceae4}.t{fill:%235a90d6}.o{fill:%23173c6e}.c{fill:%23c02222}%40media (prefers-color-scheme:dark){.f{fill:%232a2a28}.t{fill:%233369ab}.o{fill:%23b0d1f8}.c{fill:%23e67373}}%3C/style%3E%3Crect class=%22f%22 x=%221%22 y=%221%22 width=%226%22 height=%226%22 rx=%221.5%22/%3E%3Crect class=%22t%22 x=%228%22 y=%221%22 width=%226%22 height=%226%22 rx=%221.5%22/%3E%3Crect class=%22f%22 x=%2215%22 y=%221%22 width=%226%22 height=%226%22 rx=%221.5%22/%3E%3Crect class=%22o%22 x=%221%22 y=%228%22 width=%226%22 height=%226%22 rx=%221.5%22/%3E%3Crect class=%22t%22 x=%228%22 y=%228%22 width=%226%22 height=%226%22 rx=%221.5%22/%3E%3Crect class=%22c%22 x=%2215%22 y=%228%22 width=%226%22 height=%226%22 rx=%221.5%22/%3E%3Crect class=%22o%22 x=%221%22 y=%2215%22 width=%226%22 height=%226%22 rx=%221.5%22/%3E%3Crect class=%22f%22 x=%228%22 y=%2215%22 width=%226%22 height=%226%22 rx=%221.5%22/%3E%3Crect class=%22c%22 x=%2215%22 y=%2215%22 width=%226%22 height=%226%22 rx=%221.5%22/%3E%3C/svg%3E">
+<meta name="theme-color" content="#f9f9f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d0d0d" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://v2xgithub.github.io/WiLabV2Xsim/learn/listen-before-talking.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="WiLabV2Xsim">
+<meta property="og:title" content="Listen before talking: IEEE 802.11p">
+<meta property="og:description" content="IEEE 802.11p broadcast access in an interactive lab: AIFS and backoff, frozen counters, same-slot collisions, hidden vehicles and overload.">
+<meta property="og:url" content="https://v2xgithub.github.io/WiLabV2Xsim/learn/listen-before-talking.html">
+<meta property="og:image" content="https://v2xgithub.github.io/WiLabV2Xsim/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The grid logo of WiLabV2Xsim and its name">
+<meta name="twitter:card" content="summary_large_image">
+<!-- head:end -->
+<title>Listen before talking: IEEE 802.11p · WiLabV2Xsim</title>
+<meta name="description" content="IEEE 802.11p broadcast access in an interactive lab: AIFS and backoff, frozen counters, same-slot collisions, hidden vehicles and overload.">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/lesson.css">
+<script type="module" src="../assets/site.js"></script>
+</head>
+<body>
+<!-- header:start -->
+<header class="site-header">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="inner">
+    <a class="brand" href="../">
+      <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true">
+        <rect x="1" y="1" width="6" height="6" rx="1.5" fill="var(--cell-free)"/><rect x="8" y="1" width="6" height="6" rx="1.5" fill="var(--cell-tx)"/><rect x="15" y="1" width="6" height="6" rx="1.5" fill="var(--cell-free)"/>
+        <rect x="1" y="8" width="6" height="6" rx="1.5" fill="var(--cell-own)"/><rect x="8" y="8" width="6" height="6" rx="1.5" fill="var(--cell-tx)"/><rect x="15" y="8" width="6" height="6" rx="1.5" fill="var(--cell-collision)"/>
+        <rect x="1" y="15" width="6" height="6" rx="1.5" fill="var(--cell-own)"/><rect x="8" y="15" width="6" height="6" rx="1.5" fill="var(--cell-free)"/><rect x="15" y="15" width="6" height="6" rx="1.5" fill="var(--cell-collision)"/>
+      </svg>
+      <span>WiLabV2Xsim</span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../learn/" aria-current="true">Learn</a>
+      <a href="../results/presets.html">Results</a>
+      <a href="../tools/try.html">Try it</a>
+      <a class="optional" href="https://github.com/V2Xgithub/WiLabV2Xsim/wiki">Wiki</a>
+      <a class="optional" href="https://github.com/V2Xgithub/WiLabV2Xsim">GitHub</a>
+      <button class="theme-toggle" type="button" aria-label="Theme: follows the system" title="Theme: follows the system">
+        <svg class="i-auto" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg>
+        <svg class="i-light" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3 3l1.4 1.4M11.6 11.6L13 13M3 13l1.4-1.4M11.6 4.4L13 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <svg class="i-dark" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 10.2A6 6 0 0 1 5.8 2.5a6 6 0 1 0 7.7 7.7z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+<!-- header:end -->
+<main id="main" class="lesson-sober">
+  <!-- noscript:start -->
+  <noscript><p class="callout notice">JavaScript is turned off in this browser. The steps of this lesson, its lab and its figures are written by scripts, so the page shows only its introduction and its notes. The <a href="glossary.html">glossary</a> and the background pages read without JavaScript.</p></noscript>
+  <!-- noscript:end -->
+  <div class="lesson-head prose">
+    <!-- lesson-head:start -->
+    <div class="eyebrow"><a href="./">Learn</a> · Lesson 4 of 5</div>
+    <!-- lesson-head:end -->
+    <h1>Listen before talking: IEEE 802.11p</h1>
+    <div class="lesson-meta"><span>About 15 minutes</span><span>IEEE 802.11 (OCB), ETSI ITS-G5</span><span>Compare with <a href="sharing-the-channel.html">lesson 1</a></span></div>
+  </div>
+
+  <div class="prose overview">
+    <p>802.11p has no resource grid and no reservations. There is one channel of 10&nbsp;MHz, and a vehicle that has a
+      packet listens first (<dfn data-term="csma-ca">CSMA/CA</dfn>): while the channel is busy it waits; once it is
+      idle, it waits a fixed time and a random number of slots, and then transmits the whole packet as one frame, in
+      <dfn data-term="broadcast">broadcast</dfn> to every vehicle around. Nobody plans ahead, nobody announces
+      anything. The lesson follows how a vehicle gets the channel, why its counter freezes, how collisions still
+      happen in the same slot, what a hidden vehicle is, and what overload does to a broadcast channel.</p>
+    <p>The lab shows time in slow motion: one row per vehicle, a few milliseconds wide. Every vehicle sends a 300-byte
+      packet every 100&nbsp;ms, at <dfn data-term="mcs">MCS</dfn>&nbsp;2 (QPSK&nbsp;1/2, 6&nbsp;Mb/s).</p>
+  </div>
+
+  <section class="lab" aria-labelledby="lab-title">
+    <h2 class="sr-only" id="lab-title">The lab</h2>
+    <div class="lab-main">
+      <figure class="panel">
+        <div id="road-box">
+          <svg id="road" role="img" aria-label="The road, with the vehicles and the one we follow"></svg>
+          <p class="small muted" id="road-note" style="margin:2px 0 10px"></p>
+        </div>
+        <div class="canvas-wrap"><canvas id="timeline" role="img" aria-label="Timeline of the channel and of the vehicles that have a packet to send."></canvas></div>
+        <div class="grid-axis" id="time-axis" aria-hidden="true"></div>
+        <ul class="legend" id="timeline-legend"></ul>
+        <p class="small" id="lab-now" style="margin:8px 0 0;font-variant-numeric:tabular-nums"></p>
+        <figcaption id="timeline-caption">The top row is the channel as the followed vehicle hears it: at one point,
+          every frame. The rows below are vehicles: at one point, those that have a packet to send; on the road, the
+          followed vehicle and the vehicles 300&nbsp;m behind and 300&nbsp;m ahead of it. Time runs to the right; the
+          right edge is now.</figcaption>
+      </figure>
+      <div class="panel">
+        <ol class="stepper" id="stepper" aria-label="Steps of the lesson"></ol>
+        <div class="step-nav">
+          <button class="button" type="button" id="prev">← Previous</button>
+          <span class="step-count" id="step-count"></span>
+          <button class="button primary" type="button" id="next">Next step →</button>
+        </div>
+        <div class="step-body" id="step-body"></div>
+      </div>
+    </div>
+    <section class="panel lab-side" aria-labelledby="controls-title">
+      <h3 id="controls-title" class="side-title">Controls</h3>
+      <div class="controls">
+        <div class="control"><span class="label" id="lbl-scenario">Where the vehicles are</span>
+          <div class="segmented" data-key="scenario" role="group" aria-labelledby="lbl-scenario">
+            <button type="button" data-value="point">All at one point</button><button type="button" data-value="road">On a road</button>
+          </div></div>
+        <div class="control"><div class="control-head"><label for="n">Vehicles</label><output id="n-out" for="n" aria-hidden="true"></output></div>
+          <input type="range" id="n" min="2" max="300" step="1"></div>
+        <div class="control"><span class="label" id="lbl-speed">Speed</span>
+          <div class="segmented" data-key="speed" role="group" aria-labelledby="lbl-speed">
+            <button type="button" data-value="slow">Slow motion</button><button type="button" data-value="fast">Faster</button>
+          </div></div>
+        <div class="transport">
+          <button class="button" type="button" id="play">Pause</button>
+          <button class="button" type="button" id="fast">+5 s</button>
+        </div>
+      </div>
+      <table class="lab-counts">
+        <caption>Results for the configuration shown</caption>
+        <tbody id="stats"></tbody>
+      </table>
+      <p class="lab-counts-note" id="stats-note"></p>
+      <p class="small" style="margin:12px 0 0"><a id="try-link" href="../tools/try.html#preset=ieee80211p_highway&amp;set=simulation.duration_s=2">Run this configuration in the simulator</a><span
+        class="muted">: 2&nbsp;s of the Python simulator, in your browser.</span></p>
+    </section>
+  </section>
+
+  <h2 id="curve-title">The whole curve</h2>
+  <figure class="panel">
+    <div id="curve"></div>
+    <figcaption id="curve-caption"></figcaption>
+  </figure>
+
+  <section class="wrap-up" id="wrap-up" aria-labelledby="wrap-up-recap"></section>
+
+  <section class="at-scale prose" aria-labelledby="at-scale">
+    <h2 id="at-scale">See it at scale</h2>
+    <p>The preset <a href="../results/presets.html#ieee80211p_highway"><code>ieee80211p_highway</code></a>
+      runs the same MAC on a 2&nbsp;km highway with six lanes and 200 moving vehicles, the 3GPP highway path loss and
+      3&nbsp;dB of shadowing: there the PRR is 0.93 at 100&nbsp;m and 0.81 at 300&nbsp;m.
+      <a href="../results/presets.html#metric=prr&amp;compare=ieee80211p_highway,nr_sbsps_highway">Compare it with
+      NR Mode&nbsp;2 (SB-SPS) in the gallery →</a></p>
+  </section>
+
+  <h2 id="simulator">In the simulator</h2>
+  <div class="prose">
+    <p>The points come from the Python version of WiLabV2Xsim on the same scenarios. The MAC is
+      <code>wilabv2xsim.ieee80211p.mac</code>; the lab runs a JavaScript port of its rules, compared with the
+      simulator as <a href="../results/validation.html#labs">How the labs are checked</a> describes. To run the road
+      yourself:</p>
+<pre><code>from wilabv2xsim.simulation import run
+
+r = run({
+    "simulation": {"duration_s": 10, "seed": 1},
+    "scenario": {"type": "fixed", "n_nodes": 80, "spacing_m": 25},
+    "traffic": {"interval": {"type": "periodic", "period_s": 0.1}, "size": {"type": "fixed", "bytes": 300}},
+    "channel": {"path_loss": {"model": "winner_b1"}, "shadowing_std_db": 0},
+    "technology": {"type": "ieee80211p", "mcs": 2},
+})
+print(r.prr())                     # PRR by distance</code></pre>
+    <p class="small muted">The wiki page
+      <a href="https://github.com/V2Xgithub/WiLabV2Xsim/wiki/IEEE-802.11p">IEEE 802.11p</a> describes every parameter.
+      Next: <a href="one-link.html">lesson 5, one link on the highway</a>, or the <a href="./">list of lessons</a>.</p>
+  </div>
+<!-- lesson-nav:start -->
+<nav class="lesson-pager" aria-label="Previous and next lesson">
+  <a class="prev" href="age-of-information.html" rel="prev"><span class="dir"><span aria-hidden="true">← </span>Previous lesson</span><span class="title">Lesson 3: The age of information</span></a>
+  <a class="next" href="one-link.html" rel="next"><span class="dir">Next lesson<span aria-hidden="true"> →</span></span><span class="title">Lesson 5: One link on the highway</span></a>
+</nav>
+<!-- lesson-nav:end -->
+</main>
+<!-- footer:start -->
+<footer class="site-footer">
+  <div class="inner">
+    <span>WiLabV2Xsim: a system-level simulator of V2X networks, in Python, MATLAB and Octave.</span>
+    <a href="https://github.com/V2Xgithub/WiLabV2Xsim">GitHub</a>
+    <a href="https://github.com/V2Xgithub/WiLabV2Xsim/wiki">Wiki</a>
+    <a href="../learn/glossary.html">Glossary</a>
+    <a href="../learn/misconceptions.html">Misconceptions</a>
+    <a href="../#cite">How to cite</a>
+  </div>
+</footer>
+<!-- footer:end -->
+<script type="module" src="../assets/lesson-p11.js"></script>
+</body>
+</html>

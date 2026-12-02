@@ -1,0 +1,922 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- head:start -->
+<script>try{var t=localStorage.getItem("wilabv2xsim-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 22 22%22%3E%3Cstyle%3E.f{fill:%23eceae4}.t{fill:%235a90d6}.o{fill:%23173c6e}.c{fill:%23c02222}%40media (prefers-color-scheme:dark){.f{fill:%232a2a28}.t{fill:%233369ab}.o{fill:%23b0d1f8}.c{fill:%23e67373}}%3C/style%3E%3Crect class=%22f%22 x=%221%22 y=%221%22 width=%226%22 height=%226%22 rx=%221.5%22/%3E%3Crect class=%22t%22 x=%228%22 y=%221%22 width=%226%22 height=%226%22 rx=%221.5%22/%3E%3Crect class=%22f%22 x=%2215%22 y=%221%22 width=%226%22 height=%226%22 rx=%221.5%22/%3E%3Crect class=%22o%22 x=%221%22 y=%228%22 width=%226%22 height=%226%22 rx=%221.5%22/%3E%3Crect class=%22t%22 x=%228%22 y=%228%22 width=%226%22 height=%226%22 rx=%221.5%22/%3E%3Crect class=%22c%22 x=%2215%22 y=%228%22 width=%226%22 height=%226%22 rx=%221.5%22/%3E%3Crect class=%22o%22 x=%221%22 y=%2215%22 width=%226%22 height=%226%22 rx=%221.5%22/%3E%3Crect class=%22f%22 x=%228%22 y=%2215%22 width=%226%22 height=%226%22 rx=%221.5%22/%3E%3Crect class=%22c%22 x=%2215%22 y=%2215%22 width=%226%22 height=%226%22 rx=%221.5%22/%3E%3C/svg%3E">
+<meta name="theme-color" content="#f9f9f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d0d0d" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://v2xgithub.github.io/WiLabV2Xsim/learn/glossary.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="WiLabV2Xsim">
+<meta property="og:title" content="Glossary">
+<meta property="og:description" content="The terms of the V2X lessons in plain words: NR sidelink Mode 2, IEEE 802.11p, the radio link and the metrics, with where each one is taught.">
+<meta property="og:url" content="https://v2xgithub.github.io/WiLabV2Xsim/learn/glossary.html">
+<meta property="og:image" content="https://v2xgithub.github.io/WiLabV2Xsim/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The grid logo of WiLabV2Xsim and its name">
+<meta name="twitter:card" content="summary_large_image">
+<!-- head:end -->
+<title>Glossary · WiLabV2Xsim</title>
+<meta name="description" content="The terms of the V2X lessons in plain words: NR sidelink Mode 2, IEEE 802.11p, the radio link and the metrics, with where each one is taught.">
+<link rel="stylesheet" href="../assets/site.css">
+<script type="module" src="../assets/site.js"></script>
+<style>
+  .gloss-page { max-width: 780px; }
+  .gloss-index { margin: 18px 0 8px; }
+  .gloss-index h2 { font-size: 1rem; margin: 0 0 6px; }
+  .gloss-index ul { columns: 15rem; column-gap: 24px; list-style: none; margin: 0; padding: 0; font-size: 0.9rem; }
+  .gloss-index li { break-inside: avoid; padding: 1px 0; }
+  .gloss-topic h2 { margin-top: 1.8em; }
+  .gloss-list { margin: 0; }
+  .gloss-entry { border-top: 1px solid var(--grid); padding: 12px 12px 12px 12px; margin: 0 -12px; }
+  .gloss-entry:target { background: var(--surface-2); box-shadow: inset 2px 0 0 var(--text-primary); }
+  .gloss-entry dt { font-size: 1.05rem; font-weight: 650; }
+  .gloss-entry dt dfn { font-style: normal; }
+  .gloss-entry dd { margin: 4px 0 0; }
+  .gloss-entry dd p { margin: 0.3em 0; }
+  .gloss-long { color: var(--text-secondary); }
+  .gloss-facts { list-style: none; margin: 6px 0 0; padding: 0; font-size: 0.875rem; color: var(--text-secondary); }
+  .gloss-facts li { margin: 2px 0; }
+  .gloss-facts .k { color: var(--text-muted); font-weight: 600; }
+  .gloss-entry:target .gloss-facts .k { color: var(--text-secondary); }   /* on the tinted background */
+  .gloss-facts code { font-size: 0.82rem; overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<!-- header:start -->
+<header class="site-header">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="inner">
+    <a class="brand" href="../">
+      <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true">
+        <rect x="1" y="1" width="6" height="6" rx="1.5" fill="var(--cell-free)"/><rect x="8" y="1" width="6" height="6" rx="1.5" fill="var(--cell-tx)"/><rect x="15" y="1" width="6" height="6" rx="1.5" fill="var(--cell-free)"/>
+        <rect x="1" y="8" width="6" height="6" rx="1.5" fill="var(--cell-own)"/><rect x="8" y="8" width="6" height="6" rx="1.5" fill="var(--cell-tx)"/><rect x="15" y="8" width="6" height="6" rx="1.5" fill="var(--cell-collision)"/>
+        <rect x="1" y="15" width="6" height="6" rx="1.5" fill="var(--cell-own)"/><rect x="8" y="15" width="6" height="6" rx="1.5" fill="var(--cell-free)"/><rect x="15" y="15" width="6" height="6" rx="1.5" fill="var(--cell-collision)"/>
+      </svg>
+      <span>WiLabV2Xsim</span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../learn/" aria-current="true">Learn</a>
+      <a href="../results/presets.html">Results</a>
+      <a href="../tools/try.html">Try it</a>
+      <a class="optional" href="https://github.com/V2Xgithub/WiLabV2Xsim/wiki">Wiki</a>
+      <a class="optional" href="https://github.com/V2Xgithub/WiLabV2Xsim">GitHub</a>
+      <button class="theme-toggle" type="button" aria-label="Theme: follows the system" title="Theme: follows the system">
+        <svg class="i-auto" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg>
+        <svg class="i-light" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3 3l1.4 1.4M11.6 11.6L13 13M3 13l1.4-1.4M11.6 4.4L13 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <svg class="i-dark" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 10.2A6 6 0 0 1 5.8 2.5a6 6 0 1 0 7.7 7.7z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+<!-- header:end -->
+<main id="main">
+  <div class="gloss-page">
+    <div class="eyebrow"><a href="./">Learn</a> · Glossary</div>
+    <h1>Glossary</h1>
+    <p class="lead">The words of the lessons, in plain terms.</p>
+    <p>Each term says where a lesson teaches it, the parameter of the simulator that sets it, and where the
+      standard defines it. In the lessons, a term with a dotted underline opens its definition when you point at
+      it, focus it or tap it. The <a href="https://github.com/V2Xgithub/WiLabV2Xsim/wiki/Glossary">glossary of the
+      wiki</a> covers the rest of the simulator.</p>
+<!-- glossary:start -->
+<nav class="gloss-index" aria-labelledby="gloss-index-title">
+  <h2 id="gloss-index-title">All the terms, A to Z</h2>
+  <ul>
+    <li><a href="#aoi">Age of information (AoI)</a></li>
+    <li><a href="#aifs">AIFS (arbitration inter-frame space)</a></li>
+    <li><a href="#backoff">Backoff</a></li>
+    <li><a href="#blockage">Blockage by vehicles (NLOSv)</a></li>
+    <li><a href="#broadcast">Broadcast</a></li>
+    <li><a href="#cca">CCA (clear channel assessment)</a></li>
+    <li><a href="#co-located">Co-located vehicles</a></li>
+    <li><a href="#collision">Collision</a></li>
+    <li><a href="#confidence-interval">Confidence interval</a></li>
+    <li><a href="#contention-window">Contention window (CW)</a></li>
+    <li><a href="#csma-ca">CSMA/CA (carrier-sense multiple access with collision avoidance)</a></li>
+    <li><a href="#dbm">dB and dBm</a></li>
+    <li><a href="#delay">Delay and delay budget</a></li>
+    <li><a href="#dmrs">DMRS (demodulation reference signal)</a></li>
+    <li><a href="#half-duplex">Half duplex</a></li>
+    <li><a href="#harq-feedback">HARQ feedback (PSFCH)</a></li>
+    <li><a href="#hidden-vehicle">Hidden vehicle</a></li>
+    <li><a href="#p-keep">Keep probability (Pkeep)</a></li>
+    <li><a href="#link-budget">Link budget</a></li>
+    <li><a href="#lte-v2x">LTE-V2X</a></li>
+    <li><a href="#mcs">MCS (modulation and coding scheme)</a></li>
+    <li><a href="#mode-2">Mode 2 (NR sidelink)</a></li>
+    <li><a href="#noise-figure">Noise figure</a></li>
+    <li><a href="#nr-v2x">NR-V2X (5G V2X)</a></li>
+    <li><a href="#numerology">Numerology (subcarrier spacing)</a></li>
+    <li><a href="#prr">Packet reception ratio (PRR)</a></li>
+    <li><a href="#path-loss">Path loss</a></li>
+    <li><a href="#paoi">Peak age of information (PAoI)</a></li>
+    <li><a href="#pre-emption">Pre-emption</a></li>
+    <li><a href="#preset">Preset</a></li>
+    <li><a href="#pscch-pssch">PSCCH and PSSCH</a></li>
+    <li><a href="#re-evaluation">Re-evaluation</a></li>
+    <li><a href="#reselection-counter">Reselection counter</a></li>
+    <li><a href="#reservation">Reservation</a></li>
+    <li><a href="#resource">Resource</a></li>
+    <li><a href="#resource-block">Resource block (PRB)</a></li>
+    <li><a href="#resource-pool">Resource pool</a></li>
+    <li><a href="#rsrp">RSRP (reference signal received power)</a></li>
+    <li><a href="#rsrp-threshold">RSRP threshold</a></li>
+    <li><a href="#sb-ds">SB-DS (sensing-based dynamic scheduling)</a></li>
+    <li><a href="#sb-sps">SB-SPS (sensing-based semi-persistent scheduling)</a></li>
+    <li><a href="#sci">SCI (sidelink control information)</a></li>
+    <li><a href="#seed">Seed</a></li>
+    <li><a href="#selection-window">Selection window</a></li>
+    <li><a href="#sensing-window">Sensing window</a></li>
+    <li><a href="#shadowing">Shadowing</a></li>
+    <li><a href="#sidelink">Sidelink</a></li>
+    <li><a href="#sinr">SINR (signal-to-interference-plus-noise ratio)</a></li>
+    <li><a href="#slot">Slot</a></li>
+    <li><a href="#snr">SNR (signal-to-noise ratio)</a></li>
+    <li><a href="#subchannel">Subchannel</a></li>
+    <li><a href="#v2x">V2X (vehicle-to-everything)</a></li>
+    <li><a href="#x-percent-rule">X% rule</a></li>
+  </ul>
+</nav>
+
+<section class="gloss-topic" aria-labelledby="topic-v2x-and-sidelink">
+<h2 id="topic-v2x-and-sidelink">V2X and the sidelink</h2>
+<dl class="gloss-list">
+  <div class="gloss-entry" id="v2x">
+    <dt><dfn>V2X (vehicle-to-everything)</dfn></dt>
+    <dd>
+      <p>Radio communication between a vehicle and what is around it: other vehicles, the road infrastructure, pedestrians and the network. WiLabV2Xsim simulates the direct broadcast between vehicles.</p>
+      <p class="gloss-long">Vehicles broadcast short status messages, with their position, speed and heading, up to ten times a second, so that their neighbours know where they are. Two families of radio technologies carry them: IEEE 802.11p, also called ITS-G5 or DSRC, and the cellular sidelink of LTE-V2X and 5G NR V2X. The Python version of WiLabV2Xsim simulates IEEE 802.11p and the NR sidelink in Mode 2.</p>
+      <ul class="gloss-facts">
+        <li><span class="k">Taught in:</span> <a href="sharing-the-channel.html">Lesson 1 (Sharing the channel)</a></li>
+        <li><span class="k">On this site:</span> <a href="../">Home</a></li>
+        <li><span class="k">Wiki:</span> <a href="https://github.com/V2Xgithub/WiLabV2Xsim/wiki/Home">Home</a></li>
+        <li><span class="k">See also:</span> <a href="#sidelink">Sidelink</a>, <a href="#broadcast">Broadcast</a>, <a href="#lte-v2x">LTE-V2X</a>, <a href="#nr-v2x">NR-V2X (5G V2X)</a></li>
+      </ul>
+    </dd>
+  </div>
+  <div class="gloss-entry" id="sidelink">
+    <dt><dfn>Sidelink</dfn></dt>
+    <dd>
+      <p>The direct radio link between two devices, here two vehicles, with no base station in between.</p>
+      <p class="gloss-long">3GPP calls the interface of this link PC5. On the NR sidelink the vehicles share a pool of resources (slots and subchannels); in Mode 2 each vehicle chooses its own.</p>
+      <ul class="gloss-facts">
+        <li><span class="k">Taught in:</span> <a href="sharing-the-channel.html">Lesson 1 (Sharing the channel)</a></li>
+        <li><span class="k">Standard:</span> TS 23.287 (the PC5 reference point)</li>
+        <li><span class="k">Wiki:</span> <a href="https://github.com/V2Xgithub/WiLabV2Xsim/wiki/NR-Mode-2">NR sidelink Mode 2</a></li>
+        <li><span class="k">See also:</span> <a href="#mode-2">Mode 2 (NR sidelink)</a>, <a href="#resource">Resource</a>, <a href="#lte-v2x">LTE-V2X</a>, <a href="#nr-v2x">NR-V2X (5G V2X)</a></li>
+      </ul>
+    </dd>
+  </div>
+  <div class="gloss-entry" id="lte-v2x">
+    <dt><dfn>LTE-V2X</dfn></dt>
+    <dd>
+      <p>The cellular sidelink of 3GPP Release 14 (2017), built on LTE: subframes of 1 ms, broadcast only, and a Mode 4 in which each vehicle chooses its resources by sensing. NR-V2X descends from it.</p>
+      <p class="gloss-long">It was designed mainly for the awareness messages that vehicles broadcast periodically for road safety, and also for warnings triggered by events: the SCI in one stage beside the data, at most one blind retransmission, and a selection that ranks the candidates left after the exclusions by their average received power. The MATLAB versions up to 6.2 model it; MATLAB 7.0 and the Python version do not.</p>
+      <ul class="gloss-facts">
+        <li><span class="k">On this site:</span> <a href="lte-and-nr.html">LTE-V2X and NR-V2X</a></li>
+        <li><span class="k">Standard:</span> TS 36.213 Sec. 14.1.1.6; TS 36.321 Sec. 5.14</li>
+        <li><span class="k">Wiki:</span> <a href="https://github.com/V2Xgithub/WiLabV2Xsim/wiki/LTE-V2X">LTE-V2X</a></li>
+        <li><span class="k">See also:</span> <a href="#nr-v2x">NR-V2X (5G V2X)</a>, <a href="#mode-2">Mode 2 (NR sidelink)</a>, <a href="#sidelink">Sidelink</a></li>
+      </ul>
+    </dd>
+  </div>
+  <div class="gloss-entry" id="nr-v2x">
+    <dt><dfn>NR-V2X (5G V2X)</dfn></dt>
+    <dd>
+      <p>The cellular sidelink of 3GPP Release 16 (2020), built on 5G New Radio: slots of 1 to 0.125 ms, the SCI in two stages, broadcast, groupcast and unicast. It complements LTE-V2X, and its Mode 2 descends from Mode 4 of LTE-V2X.</p>
+      <p class="gloss-long">Besides road-safety messages it serves traffic that is periodic or aperiodic, often of variable size, for platooning, sensor sharing and remote driving (TS 22.186); hence re-evaluation, pre-emption and HARQ feedback. The Python version of WiLabV2Xsim models its Mode 2 in broadcast.</p>
+      <ul class="gloss-facts">
+        <li><span class="k">On this site:</span> <a href="lte-and-nr.html">LTE-V2X and NR-V2X</a>, <a href="resource-grid.html">The resource grid of the NR sidelink</a></li>
+        <li><span class="k">Standard:</span> TR 37.985; TR 38.885 Sec. 4; TS 38.214 Sec. 8</li>
+        <li><span class="k">Wiki:</span> <a href="https://github.com/V2Xgithub/WiLabV2Xsim/wiki/NR-Mode-2">NR sidelink Mode 2</a></li>
+        <li><span class="k">See also:</span> <a href="#lte-v2x">LTE-V2X</a>, <a href="#mode-2">Mode 2 (NR sidelink)</a>, <a href="#slot">Slot</a></li>
+      </ul>
+    </dd>
+  </div>
+  <div class="gloss-entry" id="broadcast">
+    <dt><dfn>Broadcast</dfn></dt>
+    <dd>
+      <p>A transmission meant for every vehicle in range, not for one receiver. Nobody acknowledges it, so the sender never learns whether it arrived.</p>
+      <p class="gloss-long">Without acknowledgements there is no retransmission on request, and in IEEE 802.11p the contention window never doubles after a collision. The NR sidelink can repeat a packet blindly, without feedback (technology.n_transmissions, 1 by default).</p>
+      <ul class="gloss-facts">
+        <li><span class="k">Taught in:</span> <a href="listen-before-talking.html#step-3">Lesson 4, step 3 (Listen before talking)</a></li>
+        <li><span class="k">Parameter:</span> <code>technology.n_transmissions</code></li>
+        <li><span class="k">Wiki:</span> <a href="https://github.com/V2Xgithub/WiLabV2Xsim/wiki/IEEE-802.11p#channel-access">IEEE 802.11p</a></li>
+        <li><span class="k">See also:</span> <a href="#contention-window">Contention window (CW)</a>, <a href="#collision">Collision</a>, <a href="#harq-feedback">HARQ feedback (PSFCH)</a></li>
+      </ul>
+    </dd>
+  </div>
+  <div class="gloss-entry" id="harq-feedback">
+    <dt><dfn>HARQ feedback (PSFCH)</dfn></dt>
+    <dd>
+      <p>NR-V2X, in unicast and groupcast: the receivers report on the feedback channel, the PSFCH, whether they decoded a transmission, and the sender retransmits only if needed. Broadcast and LTE-V2X have no feedback. Not in the Python version yet.</p>
+      <p class="gloss-long">The PSFCH takes two symbols near the end of one slot in every 1, 2 or 4 of the pool, before the guard symbol. Without feedback, a sender that wants more reliability repeats its packet blindly: technology.n_transmissions in the simulator, up to 3 transmissions announced by one SCI.</p>
+      <ul class="gloss-facts">
+        <li><span class="k">On this site:</span> <a href="lte-and-nr.html#generations">LTE-V2X and NR-V2X</a></li>
+        <li><span class="k">Parameter:</span> <code>technology.n_transmissions</code></li>
+        <li><span class="k">Standard:</span> TS 38.213 Sec. 16.3</li>
+        <li><span class="k">Wiki:</span> <a href="https://github.com/V2Xgithub/WiLabV2Xsim/wiki/HARQ-feedback">HARQ feedback</a></li>
+        <li><span class="k">See also:</span> <a href="#broadcast">Broadcast</a>, <a href="#nr-v2x">NR-V2X (5G V2X)</a>, <a href="#sci">SCI (sidelink control information)</a></li>
+      </ul>
+    </dd>
+  </div>
+  <div class="gloss-entry" id="mode-2">
+    <dt><dfn>Mode 2 (NR sidelink)</dfn></dt>
+    <dd>
+      <p>The mode of the NR sidelink in which each vehicle chooses its own resources by sensing the channel, without the base station. In Mode 1 the base station assigns them.</p>
+      <p class="gloss-long">Because nobody coordinates the choice, two vehicles may pick the same resource. The selection procedure of TS 38.214 Sec. 8.1.4 makes that less likely, with two schedulings, SB-SPS and SB-DS; lessons 1 and 2 show what it avoids and what it cannot. It descends from Mode 4 of LTE-V2X.</p>
+      <ul class="gloss-facts">
+        <li><span class="k">Taught in:</span> <a href="sharing-the-channel.html">Lesson 1 (Sharing the channel)</a>, <a href="choosing-a-resource.html#step-1">Lesson 2, step 1 (Choosing a resource)</a></li>
+        <li><span class="k">On this site:</span> <a href="lte-and-nr.html#selection">LTE-V2X and NR-V2X</a></li>
+        <li><span class="k">Standard:</span> TS 38.214 Sec. 8.1.4; TS 38.321 Sec. 5.22</li>
+        <li><span class="k">Wiki:</span> <a href="https://github.com/V2Xgithub/WiLabV2Xsim/wiki/NR-Mode-2">NR sidelink Mode 2</a></li>
+        <li><span class="k">See also:</span> <a href="#sb-sps">SB-SPS (sensing-based semi-persistent scheduling)</a>, <a href="#sb-ds">SB-DS (sensing-based dynamic scheduling)</a>, <a href="#sci">SCI (sidelink control information)</a>, <a href="#lte-v2x">LTE-V2X</a></li>
+      </ul>
+    </dd>
+  </div>
+  <div class="gloss-entry" id="sb-sps">
+    <dt><dfn>SB-SPS (sensing-based semi-persistent scheduling)</dfn></dt>
+    <dd>
+      <p>A Mode 2 scheduling in which a vehicle keeps the resource it selected for several packets, one per reservation period, and announces the reservation in its SCI so that the others can avoid it.</p>
+      <p class="gloss-long">How many packets is set by the reselection counter, 5 to 15 for a period of 100 ms or more. When it runs out, the vehicle keeps the resource with the keep probability, or selects a new one. Because a reservation lasts, a collision between two reservations lasts too: it repeats period after period until one of them ends.</p>
+      <ul class="gloss-facts">
+        <li><span class="k">Taught in:</span> <a href="sharing-the-channel.html#step-3">Lesson 1, step 3 (Sharing the channel)</a>, <a href="age-of-information.html#step-3">Lesson 3, step 3 (The age of information)</a></li>
+        <li><span class="k">Parameters:</span> <code>technology.scheduling</code>, <code>technology.rri_ms</code></li>
+        <li><span class="k">Standard:</span> TS 38.214 Sec. 8.1.4; TS 38.321 Sec. 5.22.1</li>
+        <li><span class="k">Wiki:</span> <a href="https://github.com/V2Xgithub/WiLabV2Xsim/wiki/NR-Mode-2-SB-SPS">SB-SPS and the reselection counter</a></li>
+        <li><span class="k">See also:</span> <a href="#reservation">Reservation</a>, <a href="#reselection-counter">Reselection counter</a>, <a href="#p-keep">Keep probability (Pkeep)</a>, <a href="#sb-ds">SB-DS (sensing-based dynamic scheduling)</a></li>
+      </ul>
+    </dd>
+  </div>
+  <div class="gloss-entry" id="sb-ds">
+    <dt><dfn>SB-DS (sensing-based dynamic scheduling)</dfn></dt>
+    <dd>
+      <p>A Mode 2 scheduling in which a vehicle selects a new resource for every packet. Its SCI announces nothing beyond the current packet, so the others cannot avoid its next one.</p>
+      <p class="gloss-long">Collisions do not repeat on purpose: each packet takes its chances anew. With vehicles at one point and one subchannel, SB-DS behaves as slotted ALOHA, which the validation page uses as an exact reference.</p>
+      <ul class="gloss-facts">
+        <li><span class="k">Taught in:</span> <a href="sharing-the-channel.html#step-2">Lesson 1, step 2 (Sharing the channel)</a>, <a href="age-of-information.html#step-3">Lesson 3, step 3 (The age of information)</a></li>
+        <li><span class="k">On this site:</span> <a href="../results/validation.html#aloha">Validation: SB-DS as slotted ALOHA</a></li>
+        <li><span class="k">Parameter:</span> <code>technology.scheduling</code></li>
+        <li><span class="k">Standard:</span> TS 38.214 Sec. 8.1.4</li>
+        <li><span class="k">Wiki:</span> <a href="https://github.com/V2Xgithub/WiLabV2Xsim/wiki/NR-Mode-2">NR sidelink Mode 2</a></li>
+        <li><span class="k">See also:</span> <a href="#sb-sps">SB-SPS (sensing-based semi-persistent scheduling)</a>, <a href="#sci">SCI (sidelink control information)</a></li>
+      </ul>
+    </dd>
+  </div>
+</dl>
+</section>
+
+<section class="gloss-topic" aria-labelledby="topic-nr-resources">
+<h2 id="topic-nr-resources">NR sidelink resources</h2>
+<dl class="gloss-list">
+  <div class="gloss-entry" id="numerology">
+    <dt><dfn>Numerology (subcarrier spacing)</dfn></dt>
+    <dd>
+      <p>The index μ that sets the subcarrier spacing of NR to 15·2^μ kHz: 15, 30 or 60 kHz for μ = 0, 1 or 2 in FR1. Doubling the spacing halves the symbols, so it halves the slot and doubles the width of a resource block.</p>
+      <p class="gloss-long">A wider spacing tolerates the frequency shifts of fast vehicles better and gives shorter slots; a narrower one gives longer symbols, whose cyclic prefix absorbs longer echoes. The simulator models the channel per transmission, so in it the spacing changes only the slot, the number of resource blocks in the channel and their width, hence the noise that an allocation collects.</p>
+      <ul class="gloss-facts">
+        <li><span class="k">On this site:</span> <a href="resource-grid.html#blocks">The resource grid of the NR sidelink</a></li>
+        <li><span class="k">Parameter:</span> <code>technology.scs_khz</code></li>
+        <li><span class="k">Standard:</span> TS 38.211 Sec. 4.2 and 8.2.2</li>
+        <li><span class="k">Wiki:</span> <a href="https://github.com/V2Xgithub/WiLabV2Xsim/wiki/NR-Mode-2-Resource-pool">Resource pool and packet size</a></li>
+        <li><span class="k">See also:</span> <a href="#slot">Slot</a>, <a href="#resource-block">Resource block (PRB)</a></li>
+      </ul>
+    </dd>
+  </div>
+  <div class="gloss-entry" id="resource-block">
+    <dt><dfn>Resource block (PRB)</dfn></dt>
+    <dd>
+      <p>Twelve adjacent subcarriers: 180 kHz at a spacing of 15 kHz, 360 kHz at 30 kHz. How many fit in a channel is fixed by the standard: 51 in 20 MHz at 30 kHz.</p>
+      <p class="gloss-long">The sidelink groups them in subchannels of 10 to 100 resource blocks, in eight sizes; the resource blocks of the channel left over after the last whole subchannel are unused, as the standard prescribes.</p>
+      <ul class="gloss-facts">
+        <li><span class="k">On this site:</span> <a href="resource-grid.html#blocks">The resource grid of the NR sidelink</a></li>
+        <li><span class="k">Parameters:</span> <code>technology.bandwidth_mhz</code>, <code>technology.sl_subchannel_size</code></li>
+        <li><span class="k">Standard:</span> TS 38.211 Sec. 4.4.4.1; TS 38.101-1 Table 5.3.2-1</li>
+        <li><span class="k">Wiki:</span> <a href="https://github.com/V2Xgithub/WiLabV2Xsim/wiki/NR-Mode-2-Resource-pool">Resource pool and packet size</a></li>
+        <li><span class="k">See also:</span> <a href="#numerology">Numerology (subcarrier spacing)</a>, <a href="#subchannel">Subchannel</a></li>
+      </ul>
+    </dd>
+  </div>
+  <div class="gloss-entry" id="slot">
+    <dt><dfn>Slot</dfn></dt>
+    <dd>
+      <p>The time unit of NR: 14 OFDM symbols with the normal cyclic prefix, 1 ms at a subcarrier spacing of 15 kHz, 0.5 ms at 30 kHz and 0.25 ms at 60 kHz. A sidelink transmission occupies one slot.</p>
+      <p class="gloss-long">IEEE 802.11p uses the same word for something else: the 13 µs step in which the backoff counts down.</p>
+      <ul class="gloss-facts">
+        <li><span class="k">Taught in:</span> <a href="sharing-the-channel.html#step-1">Lesson 1, step 1 (Sharing the channel)</a>, <a href="listen-before-talking.html#step-1">Lesson 4, step 1 (Listen before talking)</a></li>
+        <li><span class="k">On this site:</span> <a href="resource-grid.html#blocks">The resource grid of the NR sidelink</a></li>
+        <li><span class="k">Parameter:</span> <code>technology.scs_khz</code></li>
+        <li><span class="k">Wiki:</span> <a href="https://github.com/V2Xgithub/WiLabV2Xsim/wiki/NR-Mode-2-Resource-pool">Resource pool and packet size</a></li>
+        <li><span class="k">See also:</span> <a href="#subchannel">Subchannel</a>, <a href="#numerology">Numerology (subcarrier spacing)</a>, <a href="#resource">Resource</a>, <a href="#backoff">Backoff</a></li>
+      </ul>
+    </dd>
+  </div>
+  <div class="gloss-entry" id="subchannel">
+    <dt><dfn>Subchannel</dfn></dt>
+    <dd>
+      <p>The frequency unit of the NR sidelink: a group of adjacent resource blocks of 12 subcarriers each, 10 by default (12 at 10 MHz with 30 kHz). A packet occupies one or more adjacent subchannels of a slot.</p>
+      <p class="gloss-long">Two packets in the same slot on different subchannels do not collide, but a vehicle that transmits in that slot misses both (half duplex). The larger the packet and the lower the MCS, the more subchannels it needs.</p>
+      <ul class="gloss-facts">
+        <li><span class="k">Taught in:</span> <a href="sharing-the-channel.html#step-6">Lesson 1, step 6 (Sharing the channel)</a>, <a href="choosing-a-resource.html#step-1">Lesson 2, step 1 (Choosing a resource)</a></li>
+        <li><span class="k">On this site:</span> <a href="resource-grid.html#pool">The resource grid of the NR sidelink</a></li>
+        <li><span class="k">Parameters:</span> <code>technology.sl_subchannel_size</code>, <code>technology.bandwidth_mhz</code></li>
+        <li><span class="k">Wiki:</span> <a href="https://github.com/V2Xgithub/WiLabV2Xsim/wiki/NR-Mode-2-Resource-pool#how-many-subchannels-a-packet-needs">Resource pool and packet size</a></li>
+        <li><span class="k">See also:</span> <a href="#resource-block">Resource block (PRB)</a>, <a href="#slot">Slot</a>, <a href="#resource">Resource</a>, <a href="#half-duplex">Half duplex</a></li>
+      </ul>
+    </dd>
+  </div>
+  <div class="gloss-entry" id="resource-pool">
+    <dt><dfn>Resource pool</dfn></dt>
+    <dd>
+      <p>The slots and subchannels that the sidelink may use, configured by RRC or pre-configured. Every resource a vehicle selects lies in its pool.</p>
+      <p class="gloss-long">SL-ResourcePool of TS 38.331 sets, among other things, the slots of the pool (a bitmap), the size of a subchannel and the number of subchannels. In the simulator the pool is every slot and the whole channel, cut into subchannels of technology.sl_subchannel_size resource blocks.</p>
+      <ul class="gloss-facts">
+        <li><span class="k">On this site:</span> <a href="resource-grid.html#pool">The resource grid of the NR sidelink</a></li>
+        <li><span class="k">Parameter:</span> <code>technology.sl_subchannel_size</code></li>
+        <li><span class="k">Standard:</span> TS 38.331 (SL-ResourcePool)</li>
+        <li><span class="k">Wiki:</span> <a href="https://github.com/V2Xgithub/WiLabV2Xsim/wiki/NR-Mode-2-Resource-pool">Resource pool and packet size</a></li>
+        <li><span class="k">See also:</span> <a href="#subchannel">Subchannel</a>, <a href="#resource">Resource</a></li>
+      </ul>
+    </dd>
+  </div>
+  <div class="gloss-entry" id="resource">
+    <dt><dfn>Resource</dfn></dt>
+    <dd>
+      <p>In the NR sidelink, one slot and a group of adjacent subchannels: what a vehicle selects for a transmission.</p>
+      <p class="gloss-long">In lesson 1 a period of S slots with F subchannels holds M = S·F resources of one subchannel. In the selection procedure, every group of L_subCH adjacent subchannels, as many as the packet needs, in a slot of the selection window is a candidate; their number is M_total.</p>
+      <ul class="gloss-facts">
+        <li><span class="k">Taught in:</span> <a href="sharing-the-channel.html#step-1">Lesson 1, step 1 (Sharing the channel)</a>, <a href="choosing-a-resource.html#step-1">Lesson 2, step 1 (Choosing a resource)</a></li>
+        <li><span class="k">On this site:</span> <a href="resource-grid.html#pool">The resource grid of the NR sidelink</a></li>
+        <li><span class="k">Wiki:</span> <a href="https://github.com/V2Xgithub/WiLabV2Xsim/wiki/NR-Mode-2-Resource-pool">Resource pool and packet size</a></li>
+        <li><span class="k">See also:</span> <a href="#slot">Slot</a>, <a href="#subchannel">Subchannel</a>, <a href="#selection-window">Selection window</a>, <a href="#resource-pool">Resource pool</a></li>
+      </ul>
+    </dd>
+  </div>
+  <div class="gloss-entry" id="pscch-pssch">
+    <dt><dfn>PSCCH and PSSCH</dfn></dt>
+    <dd>
+      <p>The two physical channels of a sidelink transmission: the PSCCH (control) carries the first stage of the SCI, the PSSCH (shared) the data and the second stage of the SCI.</p>
+      <p class="gloss-long">Every vehicle that senses reads the PSCCH; only the receivers of the packet decode the data on the PSSCH. In the simulator the PSCCH takes 3 symbols on 10 resource blocks of the first subchannel of the transmission, as in the MATLAB version.</p>
+      <ul class="gloss-facts">
+        <li><span class="k">On this site:</span> <a href="resource-grid.html#inside">The resource grid of the NR sidelink</a></li>
+        <li><span class="k">Standard:</span> TS 38.211 Sec. 8.3.1 and 8.3.2; TS 38.212 Sec. 8.3 and 8.4</li>
+        <li><span class="k">Wiki:</span> <a href="https://github.com/V2Xgithub/WiLabV2Xsim/wiki/NR-Mode-2-Resource-pool">Resource pool and packet size</a></li>
+        <li><span class="k">See also:</span> <a href="#sci">SCI (sidelink control information)</a>, <a href="#dmrs">DMRS (demodulation reference signal)</a>, <a href="#resource">Resource</a></li>
+      </ul>
+    </dd>
+  </div>
+  <div class="gloss-entry" id="dmrs">
+    <dt><dfn>DMRS (demodulation reference signal)</dfn></dt>
+    <dd>
+      <p>Known symbols sent inside the PSSCH, from which the receiver estimates the channel to demodulate the data. They take resource elements that would otherwise carry data.</p>
+      <p class="gloss-long">TS 38.214 counts 12 to 24 resource elements of DMRS per resource block, by the DMRS patterns of the pool; the simulator takes 18 by default, for the patterns of 2, 3 and 4 symbols that ETSI EN 303 798 configures.</p>
+      <ul class="gloss-facts">
+        <li><span class="k">On this site:</span> <a href="resource-grid.html#inside">The resource grid of the NR sidelink</a></li>
+        <li><span class="k">Parameter:</span> <code>technology.sl_pssch_dmrs_time_pattern_list</code></li>
+        <li><span class="k">Standard:</span> TS 38.211 Sec. 8.4.1.1; TS 38.214 Sec. 8.1.3.2</li>
+        <li><span class="k">Wiki:</span> <a href="https://github.com/V2Xgithub/WiLabV2Xsim/wiki/NR-Mode-2-Resource-pool">Resource pool and packet size</a></li>
+        <li><span class="k">See also:</span> <a href="#pscch-pssch">PSCCH and PSSCH</a>, <a href="#mcs">MCS (modulation and coding scheme)</a></li>
+      </ul>
+    </dd>
+  </div>
+  <div class="gloss-entry" id="reservation">
+    <dt><dfn>Reservation</dfn></dt>
+    <dd>
+      <p>A resource that a vehicle has announced, in its SCI, that it will use again: one period later with SB-SPS, or for a blind retransmission of the same packet.</p>
+      <p class="gloss-long">Vehicles that decode the SCI exclude the reserved resource when they select, if its RSRP is above the threshold. A reservation that nobody has heard yet, because its owner has just chosen it, cannot be avoided.</p>
+      <ul class="gloss-facts">
+        <li><span class="k">Taught in:</span> <a href="sharing-the-channel.html#step-4">Lesson 1, step 4 (Sharing the channel)</a>, <a href="choosing-a-resource.html#step-2">Lesson 2, step 2 (Choosing a resource)</a></li>
+        <li><span class="k">Parameter:</span> <code>technology.rri_ms</code></li>
+        <li><span class="k">Standard:</span> TS 38.214 Sec. 8.1.4</li>
+        <li><span class="k">Wiki:</span> <a href="https://github.com/V2Xgithub/WiLabV2Xsim/wiki/NR-Mode-2-SB-SPS">SB-SPS and the reselection counter</a></li>
+        <li><span class="k">See also:</span> <a href="#sci">SCI (sidelink control information)</a>, <a href="#sb-sps">SB-SPS (sensing-based semi-persistent scheduling)</a>, <a href="#rsrp-threshold">RSRP threshold</a></li>
+      </ul>
+    </dd>
+  </div>
+  <div class="gloss-entry" id="reselection-counter">
+    <dt><dfn>Reselection counter</dfn></dt>
+    <dd>
+      <p>SB-SPS: how many more packets use the current reservation. It is drawn at random, 5 to 15 for a reservation period of 100 ms or more, and decreases by one after each packet.</p>
+      <p class="gloss-long">For shorter periods the range grows, so that a reservation lasts about as long in time. When the counter runs out the vehicle keeps the resource with the keep probability and draws a new counter, or selects a new resource. The mean of 5 to 15 is 10 packets.</p>
+      <ul class="gloss-facts">
+        <li><span class="k">Taught in:</span> <a href="sharing-the-channel.html#step-3">Lesson 1, step 3 (Sharing the channel)</a></li>
+        <li><span class="k">On this site:</span> <a href="reselection-counter.html">The reselection counter, packet by packet</a></li>
+        <li><span class="k">Parameter:</span> <code>technology.rri_ms</code></li>
+        <li><span class="k">Standard:</span> TS 38.321 Sec. 5.22.1.1</li>
+        <li><span class="k">Wiki:</span> <a href="https://github.com/V2Xgithub/WiLabV2Xsim/wiki/NR-Mode-2-SB-SPS#the-reselection-counter">SB-SPS and the reselection counter</a></li>
+        <li><span class="k">See also:</span> <a href="#p-keep">Keep probability (Pkeep)</a>, <a href="#sb-sps">SB-SPS (sensing-based semi-persistent scheduling)</a></li>
+      </ul>
+    </dd>
+  </div>
+  <div class="gloss-entry" id="p-keep">
+    <dt><dfn>Keep probability (Pkeep)</dfn></dt>
+    <dd>
+      <p>SB-SPS: the probability that a vehicle keeps its resource when the reselection counter runs out, instead of selecting a new one. The specification allows 0, 0.2, 0.4, 0.6 and 0.8; the simulator takes 0.8 by default, the value of ETSI EN 303 798.</p>
+      <p class="gloss-long">With a keep probability of 0.8 a reservation lasts on average 10 / (1 − 0.8) = 50 periods instead of 10. Collisions, which mostly start at a reselection, become rarer, and the ones that happen last longer. The specification calls it sl-ProbResourceKeep.</p>
+      <ul class="gloss-facts">
+        <li><span class="k">Taught in:</span> <a href="sharing-the-channel.html#step-5">Lesson 1, step 5 (Sharing the channel)</a>, <a href="age-of-information.html#step-4">Lesson 3, step 4 (The age of information)</a></li>
+        <li><span class="k">On this site:</span> <a href="reselection-counter.html">The reselection counter, packet by packet</a></li>
+        <li><span class="k">Parameter:</span> <code>technology.sl_prob_resource_keep</code></li>
+        <li><span class="k">Standard:</span> TS 38.321 Sec. 5.22.1</li>
+        <li><span class="k">Wiki:</span> <a href="https://github.com/V2Xgithub/WiLabV2Xsim/wiki/NR-Mode-2-SB-SPS#why-the-keep-probability-matters">SB-SPS and the reselection counter</a></li>
+        <li><span class="k">See also:</span> <a href="#reselection-counter">Reselection counter</a>, <a href="#sb-sps">SB-SPS (sensing-based semi-persistent scheduling)</a></li>
+      </ul>
+    </dd>
+  </div>
+</dl>
+</section>
+
+<section class="gloss-topic" aria-labelledby="topic-selection">
+<h2 id="topic-selection">Choosing a resource (TS 38.214 Sec. 8.1.4)</h2>
+<dl class="gloss-list">
+  <div class="gloss-entry" id="selection-window">
+    <dt><dfn>Selection window</dfn></dt>
+    <dd>
+      <p>The slots in which a packet may be sent, from n + T1 to n + T2, with n the slot in which it was generated. T1 leaves time to process; T2 is the last slot in which the transmission may start.</p>
+      <p class="gloss-long">The window also ends at the delay budget: a transmission must end within it. In the simulator T1 and T2 are set in milliseconds.</p>
+      <ul class="gloss-facts">
+        <li><span class="k">Taught in:</span> <a href="choosing-a-resource.html#step-1">Lesson 2, step 1 (Choosing a resource)</a></li>
+        <li><span class="k">Parameters:</span> <code>technology.t1_ms</code>, <code>technology.t2_ms</code></li>
+        <li><span class="k">Standard:</span> TS 38.214 Sec. 8.1.4</li>
+        <li><span class="k">Wiki:</span> <a href="https://github.com/V2Xgithub/WiLabV2Xsim/wiki/NR-Mode-2-Selection-window">Selection window</a></li>
+        <li><span class="k">See also:</span> <a href="#sensing-window">Sensing window</a>, <a href="#delay">Delay and delay budget</a>, <a href="#resource">Resource</a></li>
+      </ul>
+    </dd>
+  </div>
+  <div class="gloss-entry" id="sensing-window">
+    <dt><dfn>Sensing window</dfn></dt>
+    <dd>
+      <p>The recent past, 1100 ms by default, whose decoded SCIs a vehicle uses to exclude reserved resources when it selects one.</p>
+      <p class="gloss-long">An SCI heard in the sensing window tells where its sender will transmit next. A slot in which the vehicle was transmitting is missing from what it sensed (half duplex), which is why the selection treats such slots separately.</p>
+      <ul class="gloss-facts">
+        <li><span class="k">Taught in:</span> <a href="choosing-a-resource.html#step-2">Lesson 2, step 2 (Choosing a resource)</a></li>
+        <li><span class="k">Parameter:</span> <code>technology.sl_sensing_window_ms</code></li>
+        <li><span class="k">Standard:</span> TS 38.214 Sec. 8.1.4</li>
+        <li><span class="k">Wiki:</span> <a href="https://github.com/V2Xgithub/WiLabV2Xsim/wiki/NR-Mode-2-Sensing-and-selection">Sensing and selection</a></li>
+        <li><span class="k">See also:</span> <a href="#sci">SCI (sidelink control information)</a>, <a href="#selection-window">Selection window</a>, <a href="#half-duplex">Half duplex</a></li>
+      </ul>
+    </dd>
+  </div>
+  <div class="gloss-entry" id="sci">
+    <dt><dfn>SCI (sidelink control information)</dfn></dt>
+    <dd>
+      <p>The control message sent with every NR sidelink transmission. Its first stage tells the receivers where the data are and which resources the sender has reserved next.</p>
+      <p class="gloss-long">Sensing reads these announcements. Two transmissions on the same resource usually destroy each other&#x27;s SCI as well, so a collided resource can look free to a third vehicle. In the simulator an SCI is decoded when its SINR on the first subchannel of the transmission reaches technology.min_sci_sinr_db (0 dB by default), and never by a vehicle transmitting in that slot.</p>
+      <ul class="gloss-facts">
+        <li><span class="k">Taught in:</span> <a href="sharing-the-channel.html#step-4">Lesson 1, step 4 (Sharing the channel)</a>, <a href="choosing-a-resource.html#step-2">Lesson 2, step 2 (Choosing a resource)</a>, <a href="one-link.html#step-4">Lesson 5, step 4 (One link on the highway)</a></li>
+        <li><span class="k">Parameter:</span> <code>technology.min_sci_sinr_db</code></li>
+        <li><span class="k">Standard:</span> TS 38.212 Sec. 8.3 (SCI format 1-A); TS 38.214 Sec. 8.1.4</li>
+        <li><span class="k">Wiki:</span> <a href="https://github.com/V2Xgithub/WiLabV2Xsim/wiki/NR-Mode-2-SCI-and-reception#the-sci">SCI and reception</a></li>
+        <li><span class="k">See also:</span> <a href="#reservation">Reservation</a>, <a href="#rsrp">RSRP (reference signal received power)</a>, <a href="#sensing-window">Sensing window</a>, <a href="#pscch-pssch">PSCCH and PSSCH</a></li>
+      </ul>
+    </dd>
+  </div>
+  <div class="gloss-entry" id="rsrp">
+    <dt><dfn>RSRP (reference signal received power)</dfn></dt>
+    <dd>
+      <p>The received power of a transmission measured on its reference signals, per resource element (one subcarrier during one symbol). A vehicle measures it on each SCI it decodes.</p>
+      <p class="gloss-long">A high RSRP means a close sender. Because it is a power per resource element, its values are small: lesson 2 works around −110 dBm.</p>
+      <ul class="gloss-facts">
+        <li><span class="k">Taught in:</span> <a href="choosing-a-resource.html#step-2">Lesson 2, step 2 (Choosing a resource)</a>, <a href="choosing-a-resource.html#step-4">Lesson 2, step 4 (Choosing a resource)</a></li>
+        <li><span class="k">Standard:</span> TS 38.215 (SL RSRP); TS 38.214 Sec. 8.1.4</li>
+        <li><span class="k">Wiki:</span> <a href="https://github.com/V2Xgithub/WiLabV2Xsim/wiki/NR-Mode-2-Sensing-and-selection">Sensing and selection</a></li>
+        <li><span class="k">See also:</span> <a href="#rsrp-threshold">RSRP threshold</a>, <a href="#sci">SCI (sidelink control information)</a>, <a href="#dbm">dB and dBm</a></li>
+      </ul>
+    </dd>
+  </div>
+  <div class="gloss-entry" id="rsrp-threshold">
+    <dt><dfn>RSRP threshold</dfn></dt>
+    <dd>
+      <p>The level above which a reservation heard during sensing excludes the candidates it overlaps. Reservations received more weakly come from far away and are ignored.</p>
+      <p class="gloss-long">A lower threshold protects more neighbours and leaves fewer candidates. If fewer than X% of the candidates survive, the vehicle raises the threshold by 3 dB and excludes again (the X% rule), so the farthest senders are the first to stop counting. The specification sets the initial threshold per pair of priorities (sl-Thres-RSRP-List); the simulator uses one value, −94 dBm per resource element by default, the value of ETSI EN 303 798.</p>
+      <ul class="gloss-facts">
+        <li><span class="k">Taught in:</span> <a href="choosing-a-resource.html#step-4">Lesson 2, step 4 (Choosing a resource)</a>, <a href="choosing-a-resource.html#step-5">Lesson 2, step 5 (Choosing a resource)</a></li>
+        <li><span class="k">Parameter:</span> <code>technology.sl_thres_rsrp_dbm</code></li>
+        <li><span class="k">Standard:</span> TS 38.214 Sec. 8.1.4</li>
+        <li><span class="k">Wiki:</span> <a href="https://github.com/V2Xgithub/WiLabV2Xsim/wiki/NR-Mode-2-Sensing-and-selection#the-steps">Sensing and selection</a></li>
+        <li><span class="k">See also:</span> <a href="#rsrp">RSRP (reference signal received power)</a>, <a href="#x-percent-rule">X% rule</a>, <a href="#reservation">Reservation</a></li>
+      </ul>
+    </dd>
+  </div>
+  <div class="gloss-entry" id="x-percent-rule">
+    <dt><dfn>X% rule</dfn></dt>
+    <dd>
+      <p>If fewer than X% of all the candidates of the window survive the exclusions, the vehicle raises the RSRP threshold by 3 dB and excludes again, until enough survive. X is 20%, 35% or 50%, set per priority; 20% by default.</p>
+      <p class="gloss-long">The same share decides whether the half-duplex exclusion stays: if it alone leaves fewer than X% of the candidates, it is undone (step 5a of the specification). Raising the threshold is step 7 of the specification. Both keep the final random choice open, so that vehicles with the same view of the channel rarely pick the same resource. TS 38.214 calls X sl-xPercentage, TS 38.331 sl-TxPercentage.</p>
+      <ul class="gloss-facts">
+        <li><span class="k">Taught in:</span> <a href="choosing-a-resource.html#step-5">Lesson 2, step 5 (Choosing a resource)</a>, <a href="choosing-a-resource.html#step-3">Lesson 2, step 3 (Choosing a resource)</a></li>
+        <li><span class="k">Parameter:</span> <code>technology.sl_tx_percentage</code></li>
+        <li><span class="k">Standard:</span> TS 38.214 Sec. 8.1.4</li>
+        <li><span class="k">Wiki:</span> <a href="https://github.com/V2Xgithub/WiLabV2Xsim/wiki/NR-Mode-2-Sensing-and-selection#the-steps">Sensing and selection</a></li>
+        <li><span class="k">See also:</span> <a href="#rsrp-threshold">RSRP threshold</a>, <a href="#half-duplex">Half duplex</a>, <a href="#selection-window">Selection window</a></li>
+      </ul>
+    </dd>
+  </div>
+  <div class="gloss-entry" id="half-duplex">
+    <dt><dfn>Half duplex</dfn></dt>
+    <dd>
+      <p>A radio cannot receive while it transmits. A vehicle misses every packet sent in a slot in which it transmits itself, on any subchannel.</p>
+      <p class="gloss-long">In Mode 2 a vehicle also senses nothing in its own transmission slots, so it does not know which reservations were announced there. The selection assumes the worst and excludes every slot that such a reservation could hit, with each period the simulator projects (50, 100, 200, …, 1000 ms; the specification uses every period configured in the resource pool), unless that leaves too few candidates.</p>
+      <ul class="gloss-facts">
+        <li><span class="k">Taught in:</span> <a href="sharing-the-channel.html#step-6">Lesson 1, step 6 (Sharing the channel)</a>, <a href="choosing-a-resource.html#step-3">Lesson 2, step 3 (Choosing a resource)</a>, <a href="one-link.html#step-5">Lesson 5, step 5 (One link on the highway)</a></li>
+        <li><span class="k">Parameter:</span> <code>technology.half_duplex_exclusion</code></li>
+        <li><span class="k">Standard:</span> TS 38.214 Sec. 8.1.4</li>
+        <li><span class="k">Wiki:</span> <a href="https://github.com/V2Xgithub/WiLabV2Xsim/wiki/NR-Mode-2-Sensing-and-selection">Sensing and selection</a></li>
+        <li><span class="k">See also:</span> <a href="#subchannel">Subchannel</a>, <a href="#x-percent-rule">X% rule</a>, <a href="#collision">Collision</a></li>
+      </ul>
+    </dd>
+  </div>
+  <div class="gloss-entry" id="re-evaluation">
+    <dt><dfn>Re-evaluation</dfn></dt>
+    <dd>
+      <p>NR-V2X: shortly before announcing a resource it has selected, a vehicle runs the exclusions again and replaces the resource if it is no longer free, for example because another vehicle has reserved it in the meantime. Off by default in the Python version.</p>
+      <p class="gloss-long">It catches the reservations announced after the selection, which aperiodic traffic makes frequent. The check takes place T3 slots before the slot whose SCI would first announce the resource, or earlier. It replaces resources and does not reselect: the reselection counter does not change. LTE-V2X has no such step.</p>
+      <ul class="gloss-facts">
+        <li><span class="k">On this site:</span> <a href="lte-and-nr.html#selection">LTE-V2X and NR-V2X</a></li>
+        <li><span class="k">Parameter:</span> <code>technology.sl_reevaluation_enable</code></li>
+        <li><span class="k">Standard:</span> TS 38.214 Sec. 8.1.4; TS 38.321 Sec. 5.22.1</li>
+        <li><span class="k">Wiki:</span> <a href="https://github.com/V2Xgithub/WiLabV2Xsim/wiki/Re-evaluation">Re-evaluation</a></li>
+        <li><span class="k">See also:</span> <a href="#pre-emption">Pre-emption</a>, <a href="#reservation">Reservation</a>, <a href="#selection-window">Selection window</a></li>
+      </ul>
+    </dd>
+  </div>
+  <div class="gloss-entry" id="pre-emption">
+    <dt><dfn>Pre-emption</dfn></dt>
+    <dd>
+      <p>NR-V2X: a vehicle gives up a resource it has already announced when a vehicle with a higher priority reserves it with an RSRP above the threshold, and selects another. Not in the Python version yet.</p>
+      <p class="gloss-long">Pre-emption is enabled per resource pool (sl-PreemptionEnable), for every priority or for those above a configured level. LTE-V2X has no such step.</p>
+      <ul class="gloss-facts">
+        <li><span class="k">On this site:</span> <a href="lte-and-nr.html#selection">LTE-V2X and NR-V2X</a></li>
+        <li><span class="k">Standard:</span> TS 38.214 Sec. 8.1.4; TS 38.321 Sec. 5.22.1</li>
+        <li><span class="k">Wiki:</span> <a href="https://github.com/V2Xgithub/WiLabV2Xsim/wiki/Pre-emption">Pre-emption</a></li>
+        <li><span class="k">See also:</span> <a href="#re-evaluation">Re-evaluation</a>, <a href="#reservation">Reservation</a>, <a href="#rsrp-threshold">RSRP threshold</a></li>
+      </ul>
+    </dd>
+  </div>
+  <div class="gloss-entry" id="collision">
+    <dt><dfn>Collision</dfn></dt>
+    <dd>
+      <p>Two or more transmissions on the same or overlapping resources (NR), or overlapping in time (IEEE 802.11p), so that a receiver gets them on top of each other. With similar powers, none is decoded.</p>
+      <p class="gloss-long">In the labs where every vehicle stands at one point, all powers are equal and a collision destroys every packet involved, at every receiver. On a road the outcome depends on the SINR at each receiver: a strong packet can survive a weak interferer.</p>
+      <ul class="gloss-facts">
+        <li><span class="k">Taught in:</span> <a href="sharing-the-channel.html#step-1">Lesson 1, step 1 (Sharing the channel)</a>, <a href="listen-before-talking.html#step-3">Lesson 4, step 3 (Listen before talking)</a>, <a href="one-link.html#step-4">Lesson 5, step 4 (One link on the highway)</a></li>
+        <li><span class="k">Wiki:</span> <a href="https://github.com/V2Xgithub/WiLabV2Xsim/wiki/NR-Mode-2-SCI-and-reception">SCI and reception</a></li>
+        <li><span class="k">See also:</span> <a href="#sinr">SINR (signal-to-interference-plus-noise ratio)</a>, <a href="#half-duplex">Half duplex</a>, <a href="#hidden-vehicle">Hidden vehicle</a></li>
+      </ul>
+    </dd>
+  </div>
+</dl>
+</section>
+
+<section class="gloss-topic" aria-labelledby="topic-ieee80211p">
+<h2 id="topic-ieee80211p">IEEE 802.11p channel access</h2>
+<dl class="gloss-list">
+  <div class="gloss-entry" id="csma-ca">
+    <dt><dfn>CSMA/CA (carrier-sense multiple access with collision avoidance)</dfn></dt>
+    <dd>
+      <p>The channel access of IEEE 802.11p: listen before talking. A vehicle with a packet waits for the channel to be idle for an AIFS, then counts down a random backoff, and transmits at zero.</p>
+      <p class="gloss-long">IEEE 802.11p uses the EDCA access of IEEE 802.11 outside the context of a basic service set (OCB): no association, no acknowledgement in broadcast. In the simulator a backoff is drawn for every new packet, even on an idle channel, as in the MATLAB version; IEEE 802.11 lets a vehicle that finds the channel idle for an AIFS transmit at once.</p>
+      <ul class="gloss-facts">
+        <li><span class="k">Taught in:</span> <a href="listen-before-talking.html#step-1">Lesson 4, step 1 (Listen before talking)</a></li>
+        <li><span class="k">Standard:</span> IEEE 802.11-2020 Clause 10 (EDCA, OCB)</li>
+        <li><span class="k">Wiki:</span> <a href="https://github.com/V2Xgithub/WiLabV2Xsim/wiki/IEEE-802.11p#channel-access">IEEE 802.11p</a></li>
+        <li><span class="k">See also:</span> <a href="#aifs">AIFS (arbitration inter-frame space)</a>, <a href="#backoff">Backoff</a>, <a href="#cca">CCA (clear channel assessment)</a>, <a href="#broadcast">Broadcast</a></li>
+      </ul>
+    </dd>
+  </div>
+  <div class="gloss-entry" id="cca">
+    <dt><dfn>CCA (clear channel assessment)</dfn></dt>
+    <dd>
+      <p>How an IEEE 802.11p vehicle decides that the channel is busy: it decodes the preamble of a frame, or it measures a power above an energy-detection threshold without one.</p>
+      <p class="gloss-long">In the simulator the energy-detection threshold is −65 dBm (technology.cca_not_sync_dbm) and the preamble sensitivity, −100 dBm, sets the SINR above which a preamble is decoded (technology.preamble_sensitivity_dbm). A vehicle that cannot detect a frame may transmit over it: see hidden vehicle.</p>
+      <ul class="gloss-facts">
+        <li><span class="k">Taught in:</span> <a href="listen-before-talking.html#step-1">Lesson 4, step 1 (Listen before talking)</a>, <a href="listen-before-talking.html#step-4">Lesson 4, step 4 (Listen before talking)</a></li>
+        <li><span class="k">Parameters:</span> <code>technology.cca_not_sync_dbm</code>, <code>technology.preamble_sensitivity_dbm</code></li>
+        <li><span class="k">Standard:</span> IEEE 802.11-2020 Clause 17 (OFDM PHY, 10 MHz)</li>
+        <li><span class="k">Wiki:</span> <a href="https://github.com/V2Xgithub/WiLabV2Xsim/wiki/IEEE-802.11p#channel-access">IEEE 802.11p</a></li>
+        <li><span class="k">See also:</span> <a href="#csma-ca">CSMA/CA (carrier-sense multiple access with collision avoidance)</a>, <a href="#hidden-vehicle">Hidden vehicle</a></li>
+      </ul>
+    </dd>
+  </div>
+  <div class="gloss-entry" id="aifs">
+    <dt><dfn>AIFS (arbitration inter-frame space)</dfn></dt>
+    <dd>
+      <p>The time an IEEE 802.11p vehicle must find the channel idle before it counts down its backoff: a SIFS plus AIFSN slots, 32 µs + 6 × 13 µs = 110 µs by default.</p>
+      <p class="gloss-long">After every frame each waiting vehicle waits a new AIFS before its counter moves again. Different AIFSN values give different priorities to the access categories of IEEE 802.11.</p>
+      <ul class="gloss-facts">
+        <li><span class="k">Taught in:</span> <a href="listen-before-talking.html#step-1">Lesson 4, step 1 (Listen before talking)</a></li>
+        <li><span class="k">Parameter:</span> <code>technology.aifsn</code></li>
+        <li><span class="k">Standard:</span> IEEE 802.11-2020 Clause 10 (EDCA)</li>
+        <li><span class="k">Wiki:</span> <a href="https://github.com/V2Xgithub/WiLabV2Xsim/wiki/IEEE-802.11p#channel-access">IEEE 802.11p</a></li>
+        <li><span class="k">See also:</span> <a href="#backoff">Backoff</a>, <a href="#csma-ca">CSMA/CA (carrier-sense multiple access with collision avoidance)</a></li>
+      </ul>
+    </dd>
+  </div>
+  <div class="gloss-entry" id="backoff">
+    <dt><dfn>Backoff</dfn></dt>
+    <dd>
+      <p>IEEE 802.11p: a random number of 13 µs slots, drawn uniformly from 0 to CW, that a vehicle counts down after the AIFS before it transmits.</p>
+      <p class="gloss-long">The counter freezes while the channel is busy and resumes after the next AIFS, from where it stopped: it is not drawn again, so a vehicle that has waited longer keeps its advantage. Two vehicles whose counters reach zero in the same slot transmit together.</p>
+      <ul class="gloss-facts">
+        <li><span class="k">Taught in:</span> <a href="listen-before-talking.html#step-1">Lesson 4, step 1 (Listen before talking)</a>, <a href="listen-before-talking.html#step-2">Lesson 4, step 2 (Listen before talking)</a></li>
+        <li><span class="k">Standard:</span> IEEE 802.11-2020 Clause 10 (EDCA)</li>
+        <li><span class="k">Wiki:</span> <a href="https://github.com/V2Xgithub/WiLabV2Xsim/wiki/IEEE-802.11p#channel-access">IEEE 802.11p</a></li>
+        <li><span class="k">See also:</span> <a href="#contention-window">Contention window (CW)</a>, <a href="#aifs">AIFS (arbitration inter-frame space)</a>, <a href="#collision">Collision</a></li>
+      </ul>
+    </dd>
+  </div>
+  <div class="gloss-entry" id="contention-window">
+    <dt><dfn>Contention window (CW)</dfn></dt>
+    <dd>
+      <p>IEEE 802.11p: the range of the backoff, drawn from 0 to CW slots. CW is 15 by default, so there are 16 possible values.</p>
+      <p class="gloss-long">In unicast Wi-Fi a sender that gets no acknowledgement doubles CW, which spreads the next attempts. In broadcast nobody acknowledges a frame, so CW stays the same and vehicles that wait together keep drawing from the same 16 values.</p>
+      <ul class="gloss-facts">
+        <li><span class="k">Taught in:</span> <a href="listen-before-talking.html#step-3">Lesson 4, step 3 (Listen before talking)</a></li>
+        <li><span class="k">Parameter:</span> <code>technology.cw</code></li>
+        <li><span class="k">Standard:</span> IEEE 802.11-2020 Clause 10 (EDCA)</li>
+        <li><span class="k">Wiki:</span> <a href="https://github.com/V2Xgithub/WiLabV2Xsim/wiki/IEEE-802.11p#channel-access">IEEE 802.11p</a></li>
+        <li><span class="k">See also:</span> <a href="#backoff">Backoff</a>, <a href="#broadcast">Broadcast</a></li>
+      </ul>
+    </dd>
+  </div>
+  <div class="gloss-entry" id="hidden-vehicle">
+    <dt><dfn>Hidden vehicle</dfn></dt>
+    <dd>
+      <p>A vehicle too far from a transmitter to detect its frames, but close enough to a receiver to interfere. It may transmit at the same time, and a receiver between the two gets both frames on top of each other.</p>
+      <p class="gloss-long">Listening before talking cannot prevent it, since the two senders cannot hear each other. It is the hidden terminal of wireless networks. NR Mode 2 has the same problem: sensing at the transmitter cannot exclude the reservation of a vehicle whose SCI it cannot decode, although that vehicle is strong at the receiver.</p>
+      <ul class="gloss-facts">
+        <li><span class="k">Taught in:</span> <a href="listen-before-talking.html#step-4">Lesson 4, step 4 (Listen before talking)</a>, <a href="one-link.html#step-4">Lesson 5, step 4 (One link on the highway)</a></li>
+        <li><span class="k">Wiki:</span> <a href="https://github.com/V2Xgithub/WiLabV2Xsim/wiki/IEEE-802.11p#channel-access">IEEE 802.11p</a></li>
+        <li><span class="k">See also:</span> <a href="#cca">CCA (clear channel assessment)</a>, <a href="#collision">Collision</a>, <a href="#csma-ca">CSMA/CA (carrier-sense multiple access with collision avoidance)</a></li>
+      </ul>
+    </dd>
+  </div>
+</dl>
+</section>
+
+<section class="gloss-topic" aria-labelledby="topic-radio-link">
+<h2 id="topic-radio-link">The radio link</h2>
+<dl class="gloss-list">
+  <div class="gloss-entry" id="dbm">
+    <dt><dfn>dB and dBm</dfn></dt>
+    <dd>
+      <p>Decibels write ratios on a logarithmic scale: x dB is a factor 10^(x/10), so 3 dB is about a factor 2 and 10 dB a factor 10. dBm is a power relative to 1 mW: 23 dBm is about 200 mW.</p>
+      <p class="gloss-long">In decibels, gains and losses add up instead of multiplying, which is why a link budget is a sum. −95 dBm, the noise of a 10 MHz receiver with a noise figure of 9 dB, is about 0.3 picowatt.</p>
+      <ul class="gloss-facts">
+        <li><span class="k">Taught in:</span> <a href="one-link.html#step-2">Lesson 5, step 2 (One link on the highway)</a>, <a href="choosing-a-resource.html#step-4">Lesson 2, step 4 (Choosing a resource)</a></li>
+        <li><span class="k">On this site:</span> <a href="./#before">Before you start (the list of lessons)</a></li>
+        <li><span class="k">See also:</span> <a href="#link-budget">Link budget</a>, <a href="#rsrp">RSRP (reference signal received power)</a></li>
+      </ul>
+    </dd>
+  </div>
+  <div class="gloss-entry" id="path-loss">
+    <dt><dfn>Path loss</dfn></dt>
+    <dd>
+      <p>How much weaker the signal gets over the distance between transmitter and receiver, in dB. The simulator&#x27;s default is the highway line-of-sight model of 3GPP TR 37.885.</p>
+      <p class="gloss-long">That model is 32.4 + 20 log10(f) + 20 log10(d) dB, with f in GHz and d in metres: about 96 dB at 255 m and 5.9 GHz. Other models are available, such as WINNER+ B1, where the signal fades faster beyond a breakpoint distance (the road of lesson 4).</p>
+      <ul class="gloss-facts">
+        <li><span class="k">Taught in:</span> <a href="one-link.html#step-2">Lesson 5, step 2 (One link on the highway)</a>, <a href="listen-before-talking.html#step-4">Lesson 4, step 4 (Listen before talking)</a></li>
+        <li><span class="k">Parameters:</span> <code>channel.path_loss.model</code>, <code>channel.path_loss.carrier_ghz</code></li>
+        <li><span class="k">Standard:</span> TR 37.885 (highway, line of sight)</li>
+        <li><span class="k">Wiki:</span> <a href="https://github.com/V2Xgithub/WiLabV2Xsim/wiki/Channel#path-loss">Channel</a></li>
+        <li><span class="k">See also:</span> <a href="#shadowing">Shadowing</a>, <a href="#blockage">Blockage by vehicles (NLOSv)</a>, <a href="#link-budget">Link budget</a></li>
+      </ul>
+    </dd>
+  </div>
+  <div class="gloss-entry" id="shadowing">
+    <dt><dfn>Shadowing</dfn></dt>
+    <dd>
+      <p>A slow random variation of the received power around the path loss, caused by the surroundings. It is log-normal, with a standard deviation of 3 dB by default, and correlated over about 25 m.</p>
+      <p class="gloss-long">Because it is correlated over distance, it changes slowly as the vehicles move: a link that is a few dB worse than average stays so for a while.</p>
+      <ul class="gloss-facts">
+        <li><span class="k">Taught in:</span> <a href="one-link.html#step-2">Lesson 5, step 2 (One link on the highway)</a></li>
+        <li><span class="k">Parameters:</span> <code>channel.shadowing_std_db</code>, <code>channel.decorrelation_m</code></li>
+        <li><span class="k">Wiki:</span> <a href="https://github.com/V2Xgithub/WiLabV2Xsim/wiki/Channel#shadowing">Channel</a></li>
+        <li><span class="k">See also:</span> <a href="#path-loss">Path loss</a>, <a href="#link-budget">Link budget</a></li>
+      </ul>
+    </dd>
+  </div>
+  <div class="gloss-entry" id="blockage">
+    <dt><dfn>Blockage by vehicles (NLOSv)</dfn></dt>
+    <dd>
+      <p>The extra loss caused by vehicles between the transmitter and the receiver (non-line-of-sight due to vehicles). The simulator can add a fixed loss for each vehicle in the way.</p>
+      <p class="gloss-long">A vehicle is in the way when it is within 1.5 m of the straight line between the two and between them. The loss per vehicle is channel.nlosv_db_per_vehicle: off by default, 6.9 dB in lesson 5, as in the MATLAB version. The fixed value per vehicle and the sum over vehicles are choices of WiLabV2Xsim; ETSI TR 103 257-1 gives one loss per blocked link.</p>
+      <ul class="gloss-facts">
+        <li><span class="k">Taught in:</span> <a href="one-link.html#step-3">Lesson 5, step 3 (One link on the highway)</a></li>
+        <li><span class="k">Parameter:</span> <code>channel.nlosv_db_per_vehicle</code></li>
+        <li><span class="k">Wiki:</span> <a href="https://github.com/V2Xgithub/WiLabV2Xsim/wiki/Channel#blockage-by-vehicles-nlosv">Channel</a></li>
+        <li><span class="k">See also:</span> <a href="#path-loss">Path loss</a>, <a href="#link-budget">Link budget</a></li>
+      </ul>
+    </dd>
+  </div>
+  <div class="gloss-entry" id="noise-figure">
+    <dt><dfn>Noise figure</dfn></dt>
+    <dd>
+      <p>How much noise the receiver adds to the thermal noise, in dB. The noise power is −174 dBm/Hz + 10 log10(bandwidth in Hz) + the noise figure, 9 dB by default.</p>
+      <p class="gloss-long">Over 10 MHz that gives −174 + 70 + 9 = −95 dBm. A wider allocation collects more noise.</p>
+      <ul class="gloss-facts">
+        <li><span class="k">Taught in:</span> <a href="one-link.html#step-2">Lesson 5, step 2 (One link on the highway)</a></li>
+        <li><span class="k">Parameter:</span> <code>technology.noise_figure_db</code></li>
+        <li><span class="k">Wiki:</span> <a href="https://github.com/V2Xgithub/WiLabV2Xsim/wiki/Channel#received-power-and-noise">Channel</a></li>
+        <li><span class="k">See also:</span> <a href="#snr">SNR (signal-to-noise ratio)</a>, <a href="#link-budget">Link budget</a></li>
+      </ul>
+    </dd>
+  </div>
+  <div class="gloss-entry" id="snr">
+    <dt><dfn>SNR (signal-to-noise ratio)</dfn></dt>
+    <dd>
+      <p>The received power of the wanted signal over the noise power of the receiver. In decibels it is a difference: received power in dBm minus noise power in dBm.</p>
+      <p class="gloss-long">The SNR says whether a link would work alone. With other transmissions on the air, what decides is the SINR.</p>
+      <ul class="gloss-facts">
+        <li><span class="k">Taught in:</span> <a href="one-link.html#step-2">Lesson 5, step 2 (One link on the highway)</a></li>
+        <li><span class="k">Wiki:</span> <a href="https://github.com/V2Xgithub/WiLabV2Xsim/wiki/Channel#received-power-and-noise">Channel</a></li>
+        <li><span class="k">See also:</span> <a href="#sinr">SINR (signal-to-interference-plus-noise ratio)</a>, <a href="#noise-figure">Noise figure</a>, <a href="#link-budget">Link budget</a></li>
+      </ul>
+    </dd>
+  </div>
+  <div class="gloss-entry" id="sinr">
+    <dt><dfn>SINR (signal-to-interference-plus-noise ratio)</dfn></dt>
+    <dd>
+      <p>The wanted power over the noise plus every other transmission received at the same time. The simulator decodes a packet when its SINR reaches a threshold set by the MCS and the packet size.</p>
+      <p class="gloss-long">The threshold is a modified Shannon bound, 2^(η/α) − 1, with η the spectral efficiency of the transmission and α an implementation loss: about 6.3 dB for the 300-byte packets at MCS 7 of lesson 5. IEEE 802.11p averages the SINR over the frame.</p>
+      <ul class="gloss-facts">
+        <li><span class="k">Taught in:</span> <a href="one-link.html#step-2">Lesson 5, step 2 (One link on the highway)</a>, <a href="one-link.html#step-4">Lesson 5, step 4 (One link on the highway)</a></li>
+        <li><span class="k">Parameters:</span> <code>technology.mcs</code>, <code>technology.implementation_loss</code></li>
+        <li><span class="k">Wiki:</span> <a href="https://github.com/V2Xgithub/WiLabV2Xsim/wiki/NR-Mode-2-Resource-pool#the-sinr-threshold">Resource pool and packet size</a></li>
+        <li><span class="k">See also:</span> <a href="#snr">SNR (signal-to-noise ratio)</a>, <a href="#mcs">MCS (modulation and coding scheme)</a>, <a href="#collision">Collision</a></li>
+      </ul>
+    </dd>
+  </div>
+  <div class="gloss-entry" id="mcs">
+    <dt><dfn>MCS (modulation and coding scheme)</dfn></dt>
+    <dd>
+      <p>An index that sets the modulation and the code rate of a transmission: a higher MCS carries more bits per resource but needs a higher SINR.</p>
+      <p class="gloss-long">NR uses 0 to 28 (table 1 of TS 38.214, up to 64QAM; 7 by default in the simulator), IEEE 802.11p 0 to 7 (BPSK 1/2 to 64QAM 3/4; 2 by default). In NR a lower MCS makes a packet need more subchannels; in 802.11p it makes the frame longer.</p>
+      <ul class="gloss-facts">
+        <li><span class="k">Taught in:</span> <a href="one-link.html#step-2">Lesson 5, step 2 (One link on the highway)</a></li>
+        <li><span class="k">Parameter:</span> <code>technology.mcs</code></li>
+        <li><span class="k">Standard:</span> TS 38.214 Sec. 8.1.3.1 (MCS table 1); IEEE 802.11-2020 Clause 17</li>
+        <li><span class="k">Wiki:</span> <a href="https://github.com/V2Xgithub/WiLabV2Xsim/wiki/NR-Mode-2-Resource-pool">Resource pool and packet size</a></li>
+        <li><span class="k">See also:</span> <a href="#sinr">SINR (signal-to-interference-plus-noise ratio)</a>, <a href="#subchannel">Subchannel</a></li>
+      </ul>
+    </dd>
+  </div>
+  <div class="gloss-entry" id="link-budget">
+    <dt><dfn>Link budget</dfn></dt>
+    <dd>
+      <p>The sum, in dB, of everything between the transmitter and the receiver: transmit power plus antenna gains, minus path loss and blockage, plus or minus shadowing, gives the received power.</p>
+      <p class="gloss-long">Subtract the noise power and you get the SNR. In lesson 5: 23 dBm of transmit power, 3 dB of antenna gain at each end, and about 96 dB of path loss at 255 m, before shadowing and blockage.</p>
+      <ul class="gloss-facts">
+        <li><span class="k">Taught in:</span> <a href="one-link.html#step-2">Lesson 5, step 2 (One link on the highway)</a></li>
+        <li><span class="k">Parameters:</span> <code>technology.tx_power_dbm</code>, <code>technology.tx_gain_db</code>, <code>technology.rx_gain_db</code></li>
+        <li><span class="k">Wiki:</span> <a href="https://github.com/V2Xgithub/WiLabV2Xsim/wiki/Channel#received-power-and-noise">Channel</a></li>
+        <li><span class="k">See also:</span> <a href="#path-loss">Path loss</a>, <a href="#shadowing">Shadowing</a>, <a href="#blockage">Blockage by vehicles (NLOSv)</a>, <a href="#noise-figure">Noise figure</a>, <a href="#snr">SNR (signal-to-noise ratio)</a></li>
+      </ul>
+    </dd>
+  </div>
+</dl>
+</section>
+
+<section class="gloss-topic" aria-labelledby="topic-metrics">
+<h2 id="topic-metrics">Metrics</h2>
+<dl class="gloss-list">
+  <div class="gloss-entry" id="prr">
+    <dt><dfn>Packet reception ratio (PRR)</dfn></dt>
+    <dd>
+      <p>The share of the intended receivers that decode a packet: received over intended receivers, usually by distance between transmitter and receiver.</p>
+      <p class="gloss-long">The simulator counts, for each packet, every receiver within 1000 m (metrics.max_distance_m) and whether it decoded it, in distance bins of 10 m (metrics.prr_bin_m); the PRR at 300 m is the bin from 290 to 300 m. It is the total of the receptions over the total of the intended receivers, as in TR 37.885. With vehicles at one point, every vehicle is an intended receiver.</p>
+      <ul class="gloss-facts">
+        <li><span class="k">Taught in:</span> <a href="sharing-the-channel.html#step-2">Lesson 1, step 2 (Sharing the channel)</a>, <a href="listen-before-talking.html#step-4">Lesson 4, step 4 (Listen before talking)</a></li>
+        <li><span class="k">On this site:</span> <a href="../results/presets.html#metric=prr&amp;compare=ieee80211p_highway,nr_sbsps_highway">Gallery: PRR by distance</a></li>
+        <li><span class="k">Parameters:</span> <code>metrics.max_distance_m</code>, <code>metrics.prr_bin_m</code></li>
+        <li><span class="k">Standard:</span> TR 37.885</li>
+        <li><span class="k">Wiki:</span> <a href="https://github.com/V2Xgithub/WiLabV2Xsim/wiki/Metrics#packet-reception-ratio-prr">Metrics</a></li>
+        <li><span class="k">See also:</span> <a href="#paoi">Peak age of information (PAoI)</a>, <a href="#delay">Delay and delay budget</a>, <a href="#collision">Collision</a></li>
+      </ul>
+    </dd>
+  </div>
+  <div class="gloss-entry" id="delay">
+    <dt><dfn>Delay and delay budget</dfn></dt>
+    <dd>
+      <p>The delay of a packet is the time from its generation to its reception, counted for the packets that are decoded. The delay budget is the time within which a packet must be received: 100 ms by default.</p>
+      <p class="gloss-long">A packet whose transmission could not end within its budget is not sent, and counts as lost; in NR the budget also ends the selection window. Lost packets have no delay, so the delay says nothing about losses: read it with the PRR.</p>
+      <ul class="gloss-facts">
+        <li><span class="k">Taught in:</span> <a href="choosing-a-resource.html#step-1">Lesson 2, step 1 (Choosing a resource)</a>, <a href="age-of-information.html#step-2">Lesson 3, step 2 (The age of information)</a>, <a href="listen-before-talking.html#step-5">Lesson 4, step 5 (Listen before talking)</a></li>
+        <li><span class="k">On this site:</span> <a href="../results/presets.html#metric=delay&amp;compare=ieee80211p_highway,nr_sbsps_highway">Gallery: delay</a></li>
+        <li><span class="k">Parameter:</span> <code>traffic.delay_budget_s</code></li>
+        <li><span class="k">Wiki:</span> <a href="https://github.com/V2Xgithub/WiLabV2Xsim/wiki/Metrics#delay">Metrics</a></li>
+        <li><span class="k">See also:</span> <a href="#selection-window">Selection window</a>, <a href="#prr">Packet reception ratio (PRR)</a>, <a href="#aoi">Age of information (AoI)</a></li>
+      </ul>
+    </dd>
+  </div>
+  <div class="gloss-entry" id="aoi">
+    <dt><dfn>Age of information (AoI)</dfn></dt>
+    <dd>
+      <p>How old the latest information a receiver has about a sender is: the time since the generation of the last packet it received from that sender. It grows by one second every second and falls at each reception.</p>
+      <p class="gloss-long">At a reception it falls to the delay of that packet. Unlike the PRR, the age depends on the pattern of the losses: losses in a row leave long blind spots. The idea comes from S. Kaul, R. Yates and M. Gruteser, &quot;Real-time status: How often should one update?&quot;, IEEE INFOCOM 2012.</p>
+      <ul class="gloss-facts">
+        <li><span class="k">Taught in:</span> <a href="age-of-information.html#step-1">Lesson 3, step 1 (The age of information)</a>, <a href="one-link.html#step-6">Lesson 5, step 6 (One link on the highway)</a></li>
+        <li><span class="k">Wiki:</span> <a href="https://github.com/V2Xgithub/WiLabV2Xsim/wiki/Metrics#peak-age-of-information-paoi">Metrics</a></li>
+        <li><span class="k">See also:</span> <a href="#paoi">Peak age of information (PAoI)</a>, <a href="#delay">Delay and delay budget</a>, <a href="#prr">Packet reception ratio (PRR)</a></li>
+      </ul>
+    </dd>
+  </div>
+  <div class="gloss-entry" id="paoi">
+    <dt><dfn>Peak age of information (PAoI)</dfn></dt>
+    <dd>
+      <p>The age of information just before it falls: the time from the generation of the previous received packet to the reception of the new one. With periodic traffic its mean is T / PRR + E[U].</p>
+      <p class="gloss-long">T is the period and E[U] the mean delay of the received packets. Two schedulers with the same PRR have the same mean peak age, but not the same distribution: the tail shows the long blind spots. The simulator records a peak for every pair of vehicles within 150 m (metrics.paoi_max_distance_m) and reports the distribution.</p>
+      <ul class="gloss-facts">
+        <li><span class="k">Taught in:</span> <a href="age-of-information.html#step-1">Lesson 3, step 1 (The age of information)</a>, <a href="age-of-information.html#step-2">Lesson 3, step 2 (The age of information)</a></li>
+        <li><span class="k">On this site:</span> <a href="../results/presets.html#metric=paoi&amp;compare=nr_sbds_highway,nr_sbsps_highway">Gallery: peak age, SB-DS and SB-SPS</a></li>
+        <li><span class="k">Parameter:</span> <code>metrics.paoi_max_distance_m</code></li>
+        <li><span class="k">Wiki:</span> <a href="https://github.com/V2Xgithub/WiLabV2Xsim/wiki/Metrics#peak-age-of-information-paoi">Metrics</a></li>
+        <li><span class="k">See also:</span> <a href="#aoi">Age of information (AoI)</a>, <a href="#prr">Packet reception ratio (PRR)</a>, <a href="#sb-sps">SB-SPS (sensing-based semi-persistent scheduling)</a></li>
+      </ul>
+    </dd>
+  </div>
+</dl>
+</section>
+
+<section class="gloss-topic" aria-labelledby="topic-simulation">
+<h2 id="topic-simulation">Simulation and statistics</h2>
+<dl class="gloss-list">
+  <div class="gloss-entry" id="co-located">
+    <dt><dfn>Co-located vehicles</dfn></dt>
+    <dd>
+      <p>Vehicles at the same point: each receives every other with the same power, so a packet is lost only to a collision or to half duplex. Several results are exact in this scenario.</p>
+      <p class="gloss-long">The labs of lessons 1, 3 and 4 and the validation page use it. In the simulator it is a fixed scenario with all the nodes at one place (scenario.type fixed, scenario.spacing_m 0).</p>
+      <ul class="gloss-facts">
+        <li><span class="k">Taught in:</span> <a href="sharing-the-channel.html#step-1">Lesson 1, step 1 (Sharing the channel)</a>, <a href="listen-before-talking.html#step-3">Lesson 4, step 3 (Listen before talking)</a></li>
+        <li><span class="k">On this site:</span> <a href="../results/validation.html#sps">Validation: SB-SPS with co-located vehicles</a></li>
+        <li><span class="k">Parameters:</span> <code>scenario.type</code>, <code>scenario.n_nodes</code>, <code>scenario.spacing_m</code></li>
+        <li><span class="k">Wiki:</span> <a href="https://github.com/V2Xgithub/WiLabV2Xsim/wiki/Scenario-and-mobility#fixed-nodes">Scenario and mobility</a></li>
+        <li><span class="k">See also:</span> <a href="#collision">Collision</a>, <a href="#half-duplex">Half duplex</a></li>
+      </ul>
+    </dd>
+  </div>
+  <div class="gloss-entry" id="preset">
+    <dt><dfn>Preset</dfn></dt>
+    <dd>
+      <p>A ready-made configuration of the simulator, run by its name, for example wilabv2xsim run nr_sbsps_highway.</p>
+      <p class="gloss-long">Any parameter of a preset can be changed on the command line with --set, for example --set technology.mcs=12. The preset gallery shows what each preset of this site produces, and Try it runs one in the browser.</p>
+      <ul class="gloss-facts">
+        <li><span class="k">On this site:</span> <a href="../results/presets.html">Preset gallery</a>, <a href="../tools/try.html">Try it in the browser</a></li>
+        <li><span class="k">Wiki:</span> <a href="https://github.com/V2Xgithub/WiLabV2Xsim/wiki/Configuration#presets">Configuration</a></li>
+        <li><span class="k">See also:</span> <a href="#seed">Seed</a></li>
+      </ul>
+    </dd>
+  </div>
+  <div class="gloss-entry" id="seed">
+    <dt><dfn>Seed</dfn></dt>
+    <dd>
+      <p>The number that starts the random streams of a run. The same configuration with the same seed gives the same results; different seeds give independent runs.</p>
+      <p class="gloss-long">Runs with different seeds measure the statistical uncertainty of a result: most results on this site come from 4 to 10 seeds per point, with a confidence interval.</p>
+      <ul class="gloss-facts">
+        <li><span class="k">On this site:</span> <a href="../tools/try.html">Try it in the browser</a></li>
+        <li><span class="k">Parameter:</span> <code>simulation.seed</code></li>
+        <li><span class="k">Wiki:</span> <a href="https://github.com/V2Xgithub/WiLabV2Xsim/wiki/Results#same-seed-same-numbers">Results</a></li>
+        <li><span class="k">See also:</span> <a href="#confidence-interval">Confidence interval</a>, <a href="#preset">Preset</a></li>
+      </ul>
+    </dd>
+  </div>
+  <div class="gloss-entry" id="confidence-interval">
+    <dt><dfn>Confidence interval</dfn></dt>
+    <dd>
+      <p>A range around a measured value that contains the true value with a stated probability, 95% on this site.</p>
+      <p class="gloss-long">Most come from independent runs with different seeds (Student t): the mean plus or minus t times the standard error of the mean, with t from the Student distribution with one degree of freedom less than the seeds (2.571 for 6 seeds, 2.262 for 10). The ALOHA points use one long run and the exact standard error of its PRR. At 95%, about one point in twenty misses an exact result by chance; a miss by more than 4 standard errors, the tolerance of the tests, points to a difference in the model.</p>
+      <ul class="gloss-facts">
+        <li><span class="k">Taught in:</span> <a href="sharing-the-channel.html#step-7">Lesson 1, step 7 (Sharing the channel)</a></li>
+        <li><span class="k">On this site:</span> <a href="../results/validation.html">Validation</a></li>
+        <li><span class="k">Wiki:</span> <a href="https://github.com/V2Xgithub/WiLabV2Xsim/wiki/Validation#confidence-intervals-for-your-own-results">Validation</a></li>
+        <li><span class="k">See also:</span> <a href="#seed">Seed</a></li>
+      </ul>
+    </dd>
+  </div>
+</dl>
+</section>
+<!-- glossary:end -->
+    <p class="muted small" style="margin-top:28px">The same terms, as data: <a href="../data/glossary.json">data/glossary.json</a>.
+      Its parameter names and lesson steps are checked against the Python package and the lessons whenever this
+      page is regenerated.</p>
+  </div>
+</main>
+<!-- footer:start -->
+<footer class="site-footer">
+  <div class="inner">
+    <span>WiLabV2Xsim: a system-level simulator of V2X networks, in Python, MATLAB and Octave.</span>
+    <a href="https://github.com/V2Xgithub/WiLabV2Xsim">GitHub</a>
+    <a href="https://github.com/V2Xgithub/WiLabV2Xsim/wiki">Wiki</a>
+    <a href="../learn/glossary.html">Glossary</a>
+    <a href="../learn/misconceptions.html">Misconceptions</a>
+    <a href="../#cite">How to cite</a>
+  </div>
+</footer>
+<!-- footer:end -->
+</body>
+</html>

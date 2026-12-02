@@ -1,0 +1,241 @@
+{
+ "meta": {
+  "package": "wilabv2xsim",
+  "version": "7.0.0b1",
+  "generated": "2026-12-02",
+  "seeds": 4,
+  "seed_list": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "duration_s": 10.0,
+  "bytes": 300,
+  "mcs": 2,
+  "interval": "95%, Student t over the seeds",
+  "colocated_config": {
+   "simulation": {
+    "duration_s": 10.0,
+    "warmup_s": 1.0,
+    "seed": 1
+   },
+   "scenario": {
+    "type": "fixed",
+    "n_nodes": 10,
+    "spacing_m": 0.0
+   },
+   "traffic": {
+    "interval": {
+     "type": "periodic",
+     "period_s": 0.1
+    },
+    "size": {
+     "type": "fixed",
+     "bytes": 300
+    }
+   },
+   "channel": {
+    "path_loss": {
+     "model": "constant",
+     "loss_db": 80
+    },
+    "shadowing_std_db": 0
+   },
+   "technology": {
+    "type": "ieee80211p",
+    "mcs": 2
+   }
+  },
+  "road_config": {
+   "simulation": {
+    "duration_s": 10.0,
+    "warmup_s": 1.0,
+    "seed": 1
+   },
+   "scenario": {
+    "type": "fixed",
+    "n_nodes": 80,
+    "spacing_m": 25.0
+   },
+   "traffic": {
+    "interval": {
+     "type": "periodic",
+     "period_s": 0.1
+    },
+    "size": {
+     "type": "fixed",
+     "bytes": 300
+    }
+   },
+   "channel": {
+    "path_loss": {
+     "model": "winner_b1"
+    },
+    "shadowing_std_db": 0
+   },
+   "technology": {
+    "type": "ieee80211p",
+    "mcs": 2
+   }
+  }
+ },
+ "colocated": [
+  {
+   "n": 10,
+   "prr": 0.99444,
+   "se": 0.00556,
+   "ci95": 0.0177,
+   "seeds": 4
+  },
+  {
+   "n": 50,
+   "prr": 0.98261,
+   "se": 0.00539,
+   "ci95": 0.01716,
+   "seeds": 4
+  },
+  {
+   "n": 100,
+   "prr": 0.93705,
+   "se": 0.00469,
+   "ci95": 0.01494,
+   "seeds": 4
+  },
+  {
+   "n": 150,
+   "prr": 0.83502,
+   "se": 0.00686,
+   "ci95": 0.02183,
+   "seeds": 4
+  },
+  {
+   "n": 200,
+   "prr": 0.65825,
+   "se": 0.01633,
+   "ci95": 0.05197,
+   "seeds": 4
+  },
+  {
+   "n": 250,
+   "prr": 0.45246,
+   "se": 0.00397,
+   "ci95": 0.01265,
+   "seeds": 4
+  },
+  {
+   "n": 300,
+   "prr": 0.30834,
+   "se": 0.00077,
+   "ci95": 0.00244,
+   "seeds": 4
+  }
+ ],
+ "road": [
+  {
+   "distance_m": 25.0,
+   "prr": 0.99038,
+   "total": 56876
+  },
+  {
+   "distance_m": 75.0,
+   "prr": 0.98072,
+   "total": 111594
+  },
+  {
+   "distance_m": 125.0,
+   "prr": 0.97291,
+   "total": 108714
+  },
+  {
+   "distance_m": 175.0,
+   "prr": 0.96276,
+   "total": 105834
+  },
+  {
+   "distance_m": 225.0,
+   "prr": 0.95549,
+   "total": 102954
+  },
+  {
+   "distance_m": 275.0,
+   "prr": 0.94886,
+   "total": 100074
+  },
+  {
+   "distance_m": 325.0,
+   "prr": 0.92428,
+   "total": 97194
+  },
+  {
+   "distance_m": 375.0,
+   "prr": 0.83265,
+   "total": 94314
+  },
+  {
+   "distance_m": 425.0,
+   "prr": 0.0,
+   "total": 91434
+  },
+  {
+   "distance_m": 475.0,
+   "prr": 0.0,
+   "total": 88554
+  },
+  {
+   "distance_m": 525.0,
+   "prr": 0.0,
+   "total": 85674
+  },
+  {
+   "distance_m": 575.0,
+   "prr": 0.0,
+   "total": 82794
+  },
+  {
+   "distance_m": 625.0,
+   "prr": 0.0,
+   "total": 79914
+  },
+  {
+   "distance_m": 675.0,
+   "prr": 0.0,
+   "total": 77034
+  },
+  {
+   "distance_m": 725.0,
+   "prr": 0.0,
+   "total": 74154
+  },
+  {
+   "distance_m": 775.0,
+   "prr": 0.0,
+   "total": 71274
+  },
+  {
+   "distance_m": 825.0,
+   "prr": 0.0,
+   "total": 68394
+  },
+  {
+   "distance_m": 875.0,
+   "prr": 0.0,
+   "total": 65514
+  },
+  {
+   "distance_m": 925.0,
+   "prr": 0.0,
+   "total": 62636
+  },
+  {
+   "distance_m": 975.0,
+   "prr": 0.0,
+   "total": 88554
+  }
+ ],
+ "road_prr": {
+  "prr": 0.42902,
+  "se": 0.00208,
+  "ci95": 0.00661
+ }
+}

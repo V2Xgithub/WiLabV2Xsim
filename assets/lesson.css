@@ -1,0 +1,308 @@
+/* The lesson engine (assets/lesson.js): stepper, step text and callouts, action chips, glossary popovers, the
+   wrap-up below the lab, and the print handout. Colours only through the tokens of site.css. */
+
+/* ---------------------------------------------------------------- stepper and step navigation */
+.stepper { position: relative; }
+/* phones: one row that scrolls sideways; the current step is kept in view */
+@media (max-width: 640px) {
+  .stepper { flex-wrap: nowrap; overflow-x: auto; padding: 4px 3px; margin: -4px -3px 8px; scrollbar-width: thin; }
+  .stepper li { flex: none; }
+  .stepper button { white-space: nowrap; }
+}
+
+/* Previous / Step n of N / Next, above the text so that Next stays in the same place from step to step */
+.step-panel .step-nav { margin: 0 0 12px; align-items: center; gap: 8px; }
+.step-panel .step-nav .button { white-space: nowrap; }
+.step-count { font-size: 0.85rem; color: var(--text-secondary); font-variant-numeric: tabular-nums; text-align: center; }
+@media (max-width: 420px) {
+  .step-panel .step-nav .button { padding: 8px 10px; }
+  .step-count { font-size: 0.8rem; }
+}
+@media (max-width: 350px) {
+  .step-count { display: none; }                  /* the current pill of the stepper says it */
+}
+.step-body h3 { font-size: 1.25rem; margin: 0 0 6px; }
+
+/* ---------------------------------------------------------------- predict, check, recap */
+.callout .q { margin-bottom: 2px; }
+.choices button { display: inline-flex; align-items: baseline; }
+.choices button .mark:empty { display: none; }
+.choices button .mark { font-weight: 700; white-space: pre; }
+.choices button[aria-pressed="true"] { font-weight: 600; }
+/* right and wrong: a 2 px border (1 px + an inset ring, so nothing moves), a tint and a glyph */
+.choices button.right {
+  border-color: var(--good); box-shadow: inset 0 0 0 1px var(--good);
+  background: color-mix(in srgb, var(--good) 9%, var(--surface-1));
+}
+.choices button.wrong {
+  border-color: var(--critical); box-shadow: inset 0 0 0 1px var(--critical);
+  background: color-mix(in srgb, var(--critical) 8%, var(--surface-1));
+}
+.choices button.right .mark { color: var(--good); }
+.choices button.wrong .mark { color: var(--critical); }
+.answer .verdict { margin: 0 0 4px; }
+.answer .explain p:first-child { margin-top: 0; }
+.answer .act { margin-top: 8px; }
+.answer .callout { margin: 10px 0 0; }
+
+.callout.check { background: var(--surface-2); border-left: 3px solid var(--accent); }
+.callout.check .feedback p { margin: 8px 0 0; }
+.callout.recap { background: var(--surface-1); border: 1px solid var(--border); border-left: 3px solid var(--accent); }
+.callout.recap ul { margin: 4px 0 0; padding-left: 20px; }
+.callout.recap li + li { margin-top: 4px; }
+.linklike {
+  font: inherit; font-size: 0.88rem; background: none; border: 0; padding: 0; margin-top: 8px; display: inline-block;
+  color: var(--accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; cursor: pointer;
+}
+.linklike:hover { text-decoration-thickness: 2px; }
+
+/* the wrap-up below the lab (#wrap-up): What you learned, Check your understanding */
+.wrap-up { max-width: 720px; }
+.wrap-up > .callout.recap { margin-top: 0; }
+ol.questions { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+ol.questions .callout { margin: 0; }
+
+/* "See it at scale", after the wrap-up and before "In the simulator", the same in every lesson:
+   <section class="at-scale prose" aria-labelledby="at-scale"><h2 id="at-scale">See it at scale</h2>…</section> */
+.at-scale ul { padding-left: 20px; }
+.at-scale li + li { margin-top: 6px; }
+
+/* ---------------------------------------------------------------- lesson 2 (lesson-select.js)
+   the grid that scrolls sideways on narrow screens and the line of details under it */
+.sel-scroll { overflow-x: auto; border-radius: 6px; scrollbar-width: thin; }
+.sel-scroll:focus-visible { outline-offset: 3px; }
+.sel-detail { margin: 6px 0 0; min-height: 2.9em; font-size: 0.85rem; line-height: 1.45; color: var(--text-primary); }
+.sel-detail.muted { color: var(--text-secondary); }
+
+/* ---------------------------------------------------------------- the sober style (every lesson)
+   <main class="lesson-sober">: no shadows or coloured cards; the lab in boxes with a thin frame; monochrome
+   controls (the selected one filled with --text-primary); the accent colour only for links and focus; action
+   chips written as links; booktabs tables. Nothing here applies outside .lesson-sober. */
+.lesson-sober .lesson-meta { font-size: 0.85rem; }
+.lesson-sober .overview { line-height: 1.6; margin: 14px 0 0; }
+.lesson-sober dfn { font-style: normal; }
+.lesson-sober dfn.gloss { text-decoration-color: var(--text-muted); }
+.lesson-sober .gloss-pop { border-color: var(--rule); border-radius: 3px; box-shadow: none; background: var(--page); font-size: 0.82rem; }
+
+/* the lab: the figure, the steps and the parameters in sober boxes (a thin frame, small corners, no shadow).
+   One column for the text and the figure, 720 px like the prose above and below it, so that every left and right
+   edge of the page lines up; the parameters in the margin column beside it. The boxes of the figure and of the
+   steps hang outside the column by their padding, so that their content keeps the edges of the text. */
+.lesson-sober .lab { gap: 28px; margin: 26px 0 8px; }
+.lesson-sober .lab-main { gap: 0; }
+.lesson-sober .panel { background: var(--surface-1); border: 1px solid var(--frame); border-radius: 4px; box-shadow: none; padding: 16px 18px; }
+.lesson-sober .step-panel { margin-top: 20px; }
+@media (min-width: 1080px) {
+  .lesson-sober .lab { grid-template-columns: 720px minmax(250px, 1fr); column-gap: 44px; }
+  .lesson-sober .lab-main > .panel { margin-inline: -19px; }
+  .lesson-sober .lab-side { padding: 14px 18px; }
+}
+/* below 1080 px the margin column no longer fits beside 720 px of text: one column of at most 720 px, the
+   figure, then the parameters, then the steps (the order of site.css below 980 px); the boxes no longer hang */
+@media (max-width: 1079px) {
+  .lesson-sober .lab { grid-template-columns: minmax(0, 1fr); max-width: 720px; gap: 18px; }
+  .lesson-sober .lab-side { position: static; order: 1; }
+  .lesson-sober .lab > .lab-main { display: contents; }
+  .lesson-sober .lab > .lab-main > * { min-width: 0; }
+  .lesson-sober .lab > .lab-main > :has(> .stepper) { order: 2; }
+  .lesson-sober .step-panel { margin-top: 0; }
+}
+@media (max-width: 640px) {
+  .lesson-sober .panel { padding: 12px; }
+}
+
+/* the figure of the lab: grid, details, legend, caption, data table */
+.lesson-sober .sel-scroll { border-radius: 2px; }
+.lesson-sober .sel-scroll:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.lesson-sober .sel-detail { font-size: 0.82rem; }
+.lesson-sober .lab-main > figure .legend { font-size: 0.78rem; gap: 3px 14px; margin: 6px 0 0; }
+/* a figure of the lab with two charts: a small heading above each */
+.lesson-sober .lab-main > figure h3.fig-sub { font-size: 0.85rem; font-weight: 600; margin: 0 0 4px; color: var(--text-primary); }
+.lesson-sober .lab-main > figure * + h3.fig-sub { margin-top: 14px; }
+.lesson-sober .lab-main > figure > figcaption { font-size: 0.8rem; line-height: 1.5; margin-top: 10px; max-width: 46rem; }
+.lesson-sober details.table-view { font-size: 0.8rem; margin-top: 10px; }
+.lesson-sober details.table-view .table-scroll { max-height: 22rem; overflow: auto; margin-top: 8px; }
+.lesson-sober details.table-view table { width: auto; min-width: min(100%, 34rem); font-size: 0.8rem;
+  border-top: 1.5px solid var(--text-primary); border-bottom: 1.5px solid var(--text-primary); }
+.lesson-sober details.table-view th, .lesson-sober details.table-view td { border: 0; padding: 0.28em 0 0.28em 1.4em; font-weight: 400; color: var(--text-primary); }
+.lesson-sober details.table-view th:first-child { padding-left: 0; }
+.lesson-sober details.table-view thead th { font-weight: 600; border-bottom: 0.75px solid var(--text-primary); position: sticky; top: 0; background: var(--page); }
+
+/* the stepper and the buttons of the page (Previous / Next, Play, the inspector, the links to the Try page):
+   outlined; the current step and Next filled */
+.lesson-sober .stepper { gap: 4px; }
+.lesson-sober .stepper button {
+  border: 1px solid var(--rule); border-radius: 3px; background: transparent; color: var(--text-secondary);
+  font-size: 0.8rem; line-height: 1.3; padding: 4px 9px;
+}
+.lesson-sober .stepper button:hover { border-color: var(--text-primary); color: var(--text-primary); }
+.lesson-sober .stepper button[aria-current="step"] { background: var(--text-primary); border-color: var(--text-primary); color: var(--page); }
+.lesson-sober .button {
+  border: 1px solid var(--rule); border-radius: 3px; background: transparent; color: var(--text-primary);
+  font-weight: 500; font-size: 0.88rem; padding: 5px 12px;
+}
+.lesson-sober .button:hover { border-color: var(--text-primary); }
+.lesson-sober .button.primary { background: var(--text-primary); border-color: var(--text-primary); color: var(--page); }
+.lesson-sober .button.primary:hover { background: color-mix(in srgb, var(--text-primary) 82%, var(--page)); }
+.lesson-sober .button:disabled:hover { border-color: var(--rule); }
+.lesson-sober .button[aria-pressed="true"] { background: var(--text-primary); border-color: var(--text-primary); color: var(--page);
+  font-weight: 500; box-shadow: none; }
+
+/* the step text: a readable measure; notes as a plain paragraph */
+.lesson-sober .step-body { max-width: 720px; line-height: 1.6; }
+.lesson-sober .step-body h3 { font-size: 1.12rem; font-weight: 600; margin: 0 0 8px; }
+.lesson-sober .step-body p { margin: 0 0 0.75em; }
+.lesson-sober .step-body p.note { font-size: 0.9rem; color: var(--text-secondary); }
+.lesson-sober .step-body p.note b { color: var(--text-primary); font-weight: 600; }
+/* names of RRC parameters in the sentence: monospace, without the tinted box of code samples */
+.lesson-sober .step-body code { background: none; padding: 0; border-radius: 0; font-size: 0.86em; }
+/* a displayed formula: set apart by an indent, without a tinted box */
+.lesson-sober .step-body .formula { display: block; background: none; border-radius: 0; padding: 0; margin: 0.2em 0 0.4em 1.5em;
+  font-family: var(--font); font-size: 1rem; }
+
+/* action chips as links in the sentence (they stay buttons: they set the lab) */
+.lesson-sober .act {
+  display: inline; font: inherit; font-weight: inherit; line-height: inherit; padding: 0; margin: 0; border: 0;
+  border-radius: 2px; background: none; color: var(--accent); text-align: inherit; cursor: pointer;
+  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px;
+}
+.lesson-sober .act:hover { background: none; text-decoration-thickness: 2px; }
+.lesson-sober .act[aria-pressed="true"] { background: none; box-shadow: none; color: var(--text-primary); font-weight: 600; }
+.lesson-sober .step-setup { font-size: 0.78rem; color: var(--text-muted); line-height: 1.45; margin: 0 0 12px; }
+.lesson-sober .step-setup .act { margin-top: 0; }
+
+/* the procedure diagram above the step text (two layouts: wide, and tall on phones) */
+.lesson-sober .sel-flow { margin: 2px 0 18px; }
+.lesson-sober .sel-flow svg { display: block; width: 100%; height: auto; }
+.lesson-sober .sel-flow .flow-wide { max-width: 760px; }
+.lesson-sober .sel-flow .flow-narrow { display: none; max-width: 344px; }
+.lesson-sober .sel-flow text { font-family: var(--font); font-size: 12px; fill: var(--text-primary); }
+.lesson-sober .sel-flow .lbl { font-weight: 600; font-size: 11.5px; fill: var(--text-secondary); }
+.lesson-sober .sel-flow .hdr, .lesson-sober .sel-flow .t-note { font-size: 10.5px; fill: var(--text-secondary); }
+.lesson-sober .sel-flow .box { fill: none; stroke: var(--text-secondary); stroke-width: 1; }
+.lesson-sober .sel-flow .arr { fill: none; stroke: var(--text-secondary); stroke-width: 1.1; }
+.lesson-sober .sel-flow .flow-wide .arr { marker-end: url(#flw-arrow); }
+.lesson-sober .sel-flow .flow-narrow .arr { marker-end: url(#fln-arrow); }
+.lesson-sober .sel-flow .on .box { fill: var(--text-primary); stroke: var(--text-primary); }
+.lesson-sober .sel-flow .on text { fill: var(--page); }
+.lesson-sober .sel-flow figcaption { font-size: 0.78rem; margin-top: 6px; }
+@media (max-width: 660px) {
+  /* phones: the text first, then the tall diagram */
+  .lesson-sober .step-panel { display: flex; flex-direction: column; }
+  .lesson-sober .step-panel > .stepper { order: 0; }
+  .lesson-sober .step-panel > .step-nav { order: 1; }
+  .lesson-sober .step-panel > .step-body { order: 2; }
+  .lesson-sober .step-panel > .sel-flow { order: 3; margin: 6px 0 0; padding-top: 14px; border-top: 1px solid var(--border); }
+  .lesson-sober .sel-flow .flow-wide { display: none; }
+  .lesson-sober .sel-flow .flow-narrow { display: block; }
+}
+
+/* the side column: monochrome controls, then the counts as a booktabs table */
+.lesson-sober .side-title {
+  font-size: 0.9rem; font-variant-caps: all-small-caps; letter-spacing: 0.08em; font-weight: 600;
+  color: var(--text-secondary); margin: 0 0 8px;
+}
+.lesson-sober .controls { gap: 12px; }
+.lesson-sober .control { gap: 3px; }
+.lesson-sober .control-head, .lesson-sober .control > .label { font-size: 0.8rem; color: var(--text-secondary); }
+.lesson-sober .control output { font-size: 0.8rem; font-weight: 600; }
+/* the notes of the side column (why a control is off, a link to the Try page) in the size of its labels */
+.lesson-sober .lab-side .small { font-size: 0.78rem; line-height: 1.45; }
+.lesson-sober input[type="range"] { accent-color: var(--text-primary); margin: 2px 0; }
+.lesson-sober .segmented { display: flex; flex-wrap: wrap; gap: 4px; width: auto; border: 0; border-radius: 0; overflow: visible; }
+.lesson-sober .segmented button, .lesson-sober .segmented button:last-child {
+  flex: none; font-size: 0.8rem; line-height: 1.3; padding: 4px 9px; border: 1px solid var(--rule); border-radius: 3px;
+  background: transparent; color: var(--text-primary); font-variant-numeric: tabular-nums;
+}
+.lesson-sober .segmented button:hover { border-color: var(--text-primary); }
+.lesson-sober .segmented button[aria-pressed="true"] {
+  background: var(--text-primary); border-color: var(--text-primary); color: var(--page); font-weight: 400; box-shadow: none;
+}
+.lesson-sober .segmented button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.lesson-sober .lab-counts {
+  margin-top: 18px; font-size: 0.8rem; line-height: 1.4;
+  border-top: 1.5px solid var(--text-primary); border-bottom: 1.5px solid var(--text-primary);
+}
+.lesson-sober .lab-counts caption { caption-side: top; text-align: left; font-size: 0.8rem; color: var(--text-secondary); padding: 0 0 6px; }
+.lesson-sober .lab-counts th, .lesson-sober .lab-counts td { border: 0; padding: 0.26em 0; vertical-align: baseline; color: var(--text-primary); }
+.lesson-sober .lab-counts th { font-weight: 400; text-align: left; padding-right: 1em; }
+.lesson-sober .lab-counts td { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.lesson-sober .lab-counts tbody tr:first-child > * { padding-top: 0.45em; }
+/* a table with a column per scheduler: the names over the columns, a thin rule under them */
+.lesson-sober .lab-counts thead th { font-weight: 600; text-align: right; padding: 0.3em 0 0.3em 1em;
+  border-bottom: 0.75px solid var(--text-primary); }
+.lesson-sober .lab-counts thead td { border-bottom: 0.75px solid var(--text-primary); }
+.lesson-sober .lab-counts-2 tbody td { padding-left: 1em; }
+.lesson-sober .lab-counts tbody tr:last-child > * { padding-bottom: 0.45em; }
+.lesson-sober .lab-counts tr { outline: 2px solid transparent; outline-offset: 1px; transition: outline-color 0.6s ease-out; }
+.lesson-sober .lab-counts tr.lab-flash { outline-offset: 1px; }
+.lesson-sober .lab-counts-note { font-size: 0.78rem; line-height: 1.45; color: var(--text-secondary); margin: 6px 0 0; }
+@media (prefers-reduced-motion: reduce) { .lesson-sober .lab-counts tr { transition: none; } }
+
+/* below the lab: a figure in the column of the text, framed like those of the lab and hanging the same way; then
+   Summary, See it at scale, In the simulator */
+.lesson-sober > figure.panel { max-width: 720px; }
+@media (min-width: 1080px) {
+  .lesson-sober > figure.panel { max-width: 758px; margin-inline: -19px 0; }
+}
+.lesson-sober .wrap-up > h2 { margin-top: 1.8em; }
+.lesson-sober .callout.recap { background: none; border: 0; border-radius: 0; padding: 0; margin: 0; font-size: 1rem; }
+.lesson-sober .callout.recap ul { margin: 0; padding-left: 1.2em; }
+.lesson-sober .callout.recap li { line-height: 1.55; }
+.lesson-sober .callout.recap li + li { margin-top: 6px; }
+
+/* ---------------------------------------------------------------- action chips and the step's setup */
+.act {
+  font: inherit; font-size: 0.85rem; font-weight: 600; line-height: 1.35; display: inline-block; vertical-align: baseline;
+  border: 1px solid color-mix(in srgb, var(--accent) 55%, var(--border)); background: var(--surface-1); color: var(--accent);
+  border-radius: 99px; padding: 2px 10px; cursor: pointer; text-align: left;
+}
+.act:hover { background: var(--accent-wash); }
+.act[aria-pressed="true"] { background: var(--accent-wash); color: var(--text-primary); box-shadow: inset 0 0 0 1px var(--accent); }
+.step-setup { font-size: 0.82rem; color: var(--text-secondary); margin: 0 0 10px; }
+.step-setup .act { margin-top: 4px; }
+
+/* a control or a tile that a step or a chip has just changed: an outline that fades out */
+.lab .control, .lab .stat { outline: 2px solid transparent; outline-offset: 3px; transition: outline-color 0.6s ease-out; }
+.lab .control { border-radius: 6px; }
+.lab-flash { outline: 2px solid var(--accent) !important; outline-offset: 3px; transition: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  .lab .control, .lab .stat { transition: none; }
+}
+
+/* a slider's label and value on one row; the value is outside the label so the name does not change */
+.control-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 0.85rem; color: var(--text-secondary); }
+.control-head label { color: inherit; }
+
+/* ---------------------------------------------------------------- glossary terms */
+dfn.gloss {
+  cursor: help; text-decoration: underline dotted; text-decoration-thickness: 1px; text-underline-offset: 3px;
+  border-radius: 2px;
+}
+.gloss-pop {
+  position: absolute; z-index: 25; display: block; width: min(300px, calc(100vw - 16px));
+  background: var(--surface-1); color: var(--text-primary); border: 1px solid var(--border); border-radius: 8px;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.12); padding: 8px 10px;
+  font: 400 0.85rem/1.45 var(--font); font-style: normal; text-align: left; white-space: normal; letter-spacing: normal;
+}
+.gloss-pop .gloss-term { display: block; font-weight: 650; margin-bottom: 2px; }
+.gloss-pop .gloss-short { display: block; color: var(--text-secondary); }
+.gloss-pop a { display: inline-block; margin-top: 4px; }
+
+/* ---------------------------------------------------------------- print: every step in order, no controls */
+.print-steps { display: none; }
+@media print {
+  .site-header, .site-footer, .lesson-pager, .skip-link, .copy-button, .step-panel, .step-setup, .gloss-pop,
+  .lab-side .controls, .transport, .chart-bar, details.table-view, #jumps { display: none !important; }
+  .print-steps { display: block; }
+  .print-step { break-inside: avoid-page; border-top: 1px solid var(--grid); margin-top: 14px; padding-top: 6px; }
+  .print-step h3 { margin: 0 0 6px; }
+  .print-n { margin: 0; font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted); }
+  .print-choices { margin: 4px 0; }
+  main { max-width: none; padding: 0; }
+  .lab, .lab-main { display: block; }
+  .lab-main > * + * { margin-top: 14px; }
+  .lab-side { position: static; margin-top: 14px; }
+  .panel { box-shadow: none; break-inside: avoid; }
+  .callout { break-inside: avoid; }
+}

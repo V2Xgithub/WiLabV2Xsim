@@ -1,0 +1,38 @@
+# WiLabV2Xsim
+
+> Interactive lessons and results of WiLabV2Xsim, an open-source system-level simulator of V2X networks:
+> IEEE 802.11p/ITS-G5 and 5G NR sidelink Mode 2 (SB-SPS and SB-DS). The Python package is `wilabv2xsim`.
+
+The source, the issues and the documentation are on GitHub: https://github.com/V2Xgithub/WiLabV2Xsim and
+its wiki, https://github.com/V2Xgithub/WiLabV2Xsim/wiki (for AI agents that run studies with the simulator:
+https://github.com/V2Xgithub/WiLabV2Xsim/wiki/AI-agents). Every data file below records the package
+version, the configuration and the seeds that produced it.
+
+## Pages
+
+- [WiLabV2Xsim · See how vehicles communicate directly](https://v2xgithub.github.io/WiLabV2Xsim/): Interactive lessons on 5G NR sidelink Mode 2, IEEE 802.11p and the age of information, and the validation of the WiLabV2Xsim simulator.
+- [Lessons on V2X channel access](https://v2xgithub.github.io/WiLabV2Xsim/learn/): Five interactive lessons on V2X channel access: NR sidelink Mode 2 scheduling, resource selection, the age of information, IEEE 802.11p, one highway link.
+- [Sharing the channel: SB-DS, SB-SPS and sensing](https://v2xgithub.github.io/WiLabV2Xsim/learn/sharing-the-channel.html): NR sidelink Mode 2 in an interactive lab: the resource grid, SB-DS and SB-SPS, sensing, the keep probability and half duplex, with the closed-form PRR.
+- [Choosing a resource, step by step](https://v2xgithub.github.io/WiLabV2Xsim/learn/choosing-a-resource.html): Step through NR sidelink Mode 2 resource selection (TS 38.214 Sec. 8.1.4): windows, half-duplex and RSRP exclusions, the X% rule and the random choice.
+- [The age of information](https://v2xgithub.github.io/WiLabV2Xsim/learn/age-of-information.html): The age of information in V2X, interactive: why SB-DS and SB-SPS with the same PRR have the same mean peak age but very different blind spots.
+- [Listen before talking: IEEE 802.11p](https://v2xgithub.github.io/WiLabV2Xsim/learn/listen-before-talking.html): IEEE 802.11p broadcast access in an interactive lab: AIFS and backoff, frozen counters, same-slot collisions, hidden vehicles and overload.
+- [One link on the highway](https://v2xgithub.github.io/WiLabV2Xsim/learn/one-link.html): One link of an NR sidelink highway run, packet by packet: path loss, vehicles in the way, interference, half duplex and the age of information.
+- [Glossary](https://v2xgithub.github.io/WiLabV2Xsim/learn/glossary.html): The terms of the V2X lessons in plain words: NR sidelink Mode 2, IEEE 802.11p, the radio link and the metrics, with where each one is taught.
+- [LTE-V2X and NR-V2X](https://v2xgithub.github.io/WiLabV2Xsim/learn/lte-and-nr.html): How the two generations of the cellular sidelink differ: releases, services, frame, control and feedback, and the sensing-based selection of LTE-V2X Mode 4 and NR-V2X Mode 2; and which of them each version of WiLabV2Xsim models.
+- [Misconceptions](https://v2xgithub.github.io/WiLabV2Xsim/learn/misconceptions.html): Wrong ideas about how vehicles share the radio channel that the WiLabV2Xsim lessons correct, lesson by lesson, each with the step that corrects it.
+- [The reselection counter, packet by packet](https://v2xgithub.github.io/WiLabV2Xsim/learn/reselection-counter.html): When the reselection counter of NR-V2X Mode 2 SB-SPS decreases, when the keep decision is drawn and when it is applied: the checks made when a packet is generated, the events on the time axis, the clauses of TS 38.321 Sec. 5.22.1, and how long a reservation lasts on average.
+- [The resource grid of the NR sidelink](https://v2xgithub.github.io/WiLabV2Xsim/learn/resource-grid.html): Subcarriers, resource blocks, slots and subchannels of the NR sidelink, and what one resource carries besides the data: AGC and guard symbols, PSCCH, PSSCH, DMRS and the transport block.
+- [Preset gallery](https://v2xgithub.github.io/WiLabV2Xsim/results/presets.html): WiLabV2Xsim presets run with ten seeds: what each simulates, the command that runs it, its PRR by distance, delay and peak age of information.
+- [Validation](https://v2xgithub.github.io/WiLabV2Xsim/results/validation.html): Validation of WiLabV2Xsim against exact results: SB-DS as slotted ALOHA, SB-SPS with co-located vehicles, how the labs are checked, how to reproduce.
+- [Try it in the browser](https://v2xgithub.github.io/WiLabV2Xsim/tools/try.html): Run the Python version of WiLabV2Xsim in your browser, with nothing to install: pick a preset, edit the configuration, see the diagnostics and the results.
+
+## Data
+
+- [data/aloha.json](https://v2xgithub.github.io/WiLabV2Xsim/data/aloha.json): SB-DS with co-located vehicles against slotted ALOHA: PRR and successes per slot by the number of vehicles, simulator and closed form (results/validation.html).
+- [data/colocated.json](https://v2xgithub.github.io/WiLabV2Xsim/data/colocated.json): SB-SPS with co-located vehicles: the exact PRR without sensing and the simulator with 95% confidence intervals, by vehicles, subchannels, sensing and keep probability (lesson 1 and results/validation.html).
+- [data/glossary.json](https://v2xgithub.github.io/WiLabV2Xsim/data/glossary.json): The terms of the lessons, with short definitions and where each is taught (learn/glossary.html).
+- [data/highway_link.json](https://v2xgithub.github.io/WiLabV2Xsim/data/highway_link.json): One link of an NR SB-SPS highway run, packet by packet: positions, path loss, shadowing, vehicles in the way, interference and the outcome (lesson 5).
+- [data/p11.json](https://v2xgithub.github.io/WiLabV2Xsim/data/p11.json): IEEE 802.11p broadcast: PRR by the number of co-located vehicles and by distance on a road, from the simulator (lesson 4).
+- [data/presets.json](https://v2xgithub.github.io/WiLabV2Xsim/data/presets.json): The public presets of the package, ten seeds each: configuration, diagnostics, PRR by distance, delay and peak age of information with confidence intervals (results/presets.html).
+- [data/selection_vectors.json](https://v2xgithub.github.io/WiLabV2Xsim/data/selection_vectors.json): Random cases of the Mode 2 resource selection of TS 38.214 Sec. 8.1.4 with the result of the Python package, which the model of lesson 2 must match.
+- [data/try_reference.json](https://v2xgithub.github.io/WiLabV2Xsim/data/try_reference.json): Runs of the Python package that the simulator in the browser (tools/try.html) must repeat bit for bit.

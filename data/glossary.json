@@ -1,0 +1,1408 @@
+{
+  "meta": {
+    "description": "The terms of the lessons of the WiLabV2Xsim site, with short definitions and where each is taught. Written by hand; generate/glossary.py checks it and writes learn/glossary.html from it.",
+    "fields": {
+      "id": "stable identifier: <dfn data-term=ID> in the pages, learn/glossary.html#ID",
+      "term": "the term as a heading, with its acronym",
+      "topic": "the section of learn/glossary.html",
+      "short": "one or two plain sentences (plain text): the popover of the lessons",
+      "long": "optional plain-text paragraph",
+      "lessons": "where a lesson teaches it: href relative to learn/, label",
+      "links": "other pages of the site about it: href relative to learn/, label",
+      "see": "ids of related terms",
+      "param": "parameters of the simulator, as dotted paths (wilabv2xsim run --set PATH=VALUE)",
+      "standard": "where the standard defines it",
+      "wiki": "page of the wiki, https://github.com/V2Xgithub/WiLabV2Xsim/wiki/<wiki>"
+    },
+    "wiki_base": "https://github.com/V2Xgithub/WiLabV2Xsim/wiki/",
+    "package": "wilabv2xsim",
+    "checked_against": "wilabv2xsim 7.0.0b1 (config.py, nr/mode2.py, nr/sidelink.py, ieee80211p/, channel.py, metrics.py)",
+    "updated": "2026-11-23"
+  },
+  "topics": [
+    {
+      "id": "v2x-and-sidelink",
+      "title": "V2X and the sidelink"
+    },
+    {
+      "id": "nr-resources",
+      "title": "NR sidelink resources"
+    },
+    {
+      "id": "selection",
+      "title": "Choosing a resource (TS 38.214 Sec. 8.1.4)"
+    },
+    {
+      "id": "ieee80211p",
+      "title": "IEEE 802.11p channel access"
+    },
+    {
+      "id": "radio-link",
+      "title": "The radio link"
+    },
+    {
+      "id": "metrics",
+      "title": "Metrics"
+    },
+    {
+      "id": "simulation",
+      "title": "Simulation and statistics"
+    }
+  ],
+  "terms": [
+    {
+      "id": "v2x",
+      "term": "V2X (vehicle-to-everything)",
+      "topic": "v2x-and-sidelink",
+      "short": "Radio communication between a vehicle and what is around it: other vehicles, the road infrastructure, pedestrians and the network. WiLabV2Xsim simulates the direct broadcast between vehicles.",
+      "long": "Vehicles broadcast short status messages, with their position, speed and heading, up to ten times a second, so that their neighbours know where they are. Two families of radio technologies carry them: IEEE 802.11p, also called ITS-G5 or DSRC, and the cellular sidelink of LTE-V2X and 5G NR V2X. The Python version of WiLabV2Xsim simulates IEEE 802.11p and the NR sidelink in Mode 2.",
+      "lessons": [
+        {
+          "href": "sharing-the-channel.html",
+          "label": "Lesson 1"
+        }
+      ],
+      "links": [
+        {
+          "href": "../",
+          "label": "Home"
+        }
+      ],
+      "see": [
+        "sidelink",
+        "broadcast",
+        "lte-v2x",
+        "nr-v2x"
+      ],
+      "wiki": "Home"
+    },
+    {
+      "id": "sidelink",
+      "term": "Sidelink",
+      "topic": "v2x-and-sidelink",
+      "short": "The direct radio link between two devices, here two vehicles, with no base station in between.",
+      "long": "3GPP calls the interface of this link PC5. On the NR sidelink the vehicles share a pool of resources (slots and subchannels); in Mode 2 each vehicle chooses its own.",
+      "lessons": [
+        {
+          "href": "sharing-the-channel.html",
+          "label": "Lesson 1"
+        }
+      ],
+      "see": [
+        "mode-2",
+        "resource",
+        "lte-v2x",
+        "nr-v2x"
+      ],
+      "standard": "TS 23.287 (the PC5 reference point)",
+      "wiki": "NR-Mode-2"
+    },
+    {
+      "id": "lte-v2x",
+      "term": "LTE-V2X",
+      "topic": "v2x-and-sidelink",
+      "short": "The cellular sidelink of 3GPP Release 14 (2017), built on LTE: subframes of 1 ms, broadcast only, and a Mode 4 in which each vehicle chooses its resources by sensing. NR-V2X descends from it.",
+      "long": "It was designed mainly for the awareness messages that vehicles broadcast periodically for road safety, and also for warnings triggered by events: the SCI in one stage beside the data, at most one blind retransmission, and a selection that ranks the candidates left after the exclusions by their average received power. The MATLAB versions up to 6.2 model it; MATLAB 7.0 and the Python version do not.",
+      "links": [
+        {
+          "href": "lte-and-nr.html",
+          "label": "LTE-V2X and NR-V2X"
+        }
+      ],
+      "see": [
+        "nr-v2x",
+        "mode-2",
+        "sidelink"
+      ],
+      "standard": "TS 36.213 Sec. 14.1.1.6; TS 36.321 Sec. 5.14",
+      "wiki": "LTE-V2X"
+    },
+    {
+      "id": "nr-v2x",
+      "term": "NR-V2X (5G V2X)",
+      "topic": "v2x-and-sidelink",
+      "short": "The cellular sidelink of 3GPP Release 16 (2020), built on 5G New Radio: slots of 1 to 0.125 ms, the SCI in two stages, broadcast, groupcast and unicast. It complements LTE-V2X, and its Mode 2 descends from Mode 4 of LTE-V2X.",
+      "long": "Besides road-safety messages it serves traffic that is periodic or aperiodic, often of variable size, for platooning, sensor sharing and remote driving (TS 22.186); hence re-evaluation, pre-emption and HARQ feedback. The Python version of WiLabV2Xsim models its Mode 2 in broadcast.",
+      "links": [
+        {
+          "href": "lte-and-nr.html",
+          "label": "LTE-V2X and NR-V2X"
+        },
+        {
+          "href": "resource-grid.html",
+          "label": "The resource grid of the NR sidelink"
+        }
+      ],
+      "see": [
+        "lte-v2x",
+        "mode-2",
+        "slot"
+      ],
+      "standard": "TR 37.985; TR 38.885 Sec. 4; TS 38.214 Sec. 8",
+      "wiki": "NR-Mode-2"
+    },
+    {
+      "id": "broadcast",
+      "term": "Broadcast",
+      "topic": "v2x-and-sidelink",
+      "short": "A transmission meant for every vehicle in range, not for one receiver. Nobody acknowledges it, so the sender never learns whether it arrived.",
+      "long": "Without acknowledgements there is no retransmission on request, and in IEEE 802.11p the contention window never doubles after a collision. The NR sidelink can repeat a packet blindly, without feedback (technology.n_transmissions, 1 by default).",
+      "lessons": [
+        {
+          "href": "listen-before-talking.html#step-3",
+          "label": "Lesson 4, step 3"
+        }
+      ],
+      "see": [
+        "contention-window",
+        "collision",
+        "harq-feedback"
+      ],
+      "param": [
+        "technology.n_transmissions"
+      ],
+      "wiki": "IEEE-802.11p#channel-access"
+    },
+    {
+      "id": "harq-feedback",
+      "term": "HARQ feedback (PSFCH)",
+      "topic": "v2x-and-sidelink",
+      "short": "NR-V2X, in unicast and groupcast: the receivers report on the feedback channel, the PSFCH, whether they decoded a transmission, and the sender retransmits only if needed. Broadcast and LTE-V2X have no feedback. Not in the Python version yet.",
+      "long": "The PSFCH takes two symbols near the end of one slot in every 1, 2 or 4 of the pool, before the guard symbol. Without feedback, a sender that wants more reliability repeats its packet blindly: technology.n_transmissions in the simulator, up to 3 transmissions announced by one SCI.",
+      "links": [
+        {
+          "href": "lte-and-nr.html#generations",
+          "label": "LTE-V2X and NR-V2X"
+        }
+      ],
+      "see": [
+        "broadcast",
+        "nr-v2x",
+        "sci"
+      ],
+      "param": [
+        "technology.n_transmissions"
+      ],
+      "standard": "TS 38.213 Sec. 16.3",
+      "wiki": "HARQ-feedback"
+    },
+    {
+      "id": "mode-2",
+      "term": "Mode 2 (NR sidelink)",
+      "topic": "v2x-and-sidelink",
+      "short": "The mode of the NR sidelink in which each vehicle chooses its own resources by sensing the channel, without the base station. In Mode 1 the base station assigns them.",
+      "long": "Because nobody coordinates the choice, two vehicles may pick the same resource. The selection procedure of TS 38.214 Sec. 8.1.4 makes that less likely, with two schedulings, SB-SPS and SB-DS; lessons 1 and 2 show what it avoids and what it cannot. It descends from Mode 4 of LTE-V2X.",
+      "lessons": [
+        {
+          "href": "sharing-the-channel.html",
+          "label": "Lesson 1"
+        },
+        {
+          "href": "choosing-a-resource.html#step-1",
+          "label": "Lesson 2, step 1"
+        }
+      ],
+      "links": [
+        {
+          "href": "lte-and-nr.html#selection",
+          "label": "LTE-V2X and NR-V2X"
+        }
+      ],
+      "see": [
+        "sb-sps",
+        "sb-ds",
+        "sci",
+        "lte-v2x"
+      ],
+      "standard": "TS 38.214 Sec. 8.1.4; TS 38.321 Sec. 5.22",
+      "wiki": "NR-Mode-2"
+    },
+    {
+      "id": "sb-sps",
+      "term": "SB-SPS (sensing-based semi-persistent scheduling)",
+      "topic": "v2x-and-sidelink",
+      "short": "A Mode 2 scheduling in which a vehicle keeps the resource it selected for several packets, one per reservation period, and announces the reservation in its SCI so that the others can avoid it.",
+      "long": "How many packets is set by the reselection counter, 5 to 15 for a period of 100 ms or more. When it runs out, the vehicle keeps the resource with the keep probability, or selects a new one. Because a reservation lasts, a collision between two reservations lasts too: it repeats period after period until one of them ends.",
+      "lessons": [
+        {
+          "href": "sharing-the-channel.html#step-3",
+          "label": "Lesson 1, step 3"
+        },
+        {
+          "href": "age-of-information.html#step-3",
+          "label": "Lesson 3, step 3"
+        }
+      ],
+      "see": [
+        "reservation",
+        "reselection-counter",
+        "p-keep",
+        "sb-ds"
+      ],
+      "param": [
+        "technology.scheduling",
+        "technology.rri_ms"
+      ],
+      "standard": "TS 38.214 Sec. 8.1.4; TS 38.321 Sec. 5.22.1",
+      "wiki": "NR-Mode-2-SB-SPS"
+    },
+    {
+      "id": "sb-ds",
+      "term": "SB-DS (sensing-based dynamic scheduling)",
+      "topic": "v2x-and-sidelink",
+      "short": "A Mode 2 scheduling in which a vehicle selects a new resource for every packet. Its SCI announces nothing beyond the current packet, so the others cannot avoid its next one.",
+      "long": "Collisions do not repeat on purpose: each packet takes its chances anew. With vehicles at one point and one subchannel, SB-DS behaves as slotted ALOHA, which the validation page uses as an exact reference.",
+      "lessons": [
+        {
+          "href": "sharing-the-channel.html#step-2",
+          "label": "Lesson 1, step 2"
+        },
+        {
+          "href": "age-of-information.html#step-3",
+          "label": "Lesson 3, step 3"
+        }
+      ],
+      "links": [
+        {
+          "href": "../results/validation.html#aloha",
+          "label": "Validation: SB-DS as slotted ALOHA"
+        }
+      ],
+      "see": [
+        "sb-sps",
+        "sci"
+      ],
+      "param": [
+        "technology.scheduling"
+      ],
+      "standard": "TS 38.214 Sec. 8.1.4",
+      "wiki": "NR-Mode-2"
+    },
+    {
+      "id": "numerology",
+      "term": "Numerology (subcarrier spacing)",
+      "topic": "nr-resources",
+      "short": "The index μ that sets the subcarrier spacing of NR to 15·2^μ kHz: 15, 30 or 60 kHz for μ = 0, 1 or 2 in FR1. Doubling the spacing halves the symbols, so it halves the slot and doubles the width of a resource block.",
+      "long": "A wider spacing tolerates the frequency shifts of fast vehicles better and gives shorter slots; a narrower one gives longer symbols, whose cyclic prefix absorbs longer echoes. The simulator models the channel per transmission, so in it the spacing changes only the slot, the number of resource blocks in the channel and their width, hence the noise that an allocation collects.",
+      "links": [
+        {
+          "href": "resource-grid.html#blocks",
+          "label": "The resource grid of the NR sidelink"
+        }
+      ],
+      "see": [
+        "slot",
+        "resource-block"
+      ],
+      "param": [
+        "technology.scs_khz"
+      ],
+      "standard": "TS 38.211 Sec. 4.2 and 8.2.2",
+      "wiki": "NR-Mode-2-Resource-pool"
+    },
+    {
+      "id": "resource-block",
+      "term": "Resource block (PRB)",
+      "topic": "nr-resources",
+      "short": "Twelve adjacent subcarriers: 180 kHz at a spacing of 15 kHz, 360 kHz at 30 kHz. How many fit in a channel is fixed by the standard: 51 in 20 MHz at 30 kHz.",
+      "long": "The sidelink groups them in subchannels of 10 to 100 resource blocks, in eight sizes; the resource blocks of the channel left over after the last whole subchannel are unused, as the standard prescribes.",
+      "links": [
+        {
+          "href": "resource-grid.html#blocks",
+          "label": "The resource grid of the NR sidelink"
+        }
+      ],
+      "see": [
+        "numerology",
+        "subchannel"
+      ],
+      "param": [
+        "technology.bandwidth_mhz",
+        "technology.sl_subchannel_size"
+      ],
+      "standard": "TS 38.211 Sec. 4.4.4.1; TS 38.101-1 Table 5.3.2-1",
+      "wiki": "NR-Mode-2-Resource-pool"
+    },
+    {
+      "id": "slot",
+      "term": "Slot",
+      "topic": "nr-resources",
+      "short": "The time unit of NR: 14 OFDM symbols with the normal cyclic prefix, 1 ms at a subcarrier spacing of 15 kHz, 0.5 ms at 30 kHz and 0.25 ms at 60 kHz. A sidelink transmission occupies one slot.",
+      "long": "IEEE 802.11p uses the same word for something else: the 13 µs step in which the backoff counts down.",
+      "lessons": [
+        {
+          "href": "sharing-the-channel.html#step-1",
+          "label": "Lesson 1, step 1"
+        },
+        {
+          "href": "listen-before-talking.html#step-1",
+          "label": "Lesson 4, step 1"
+        }
+      ],
+      "see": [
+        "subchannel",
+        "numerology",
+        "resource",
+        "backoff"
+      ],
+      "param": [
+        "technology.scs_khz"
+      ],
+      "wiki": "NR-Mode-2-Resource-pool",
+      "links": [
+        {
+          "href": "resource-grid.html#blocks",
+          "label": "The resource grid of the NR sidelink"
+        }
+      ]
+    },
+    {
+      "id": "subchannel",
+      "term": "Subchannel",
+      "topic": "nr-resources",
+      "short": "The frequency unit of the NR sidelink: a group of adjacent resource blocks of 12 subcarriers each, 10 by default (12 at 10 MHz with 30 kHz). A packet occupies one or more adjacent subchannels of a slot.",
+      "long": "Two packets in the same slot on different subchannels do not collide, but a vehicle that transmits in that slot misses both (half duplex). The larger the packet and the lower the MCS, the more subchannels it needs.",
+      "lessons": [
+        {
+          "href": "sharing-the-channel.html#step-6",
+          "label": "Lesson 1, step 6"
+        },
+        {
+          "href": "choosing-a-resource.html#step-1",
+          "label": "Lesson 2, step 1"
+        }
+      ],
+      "see": [
+        "resource-block",
+        "slot",
+        "resource",
+        "half-duplex"
+      ],
+      "param": [
+        "technology.sl_subchannel_size",
+        "technology.bandwidth_mhz"
+      ],
+      "wiki": "NR-Mode-2-Resource-pool#how-many-subchannels-a-packet-needs",
+      "links": [
+        {
+          "href": "resource-grid.html#pool",
+          "label": "The resource grid of the NR sidelink"
+        }
+      ]
+    },
+    {
+      "id": "resource-pool",
+      "term": "Resource pool",
+      "topic": "nr-resources",
+      "short": "The slots and subchannels that the sidelink may use, configured by RRC or pre-configured. Every resource a vehicle selects lies in its pool.",
+      "long": "SL-ResourcePool of TS 38.331 sets, among other things, the slots of the pool (a bitmap), the size of a subchannel and the number of subchannels. In the simulator the pool is every slot and the whole channel, cut into subchannels of technology.sl_subchannel_size resource blocks.",
+      "links": [
+        {
+          "href": "resource-grid.html#pool",
+          "label": "The resource grid of the NR sidelink"
+        }
+      ],
+      "see": [
+        "subchannel",
+        "resource"
+      ],
+      "param": [
+        "technology.sl_subchannel_size"
+      ],
+      "standard": "TS 38.331 (SL-ResourcePool)",
+      "wiki": "NR-Mode-2-Resource-pool"
+    },
+    {
+      "id": "resource",
+      "term": "Resource",
+      "topic": "nr-resources",
+      "short": "In the NR sidelink, one slot and a group of adjacent subchannels: what a vehicle selects for a transmission.",
+      "long": "In lesson 1 a period of S slots with F subchannels holds M = S·F resources of one subchannel. In the selection procedure, every group of L_subCH adjacent subchannels, as many as the packet needs, in a slot of the selection window is a candidate; their number is M_total.",
+      "lessons": [
+        {
+          "href": "sharing-the-channel.html#step-1",
+          "label": "Lesson 1, step 1"
+        },
+        {
+          "href": "choosing-a-resource.html#step-1",
+          "label": "Lesson 2, step 1"
+        }
+      ],
+      "see": [
+        "slot",
+        "subchannel",
+        "selection-window",
+        "resource-pool"
+      ],
+      "wiki": "NR-Mode-2-Resource-pool",
+      "links": [
+        {
+          "href": "resource-grid.html#pool",
+          "label": "The resource grid of the NR sidelink"
+        }
+      ]
+    },
+    {
+      "id": "pscch-pssch",
+      "term": "PSCCH and PSSCH",
+      "topic": "nr-resources",
+      "short": "The two physical channels of a sidelink transmission: the PSCCH (control) carries the first stage of the SCI, the PSSCH (shared) the data and the second stage of the SCI.",
+      "long": "Every vehicle that senses reads the PSCCH; only the receivers of the packet decode the data on the PSSCH. In the simulator the PSCCH takes 3 symbols on 10 resource blocks of the first subchannel of the transmission, as in the MATLAB version.",
+      "links": [
+        {
+          "href": "resource-grid.html#inside",
+          "label": "The resource grid of the NR sidelink"
+        }
+      ],
+      "see": [
+        "sci",
+        "dmrs",
+        "resource"
+      ],
+      "standard": "TS 38.211 Sec. 8.3.1 and 8.3.2; TS 38.212 Sec. 8.3 and 8.4",
+      "wiki": "NR-Mode-2-Resource-pool"
+    },
+    {
+      "id": "dmrs",
+      "term": "DMRS (demodulation reference signal)",
+      "topic": "nr-resources",
+      "short": "Known symbols sent inside the PSSCH, from which the receiver estimates the channel to demodulate the data. They take resource elements that would otherwise carry data.",
+      "long": "TS 38.214 counts 12 to 24 resource elements of DMRS per resource block, by the DMRS patterns of the pool; the simulator takes 18 by default, for the patterns of 2, 3 and 4 symbols that ETSI EN 303 798 configures.",
+      "links": [
+        {
+          "href": "resource-grid.html#inside",
+          "label": "The resource grid of the NR sidelink"
+        }
+      ],
+      "see": [
+        "pscch-pssch",
+        "mcs"
+      ],
+      "param": [
+        "technology.sl_pssch_dmrs_time_pattern_list"
+      ],
+      "standard": "TS 38.211 Sec. 8.4.1.1; TS 38.214 Sec. 8.1.3.2",
+      "wiki": "NR-Mode-2-Resource-pool"
+    },
+    {
+      "id": "reservation",
+      "term": "Reservation",
+      "topic": "nr-resources",
+      "short": "A resource that a vehicle has announced, in its SCI, that it will use again: one period later with SB-SPS, or for a blind retransmission of the same packet.",
+      "long": "Vehicles that decode the SCI exclude the reserved resource when they select, if its RSRP is above the threshold. A reservation that nobody has heard yet, because its owner has just chosen it, cannot be avoided.",
+      "lessons": [
+        {
+          "href": "sharing-the-channel.html#step-4",
+          "label": "Lesson 1, step 4"
+        },
+        {
+          "href": "choosing-a-resource.html#step-2",
+          "label": "Lesson 2, step 2"
+        }
+      ],
+      "see": [
+        "sci",
+        "sb-sps",
+        "rsrp-threshold"
+      ],
+      "param": [
+        "technology.rri_ms"
+      ],
+      "standard": "TS 38.214 Sec. 8.1.4",
+      "wiki": "NR-Mode-2-SB-SPS"
+    },
+    {
+      "id": "reselection-counter",
+      "term": "Reselection counter",
+      "topic": "nr-resources",
+      "short": "SB-SPS: how many more packets use the current reservation. It is drawn at random, 5 to 15 for a reservation period of 100 ms or more, and decreases by one after each packet.",
+      "long": "For shorter periods the range grows, so that a reservation lasts about as long in time. When the counter runs out the vehicle keeps the resource with the keep probability and draws a new counter, or selects a new resource. The mean of 5 to 15 is 10 packets.",
+      "lessons": [
+        {
+          "href": "sharing-the-channel.html#step-3",
+          "label": "Lesson 1, step 3"
+        }
+      ],
+      "links": [
+        {
+          "href": "reselection-counter.html",
+          "label": "The reselection counter, packet by packet"
+        }
+      ],
+      "see": [
+        "p-keep",
+        "sb-sps"
+      ],
+      "param": [
+        "technology.rri_ms"
+      ],
+      "standard": "TS 38.321 Sec. 5.22.1.1",
+      "wiki": "NR-Mode-2-SB-SPS#the-reselection-counter"
+    },
+    {
+      "id": "p-keep",
+      "term": "Keep probability (Pkeep)",
+      "topic": "nr-resources",
+      "short": "SB-SPS: the probability that a vehicle keeps its resource when the reselection counter runs out, instead of selecting a new one. The specification allows 0, 0.2, 0.4, 0.6 and 0.8; the simulator takes 0.8 by default, the value of ETSI EN 303 798.",
+      "long": "With a keep probability of 0.8 a reservation lasts on average 10 / (1 − 0.8) = 50 periods instead of 10. Collisions, which mostly start at a reselection, become rarer, and the ones that happen last longer. The specification calls it sl-ProbResourceKeep.",
+      "lessons": [
+        {
+          "href": "sharing-the-channel.html#step-5",
+          "label": "Lesson 1, step 5"
+        },
+        {
+          "href": "age-of-information.html#step-4",
+          "label": "Lesson 3, step 4"
+        }
+      ],
+      "links": [
+        {
+          "href": "reselection-counter.html",
+          "label": "The reselection counter, packet by packet"
+        }
+      ],
+      "see": [
+        "reselection-counter",
+        "sb-sps"
+      ],
+      "param": [
+        "technology.sl_prob_resource_keep"
+      ],
+      "standard": "TS 38.321 Sec. 5.22.1",
+      "wiki": "NR-Mode-2-SB-SPS#why-the-keep-probability-matters"
+    },
+    {
+      "id": "selection-window",
+      "term": "Selection window",
+      "topic": "selection",
+      "short": "The slots in which a packet may be sent, from n + T1 to n + T2, with n the slot in which it was generated. T1 leaves time to process; T2 is the last slot in which the transmission may start.",
+      "long": "The window also ends at the delay budget: a transmission must end within it. In the simulator T1 and T2 are set in milliseconds.",
+      "lessons": [
+        {
+          "href": "choosing-a-resource.html#step-1",
+          "label": "Lesson 2, step 1"
+        }
+      ],
+      "see": [
+        "sensing-window",
+        "delay",
+        "resource"
+      ],
+      "param": [
+        "technology.t1_ms",
+        "technology.t2_ms"
+      ],
+      "standard": "TS 38.214 Sec. 8.1.4",
+      "wiki": "NR-Mode-2-Selection-window"
+    },
+    {
+      "id": "sensing-window",
+      "term": "Sensing window",
+      "topic": "selection",
+      "short": "The recent past, 1100 ms by default, whose decoded SCIs a vehicle uses to exclude reserved resources when it selects one.",
+      "long": "An SCI heard in the sensing window tells where its sender will transmit next. A slot in which the vehicle was transmitting is missing from what it sensed (half duplex), which is why the selection treats such slots separately.",
+      "lessons": [
+        {
+          "href": "choosing-a-resource.html#step-2",
+          "label": "Lesson 2, step 2"
+        }
+      ],
+      "see": [
+        "sci",
+        "selection-window",
+        "half-duplex"
+      ],
+      "param": [
+        "technology.sl_sensing_window_ms"
+      ],
+      "standard": "TS 38.214 Sec. 8.1.4",
+      "wiki": "NR-Mode-2-Sensing-and-selection"
+    },
+    {
+      "id": "sci",
+      "term": "SCI (sidelink control information)",
+      "topic": "selection",
+      "short": "The control message sent with every NR sidelink transmission. Its first stage tells the receivers where the data are and which resources the sender has reserved next.",
+      "long": "Sensing reads these announcements. Two transmissions on the same resource usually destroy each other's SCI as well, so a collided resource can look free to a third vehicle. In the simulator an SCI is decoded when its SINR on the first subchannel of the transmission reaches technology.min_sci_sinr_db (0 dB by default), and never by a vehicle transmitting in that slot.",
+      "lessons": [
+        {
+          "href": "sharing-the-channel.html#step-4",
+          "label": "Lesson 1, step 4"
+        },
+        {
+          "href": "choosing-a-resource.html#step-2",
+          "label": "Lesson 2, step 2"
+        },
+        {
+          "href": "one-link.html#step-4",
+          "label": "Lesson 5, step 4"
+        }
+      ],
+      "see": [
+        "reservation",
+        "rsrp",
+        "sensing-window",
+        "pscch-pssch"
+      ],
+      "param": [
+        "technology.min_sci_sinr_db"
+      ],
+      "standard": "TS 38.212 Sec. 8.3 (SCI format 1-A); TS 38.214 Sec. 8.1.4",
+      "wiki": "NR-Mode-2-SCI-and-reception#the-sci"
+    },
+    {
+      "id": "rsrp",
+      "term": "RSRP (reference signal received power)",
+      "topic": "selection",
+      "short": "The received power of a transmission measured on its reference signals, per resource element (one subcarrier during one symbol). A vehicle measures it on each SCI it decodes.",
+      "long": "A high RSRP means a close sender. Because it is a power per resource element, its values are small: lesson 2 works around −110 dBm.",
+      "lessons": [
+        {
+          "href": "choosing-a-resource.html#step-2",
+          "label": "Lesson 2, step 2"
+        },
+        {
+          "href": "choosing-a-resource.html#step-4",
+          "label": "Lesson 2, step 4"
+        }
+      ],
+      "see": [
+        "rsrp-threshold",
+        "sci",
+        "dbm"
+      ],
+      "standard": "TS 38.215 (SL RSRP); TS 38.214 Sec. 8.1.4",
+      "wiki": "NR-Mode-2-Sensing-and-selection"
+    },
+    {
+      "id": "rsrp-threshold",
+      "term": "RSRP threshold",
+      "topic": "selection",
+      "short": "The level above which a reservation heard during sensing excludes the candidates it overlaps. Reservations received more weakly come from far away and are ignored.",
+      "long": "A lower threshold protects more neighbours and leaves fewer candidates. If fewer than X% of the candidates survive, the vehicle raises the threshold by 3 dB and excludes again (the X% rule), so the farthest senders are the first to stop counting. The specification sets the initial threshold per pair of priorities (sl-Thres-RSRP-List); the simulator uses one value, −94 dBm per resource element by default, the value of ETSI EN 303 798.",
+      "lessons": [
+        {
+          "href": "choosing-a-resource.html#step-4",
+          "label": "Lesson 2, step 4"
+        },
+        {
+          "href": "choosing-a-resource.html#step-5",
+          "label": "Lesson 2, step 5"
+        }
+      ],
+      "see": [
+        "rsrp",
+        "x-percent-rule",
+        "reservation"
+      ],
+      "param": [
+        "technology.sl_thres_rsrp_dbm"
+      ],
+      "standard": "TS 38.214 Sec. 8.1.4",
+      "wiki": "NR-Mode-2-Sensing-and-selection#the-steps"
+    },
+    {
+      "id": "x-percent-rule",
+      "term": "X% rule",
+      "topic": "selection",
+      "short": "If fewer than X% of all the candidates of the window survive the exclusions, the vehicle raises the RSRP threshold by 3 dB and excludes again, until enough survive. X is 20%, 35% or 50%, set per priority; 20% by default.",
+      "long": "The same share decides whether the half-duplex exclusion stays: if it alone leaves fewer than X% of the candidates, it is undone (step 5a of the specification). Raising the threshold is step 7 of the specification. Both keep the final random choice open, so that vehicles with the same view of the channel rarely pick the same resource. TS 38.214 calls X sl-xPercentage, TS 38.331 sl-TxPercentage.",
+      "lessons": [
+        {
+          "href": "choosing-a-resource.html#step-5",
+          "label": "Lesson 2, step 5"
+        },
+        {
+          "href": "choosing-a-resource.html#step-3",
+          "label": "Lesson 2, step 3"
+        }
+      ],
+      "see": [
+        "rsrp-threshold",
+        "half-duplex",
+        "selection-window"
+      ],
+      "param": [
+        "technology.sl_tx_percentage"
+      ],
+      "standard": "TS 38.214 Sec. 8.1.4",
+      "wiki": "NR-Mode-2-Sensing-and-selection#the-steps"
+    },
+    {
+      "id": "half-duplex",
+      "term": "Half duplex",
+      "topic": "selection",
+      "short": "A radio cannot receive while it transmits. A vehicle misses every packet sent in a slot in which it transmits itself, on any subchannel.",
+      "long": "In Mode 2 a vehicle also senses nothing in its own transmission slots, so it does not know which reservations were announced there. The selection assumes the worst and excludes every slot that such a reservation could hit, with each period the simulator projects (50, 100, 200, …, 1000 ms; the specification uses every period configured in the resource pool), unless that leaves too few candidates.",
+      "lessons": [
+        {
+          "href": "sharing-the-channel.html#step-6",
+          "label": "Lesson 1, step 6"
+        },
+        {
+          "href": "choosing-a-resource.html#step-3",
+          "label": "Lesson 2, step 3"
+        },
+        {
+          "href": "one-link.html#step-5",
+          "label": "Lesson 5, step 5"
+        }
+      ],
+      "see": [
+        "subchannel",
+        "x-percent-rule",
+        "collision"
+      ],
+      "param": [
+        "technology.half_duplex_exclusion"
+      ],
+      "standard": "TS 38.214 Sec. 8.1.4",
+      "wiki": "NR-Mode-2-Sensing-and-selection"
+    },
+    {
+      "id": "re-evaluation",
+      "term": "Re-evaluation",
+      "topic": "selection",
+      "short": "NR-V2X: shortly before announcing a resource it has selected, a vehicle runs the exclusions again and replaces the resource if it is no longer free, for example because another vehicle has reserved it in the meantime. Off by default in the Python version.",
+      "long": "It catches the reservations announced after the selection, which aperiodic traffic makes frequent. The check takes place T3 slots before the slot whose SCI would first announce the resource, or earlier. It replaces resources and does not reselect: the reselection counter does not change. LTE-V2X has no such step.",
+      "param": [
+        "technology.sl_reevaluation_enable"
+      ],
+      "links": [
+        {
+          "href": "lte-and-nr.html#selection",
+          "label": "LTE-V2X and NR-V2X"
+        }
+      ],
+      "see": [
+        "pre-emption",
+        "reservation",
+        "selection-window"
+      ],
+      "standard": "TS 38.214 Sec. 8.1.4; TS 38.321 Sec. 5.22.1",
+      "wiki": "Re-evaluation"
+    },
+    {
+      "id": "pre-emption",
+      "term": "Pre-emption",
+      "topic": "selection",
+      "short": "NR-V2X: a vehicle gives up a resource it has already announced when a vehicle with a higher priority reserves it with an RSRP above the threshold, and selects another. Not in the Python version yet.",
+      "long": "Pre-emption is enabled per resource pool (sl-PreemptionEnable), for every priority or for those above a configured level. LTE-V2X has no such step.",
+      "links": [
+        {
+          "href": "lte-and-nr.html#selection",
+          "label": "LTE-V2X and NR-V2X"
+        }
+      ],
+      "see": [
+        "re-evaluation",
+        "reservation",
+        "rsrp-threshold"
+      ],
+      "standard": "TS 38.214 Sec. 8.1.4; TS 38.321 Sec. 5.22.1",
+      "wiki": "Pre-emption"
+    },
+    {
+      "id": "collision",
+      "term": "Collision",
+      "topic": "selection",
+      "short": "Two or more transmissions on the same or overlapping resources (NR), or overlapping in time (IEEE 802.11p), so that a receiver gets them on top of each other. With similar powers, none is decoded.",
+      "long": "In the labs where every vehicle stands at one point, all powers are equal and a collision destroys every packet involved, at every receiver. On a road the outcome depends on the SINR at each receiver: a strong packet can survive a weak interferer.",
+      "lessons": [
+        {
+          "href": "sharing-the-channel.html#step-1",
+          "label": "Lesson 1, step 1"
+        },
+        {
+          "href": "listen-before-talking.html#step-3",
+          "label": "Lesson 4, step 3"
+        },
+        {
+          "href": "one-link.html#step-4",
+          "label": "Lesson 5, step 4"
+        }
+      ],
+      "see": [
+        "sinr",
+        "half-duplex",
+        "hidden-vehicle"
+      ],
+      "wiki": "NR-Mode-2-SCI-and-reception"
+    },
+    {
+      "id": "csma-ca",
+      "term": "CSMA/CA (carrier-sense multiple access with collision avoidance)",
+      "topic": "ieee80211p",
+      "short": "The channel access of IEEE 802.11p: listen before talking. A vehicle with a packet waits for the channel to be idle for an AIFS, then counts down a random backoff, and transmits at zero.",
+      "long": "IEEE 802.11p uses the EDCA access of IEEE 802.11 outside the context of a basic service set (OCB): no association, no acknowledgement in broadcast. In the simulator a backoff is drawn for every new packet, even on an idle channel, as in the MATLAB version; IEEE 802.11 lets a vehicle that finds the channel idle for an AIFS transmit at once.",
+      "lessons": [
+        {
+          "href": "listen-before-talking.html#step-1",
+          "label": "Lesson 4, step 1"
+        }
+      ],
+      "see": [
+        "aifs",
+        "backoff",
+        "cca",
+        "broadcast"
+      ],
+      "standard": "IEEE 802.11-2020 Clause 10 (EDCA, OCB)",
+      "wiki": "IEEE-802.11p#channel-access"
+    },
+    {
+      "id": "cca",
+      "term": "CCA (clear channel assessment)",
+      "topic": "ieee80211p",
+      "short": "How an IEEE 802.11p vehicle decides that the channel is busy: it decodes the preamble of a frame, or it measures a power above an energy-detection threshold without one.",
+      "long": "In the simulator the energy-detection threshold is −65 dBm (technology.cca_not_sync_dbm) and the preamble sensitivity, −100 dBm, sets the SINR above which a preamble is decoded (technology.preamble_sensitivity_dbm). A vehicle that cannot detect a frame may transmit over it: see hidden vehicle.",
+      "lessons": [
+        {
+          "href": "listen-before-talking.html#step-1",
+          "label": "Lesson 4, step 1"
+        },
+        {
+          "href": "listen-before-talking.html#step-4",
+          "label": "Lesson 4, step 4"
+        }
+      ],
+      "see": [
+        "csma-ca",
+        "hidden-vehicle"
+      ],
+      "param": [
+        "technology.cca_not_sync_dbm",
+        "technology.preamble_sensitivity_dbm"
+      ],
+      "standard": "IEEE 802.11-2020 Clause 17 (OFDM PHY, 10 MHz)",
+      "wiki": "IEEE-802.11p#channel-access"
+    },
+    {
+      "id": "aifs",
+      "term": "AIFS (arbitration inter-frame space)",
+      "topic": "ieee80211p",
+      "short": "The time an IEEE 802.11p vehicle must find the channel idle before it counts down its backoff: a SIFS plus AIFSN slots, 32 µs + 6 × 13 µs = 110 µs by default.",
+      "long": "After every frame each waiting vehicle waits a new AIFS before its counter moves again. Different AIFSN values give different priorities to the access categories of IEEE 802.11.",
+      "lessons": [
+        {
+          "href": "listen-before-talking.html#step-1",
+          "label": "Lesson 4, step 1"
+        }
+      ],
+      "see": [
+        "backoff",
+        "csma-ca"
+      ],
+      "param": [
+        "technology.aifsn"
+      ],
+      "standard": "IEEE 802.11-2020 Clause 10 (EDCA)",
+      "wiki": "IEEE-802.11p#channel-access"
+    },
+    {
+      "id": "backoff",
+      "term": "Backoff",
+      "topic": "ieee80211p",
+      "short": "IEEE 802.11p: a random number of 13 µs slots, drawn uniformly from 0 to CW, that a vehicle counts down after the AIFS before it transmits.",
+      "long": "The counter freezes while the channel is busy and resumes after the next AIFS, from where it stopped: it is not drawn again, so a vehicle that has waited longer keeps its advantage. Two vehicles whose counters reach zero in the same slot transmit together.",
+      "lessons": [
+        {
+          "href": "listen-before-talking.html#step-1",
+          "label": "Lesson 4, step 1"
+        },
+        {
+          "href": "listen-before-talking.html#step-2",
+          "label": "Lesson 4, step 2"
+        }
+      ],
+      "see": [
+        "contention-window",
+        "aifs",
+        "collision"
+      ],
+      "standard": "IEEE 802.11-2020 Clause 10 (EDCA)",
+      "wiki": "IEEE-802.11p#channel-access"
+    },
+    {
+      "id": "contention-window",
+      "term": "Contention window (CW)",
+      "topic": "ieee80211p",
+      "short": "IEEE 802.11p: the range of the backoff, drawn from 0 to CW slots. CW is 15 by default, so there are 16 possible values.",
+      "long": "In unicast Wi-Fi a sender that gets no acknowledgement doubles CW, which spreads the next attempts. In broadcast nobody acknowledges a frame, so CW stays the same and vehicles that wait together keep drawing from the same 16 values.",
+      "lessons": [
+        {
+          "href": "listen-before-talking.html#step-3",
+          "label": "Lesson 4, step 3"
+        }
+      ],
+      "see": [
+        "backoff",
+        "broadcast"
+      ],
+      "param": [
+        "technology.cw"
+      ],
+      "standard": "IEEE 802.11-2020 Clause 10 (EDCA)",
+      "wiki": "IEEE-802.11p#channel-access"
+    },
+    {
+      "id": "hidden-vehicle",
+      "term": "Hidden vehicle",
+      "topic": "ieee80211p",
+      "short": "A vehicle too far from a transmitter to detect its frames, but close enough to a receiver to interfere. It may transmit at the same time, and a receiver between the two gets both frames on top of each other.",
+      "long": "Listening before talking cannot prevent it, since the two senders cannot hear each other. It is the hidden terminal of wireless networks. NR Mode 2 has the same problem: sensing at the transmitter cannot exclude the reservation of a vehicle whose SCI it cannot decode, although that vehicle is strong at the receiver.",
+      "lessons": [
+        {
+          "href": "listen-before-talking.html#step-4",
+          "label": "Lesson 4, step 4"
+        },
+        {
+          "href": "one-link.html#step-4",
+          "label": "Lesson 5, step 4"
+        }
+      ],
+      "see": [
+        "cca",
+        "collision",
+        "csma-ca"
+      ],
+      "wiki": "IEEE-802.11p#channel-access"
+    },
+    {
+      "id": "dbm",
+      "term": "dB and dBm",
+      "topic": "radio-link",
+      "short": "Decibels write ratios on a logarithmic scale: x dB is a factor 10^(x/10), so 3 dB is about a factor 2 and 10 dB a factor 10. dBm is a power relative to 1 mW: 23 dBm is about 200 mW.",
+      "long": "In decibels, gains and losses add up instead of multiplying, which is why a link budget is a sum. −95 dBm, the noise of a 10 MHz receiver with a noise figure of 9 dB, is about 0.3 picowatt.",
+      "lessons": [
+        {
+          "href": "one-link.html#step-2",
+          "label": "Lesson 5, step 2"
+        },
+        {
+          "href": "choosing-a-resource.html#step-4",
+          "label": "Lesson 2, step 4"
+        }
+      ],
+      "links": [
+        {
+          "href": "./#before",
+          "label": "Before you start (the list of lessons)"
+        }
+      ],
+      "see": [
+        "link-budget",
+        "rsrp"
+      ]
+    },
+    {
+      "id": "path-loss",
+      "term": "Path loss",
+      "topic": "radio-link",
+      "short": "How much weaker the signal gets over the distance between transmitter and receiver, in dB. The simulator's default is the highway line-of-sight model of 3GPP TR 37.885.",
+      "long": "That model is 32.4 + 20 log10(f) + 20 log10(d) dB, with f in GHz and d in metres: about 96 dB at 255 m and 5.9 GHz. Other models are available, such as WINNER+ B1, where the signal fades faster beyond a breakpoint distance (the road of lesson 4).",
+      "lessons": [
+        {
+          "href": "one-link.html#step-2",
+          "label": "Lesson 5, step 2"
+        },
+        {
+          "href": "listen-before-talking.html#step-4",
+          "label": "Lesson 4, step 4"
+        }
+      ],
+      "see": [
+        "shadowing",
+        "blockage",
+        "link-budget"
+      ],
+      "param": [
+        "channel.path_loss.model",
+        "channel.path_loss.carrier_ghz"
+      ],
+      "standard": "TR 37.885 (highway, line of sight)",
+      "wiki": "Channel#path-loss"
+    },
+    {
+      "id": "shadowing",
+      "term": "Shadowing",
+      "topic": "radio-link",
+      "short": "A slow random variation of the received power around the path loss, caused by the surroundings. It is log-normal, with a standard deviation of 3 dB by default, and correlated over about 25 m.",
+      "long": "Because it is correlated over distance, it changes slowly as the vehicles move: a link that is a few dB worse than average stays so for a while.",
+      "lessons": [
+        {
+          "href": "one-link.html#step-2",
+          "label": "Lesson 5, step 2"
+        }
+      ],
+      "see": [
+        "path-loss",
+        "link-budget"
+      ],
+      "param": [
+        "channel.shadowing_std_db",
+        "channel.decorrelation_m"
+      ],
+      "wiki": "Channel#shadowing"
+    },
+    {
+      "id": "blockage",
+      "term": "Blockage by vehicles (NLOSv)",
+      "topic": "radio-link",
+      "short": "The extra loss caused by vehicles between the transmitter and the receiver (non-line-of-sight due to vehicles). The simulator can add a fixed loss for each vehicle in the way.",
+      "long": "A vehicle is in the way when it is within 1.5 m of the straight line between the two and between them. The loss per vehicle is channel.nlosv_db_per_vehicle: off by default, 6.9 dB in lesson 5, as in the MATLAB version. The fixed value per vehicle and the sum over vehicles are choices of WiLabV2Xsim; ETSI TR 103 257-1 gives one loss per blocked link.",
+      "lessons": [
+        {
+          "href": "one-link.html#step-3",
+          "label": "Lesson 5, step 3"
+        }
+      ],
+      "see": [
+        "path-loss",
+        "link-budget"
+      ],
+      "param": [
+        "channel.nlosv_db_per_vehicle"
+      ],
+      "wiki": "Channel#blockage-by-vehicles-nlosv"
+    },
+    {
+      "id": "noise-figure",
+      "term": "Noise figure",
+      "topic": "radio-link",
+      "short": "How much noise the receiver adds to the thermal noise, in dB. The noise power is −174 dBm/Hz + 10 log10(bandwidth in Hz) + the noise figure, 9 dB by default.",
+      "long": "Over 10 MHz that gives −174 + 70 + 9 = −95 dBm. A wider allocation collects more noise.",
+      "lessons": [
+        {
+          "href": "one-link.html#step-2",
+          "label": "Lesson 5, step 2"
+        }
+      ],
+      "see": [
+        "snr",
+        "link-budget"
+      ],
+      "param": [
+        "technology.noise_figure_db"
+      ],
+      "wiki": "Channel#received-power-and-noise"
+    },
+    {
+      "id": "snr",
+      "term": "SNR (signal-to-noise ratio)",
+      "topic": "radio-link",
+      "short": "The received power of the wanted signal over the noise power of the receiver. In decibels it is a difference: received power in dBm minus noise power in dBm.",
+      "long": "The SNR says whether a link would work alone. With other transmissions on the air, what decides is the SINR.",
+      "lessons": [
+        {
+          "href": "one-link.html#step-2",
+          "label": "Lesson 5, step 2"
+        }
+      ],
+      "see": [
+        "sinr",
+        "noise-figure",
+        "link-budget"
+      ],
+      "wiki": "Channel#received-power-and-noise"
+    },
+    {
+      "id": "sinr",
+      "term": "SINR (signal-to-interference-plus-noise ratio)",
+      "topic": "radio-link",
+      "short": "The wanted power over the noise plus every other transmission received at the same time. The simulator decodes a packet when its SINR reaches a threshold set by the MCS and the packet size.",
+      "long": "The threshold is a modified Shannon bound, 2^(η/α) − 1, with η the spectral efficiency of the transmission and α an implementation loss: about 6.3 dB for the 300-byte packets at MCS 7 of lesson 5. IEEE 802.11p averages the SINR over the frame.",
+      "lessons": [
+        {
+          "href": "one-link.html#step-2",
+          "label": "Lesson 5, step 2"
+        },
+        {
+          "href": "one-link.html#step-4",
+          "label": "Lesson 5, step 4"
+        }
+      ],
+      "see": [
+        "snr",
+        "mcs",
+        "collision"
+      ],
+      "param": [
+        "technology.mcs",
+        "technology.implementation_loss"
+      ],
+      "wiki": "NR-Mode-2-Resource-pool#the-sinr-threshold"
+    },
+    {
+      "id": "mcs",
+      "term": "MCS (modulation and coding scheme)",
+      "topic": "radio-link",
+      "short": "An index that sets the modulation and the code rate of a transmission: a higher MCS carries more bits per resource but needs a higher SINR.",
+      "long": "NR uses 0 to 28 (table 1 of TS 38.214, up to 64QAM; 7 by default in the simulator), IEEE 802.11p 0 to 7 (BPSK 1/2 to 64QAM 3/4; 2 by default). In NR a lower MCS makes a packet need more subchannels; in 802.11p it makes the frame longer.",
+      "lessons": [
+        {
+          "href": "one-link.html#step-2",
+          "label": "Lesson 5, step 2"
+        }
+      ],
+      "see": [
+        "sinr",
+        "subchannel"
+      ],
+      "param": [
+        "technology.mcs"
+      ],
+      "standard": "TS 38.214 Sec. 8.1.3.1 (MCS table 1); IEEE 802.11-2020 Clause 17",
+      "wiki": "NR-Mode-2-Resource-pool"
+    },
+    {
+      "id": "link-budget",
+      "term": "Link budget",
+      "topic": "radio-link",
+      "short": "The sum, in dB, of everything between the transmitter and the receiver: transmit power plus antenna gains, minus path loss and blockage, plus or minus shadowing, gives the received power.",
+      "long": "Subtract the noise power and you get the SNR. In lesson 5: 23 dBm of transmit power, 3 dB of antenna gain at each end, and about 96 dB of path loss at 255 m, before shadowing and blockage.",
+      "lessons": [
+        {
+          "href": "one-link.html#step-2",
+          "label": "Lesson 5, step 2"
+        }
+      ],
+      "see": [
+        "path-loss",
+        "shadowing",
+        "blockage",
+        "noise-figure",
+        "snr"
+      ],
+      "param": [
+        "technology.tx_power_dbm",
+        "technology.tx_gain_db",
+        "technology.rx_gain_db"
+      ],
+      "wiki": "Channel#received-power-and-noise"
+    },
+    {
+      "id": "prr",
+      "term": "Packet reception ratio (PRR)",
+      "topic": "metrics",
+      "short": "The share of the intended receivers that decode a packet: received over intended receivers, usually by distance between transmitter and receiver.",
+      "long": "The simulator counts, for each packet, every receiver within 1000 m (metrics.max_distance_m) and whether it decoded it, in distance bins of 10 m (metrics.prr_bin_m); the PRR at 300 m is the bin from 290 to 300 m. It is the total of the receptions over the total of the intended receivers, as in TR 37.885. With vehicles at one point, every vehicle is an intended receiver.",
+      "lessons": [
+        {
+          "href": "sharing-the-channel.html#step-2",
+          "label": "Lesson 1, step 2"
+        },
+        {
+          "href": "listen-before-talking.html#step-4",
+          "label": "Lesson 4, step 4"
+        }
+      ],
+      "links": [
+        {
+          "href": "../results/presets.html#metric=prr&compare=ieee80211p_highway,nr_sbsps_highway",
+          "label": "Gallery: PRR by distance"
+        }
+      ],
+      "see": [
+        "paoi",
+        "delay",
+        "collision"
+      ],
+      "param": [
+        "metrics.max_distance_m",
+        "metrics.prr_bin_m"
+      ],
+      "standard": "TR 37.885",
+      "wiki": "Metrics#packet-reception-ratio-prr"
+    },
+    {
+      "id": "delay",
+      "term": "Delay and delay budget",
+      "topic": "metrics",
+      "short": "The delay of a packet is the time from its generation to its reception, counted for the packets that are decoded. The delay budget is the time within which a packet must be received: 100 ms by default.",
+      "long": "A packet whose transmission could not end within its budget is not sent, and counts as lost; in NR the budget also ends the selection window. Lost packets have no delay, so the delay says nothing about losses: read it with the PRR.",
+      "lessons": [
+        {
+          "href": "choosing-a-resource.html#step-1",
+          "label": "Lesson 2, step 1"
+        },
+        {
+          "href": "age-of-information.html#step-2",
+          "label": "Lesson 3, step 2"
+        },
+        {
+          "href": "listen-before-talking.html#step-5",
+          "label": "Lesson 4, step 5"
+        }
+      ],
+      "links": [
+        {
+          "href": "../results/presets.html#metric=delay&compare=ieee80211p_highway,nr_sbsps_highway",
+          "label": "Gallery: delay"
+        }
+      ],
+      "see": [
+        "selection-window",
+        "prr",
+        "aoi"
+      ],
+      "param": [
+        "traffic.delay_budget_s"
+      ],
+      "wiki": "Metrics#delay"
+    },
+    {
+      "id": "aoi",
+      "term": "Age of information (AoI)",
+      "topic": "metrics",
+      "short": "How old the latest information a receiver has about a sender is: the time since the generation of the last packet it received from that sender. It grows by one second every second and falls at each reception.",
+      "long": "At a reception it falls to the delay of that packet. Unlike the PRR, the age depends on the pattern of the losses: losses in a row leave long blind spots. The idea comes from S. Kaul, R. Yates and M. Gruteser, \"Real-time status: How often should one update?\", IEEE INFOCOM 2012.",
+      "lessons": [
+        {
+          "href": "age-of-information.html#step-1",
+          "label": "Lesson 3, step 1"
+        },
+        {
+          "href": "one-link.html#step-6",
+          "label": "Lesson 5, step 6"
+        }
+      ],
+      "see": [
+        "paoi",
+        "delay",
+        "prr"
+      ],
+      "wiki": "Metrics#peak-age-of-information-paoi"
+    },
+    {
+      "id": "paoi",
+      "term": "Peak age of information (PAoI)",
+      "topic": "metrics",
+      "short": "The age of information just before it falls: the time from the generation of the previous received packet to the reception of the new one. With periodic traffic its mean is T / PRR + E[U].",
+      "long": "T is the period and E[U] the mean delay of the received packets. Two schedulers with the same PRR have the same mean peak age, but not the same distribution: the tail shows the long blind spots. The simulator records a peak for every pair of vehicles within 150 m (metrics.paoi_max_distance_m) and reports the distribution.",
+      "lessons": [
+        {
+          "href": "age-of-information.html#step-1",
+          "label": "Lesson 3, step 1"
+        },
+        {
+          "href": "age-of-information.html#step-2",
+          "label": "Lesson 3, step 2"
+        }
+      ],
+      "links": [
+        {
+          "href": "../results/presets.html#metric=paoi&compare=nr_sbds_highway,nr_sbsps_highway",
+          "label": "Gallery: peak age, SB-DS and SB-SPS"
+        }
+      ],
+      "see": [
+        "aoi",
+        "prr",
+        "sb-sps"
+      ],
+      "param": [
+        "metrics.paoi_max_distance_m"
+      ],
+      "wiki": "Metrics#peak-age-of-information-paoi"
+    },
+    {
+      "id": "co-located",
+      "term": "Co-located vehicles",
+      "topic": "simulation",
+      "short": "Vehicles at the same point: each receives every other with the same power, so a packet is lost only to a collision or to half duplex. Several results are exact in this scenario.",
+      "long": "The labs of lessons 1, 3 and 4 and the validation page use it. In the simulator it is a fixed scenario with all the nodes at one place (scenario.type fixed, scenario.spacing_m 0).",
+      "lessons": [
+        {
+          "href": "sharing-the-channel.html#step-1",
+          "label": "Lesson 1, step 1"
+        },
+        {
+          "href": "listen-before-talking.html#step-3",
+          "label": "Lesson 4, step 3"
+        }
+      ],
+      "links": [
+        {
+          "href": "../results/validation.html#sps",
+          "label": "Validation: SB-SPS with co-located vehicles"
+        }
+      ],
+      "see": [
+        "collision",
+        "half-duplex"
+      ],
+      "param": [
+        "scenario.type",
+        "scenario.n_nodes",
+        "scenario.spacing_m"
+      ],
+      "wiki": "Scenario-and-mobility#fixed-nodes"
+    },
+    {
+      "id": "preset",
+      "term": "Preset",
+      "topic": "simulation",
+      "short": "A ready-made configuration of the simulator, run by its name, for example wilabv2xsim run nr_sbsps_highway.",
+      "long": "Any parameter of a preset can be changed on the command line with --set, for example --set technology.mcs=12. The preset gallery shows what each preset of this site produces, and Try it runs one in the browser.",
+      "links": [
+        {
+          "href": "../results/presets.html",
+          "label": "Preset gallery"
+        },
+        {
+          "href": "../tools/try.html",
+          "label": "Try it in the browser"
+        }
+      ],
+      "see": [
+        "seed"
+      ],
+      "wiki": "Configuration#presets"
+    },
+    {
+      "id": "seed",
+      "term": "Seed",
+      "topic": "simulation",
+      "short": "The number that starts the random streams of a run. The same configuration with the same seed gives the same results; different seeds give independent runs.",
+      "long": "Runs with different seeds measure the statistical uncertainty of a result: most results on this site come from 4 to 10 seeds per point, with a confidence interval.",
+      "links": [
+        {
+          "href": "../tools/try.html",
+          "label": "Try it in the browser"
+        }
+      ],
+      "see": [
+        "confidence-interval",
+        "preset"
+      ],
+      "param": [
+        "simulation.seed"
+      ],
+      "wiki": "Results#same-seed-same-numbers"
+    },
+    {
+      "id": "confidence-interval",
+      "term": "Confidence interval",
+      "topic": "simulation",
+      "short": "A range around a measured value that contains the true value with a stated probability, 95% on this site.",
+      "long": "Most come from independent runs with different seeds (Student t): the mean plus or minus t times the standard error of the mean, with t from the Student distribution with one degree of freedom less than the seeds (2.571 for 6 seeds, 2.262 for 10). The ALOHA points use one long run and the exact standard error of its PRR. At 95%, about one point in twenty misses an exact result by chance; a miss by more than 4 standard errors, the tolerance of the tests, points to a difference in the model.",
+      "lessons": [
+        {
+          "href": "sharing-the-channel.html#step-7",
+          "label": "Lesson 1, step 7"
+        }
+      ],
+      "links": [
+        {
+          "href": "../results/validation.html",
+          "label": "Validation"
+        }
+      ],
+      "see": [
+        "seed"
+      ],
+      "wiki": "Validation#confidence-intervals-for-your-own-results"
+    }
+  ]
+}

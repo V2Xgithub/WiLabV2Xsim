@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- head:start -->
+<script>try{var t=localStorage.getItem("wilabv2xsim-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 22 22%22%3E%3Cstyle%3E.f{fill:%23eceae4}.t{fill:%235a90d6}.o{fill:%23173c6e}.c{fill:%23c02222}%40media (prefers-color-scheme:dark){.f{fill:%232a2a28}.t{fill:%233369ab}.o{fill:%23b0d1f8}.c{fill:%23e67373}}%3C/style%3E%3Crect class=%22f%22 x=%221%22 y=%221%22 width=%226%22 height=%226%22 rx=%221.5%22/%3E%3Crect class=%22t%22 x=%228%22 y=%221%22 width=%226%22 height=%226%22 rx=%221.5%22/%3E%3Crect class=%22f%22 x=%2215%22 y=%221%22 width=%226%22 height=%226%22 rx=%221.5%22/%3E%3Crect class=%22o%22 x=%221%22 y=%228%22 width=%226%22 height=%226%22 rx=%221.5%22/%3E%3Crect class=%22t%22 x=%228%22 y=%228%22 width=%226%22 height=%226%22 rx=%221.5%22/%3E%3Crect class=%22c%22 x=%2215%22 y=%228%22 width=%226%22 height=%226%22 rx=%221.5%22/%3E%3Crect class=%22o%22 x=%221%22 y=%2215%22 width=%226%22 height=%226%22 rx=%221.5%22/%3E%3Crect class=%22f%22 x=%228%22 y=%2215%22 width=%226%22 height=%226%22 rx=%221.5%22/%3E%3Crect class=%22c%22 x=%2215%22 y=%2215%22 width=%226%22 height=%226%22 rx=%221.5%22/%3E%3C/svg%3E">
+<meta name="theme-color" content="#f9f9f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d0d0d" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://v2xgithub.github.io/WiLabV2Xsim/learn/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="WiLabV2Xsim">
+<meta property="og:title" content="Lessons on V2X channel access">
+<meta property="og:description" content="Five interactive lessons on V2X channel access: NR sidelink Mode 2 scheduling, resource selection, the age of information, IEEE 802.11p, one highway link.">
+<meta property="og:url" content="https://v2xgithub.github.io/WiLabV2Xsim/learn/">
+<meta property="og:image" content="https://v2xgithub.github.io/WiLabV2Xsim/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The grid logo of WiLabV2Xsim and its name">
+<meta name="twitter:card" content="summary_large_image">
+<!-- head:end -->
+<title>Lessons on V2X channel access · WiLabV2Xsim</title>
+<meta name="description" content="Five interactive lessons on V2X channel access: NR sidelink Mode 2 scheduling, resource selection, the age of information, IEEE 802.11p, one highway link.">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/lesson.css">
+<script type="module" src="../assets/site.js"></script>
+<style>
+  .learn-layout { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 24px; align-items: start; margin-top: 18px; }
+  @media (max-width: 920px) { .learn-layout { grid-template-columns: minmax(0, 1fr); } }
+  .lesson-cards { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; max-width: 820px; }
+  .lesson-card { position: relative; }
+  .lesson-card:hover { border-color: var(--text-muted); }
+  .lesson-card :is(h2, h3) { margin: 0; font-size: 1.1rem; }
+  .lesson-card :is(h2, h3) a { color: var(--text-primary); text-decoration: none; }
+  .lesson-card :is(h2, h3) a::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius); }   /* the whole card opens the page */
+  .lesson-card :is(h2, h3) a:focus-visible { outline: none; }
+  .lesson-card:has(:is(h2, h3) a:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .learn-main { display: grid; gap: 28px; min-width: 0; }
+  .learn-bg h2 { margin: 0.4em 0 0.3em; }
+  .learn-bg > p { margin: 0 0 10px; color: var(--text-secondary); font-size: 0.93rem; max-width: 820px; }
+  .lesson-facts { margin: 0; font-size: 0.8rem; color: var(--text-muted); }
+  .lesson-facts b { font-weight: 600; letter-spacing: 0.06em; font-variant-caps: all-small-caps; font-size: 0.85rem; }
+  .learn-side { display: grid; gap: 14px; }
+  .learn-side .panel h2 { font-size: 0.9rem; font-variant-caps: all-small-caps; letter-spacing: 0.08em; font-weight: 600;
+    color: var(--text-secondary); margin: 0 0 6px; }
+  .learn-side .panel p { margin: 0.5em 0; font-size: 0.93rem; }
+  .learn-side .panel p:last-child { margin-bottom: 0; }
+  .learn-side ul { margin: 0; padding-left: 18px; font-size: 0.93rem; }
+  /* the map of the steps: one column per lesson, arrows from the steps an idea needs */
+  .cmap-wrap { position: relative; margin-top: 10px; }
+  .cmap { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 18px 44px; list-style: none; margin: 0; padding: 0; position: relative; z-index: 1; }
+  @media (max-width: 1000px) { .cmap { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 700px) { .cmap { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 16px; } }
+  @media (max-width: 440px) { .cmap { grid-template-columns: minmax(0, 1fr); } }
+  .cmap-col h3 { font-size: 0.85rem; margin: 0 0 8px; color: var(--text-secondary); font-weight: 600; }
+  @media (min-width: 1001px) { .cmap-col h3 { min-height: 2.5em; } }        /* the first steps on one line */
+  .cmap-col.track-2 { border-left: 1px dashed var(--axis); padding-left: 21px; margin-left: -22px; }
+  @media (max-width: 1000px) { .cmap-col.track-2 { border-left: 0; padding-left: 0; margin-left: 0; } }
+  .cmap-col ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+  .cmap-node a {
+    display: block; padding: 6px 10px; border-radius: 3px; border: 1px solid var(--frame); background: var(--surface-1);
+    color: var(--text-primary); text-decoration: none; font-size: 0.88rem; line-height: 1.35;
+  }
+  .cmap-node a:hover { border-color: var(--text-muted); }
+  .cmap-step { display: block; font-size: 0.72rem; color: var(--text-muted); }
+  .cmap-needs { display: block; font-size: 0.75rem; color: var(--text-muted); margin-top: 3px; }
+  .cmap-wrap.drawn .cmap-needs { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .cmap-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; z-index: 0; }
+  .cmap-svg path.edge { fill: none; stroke: var(--text-muted); stroke-width: 1.2; }
+  .cmap-svg path.flow { fill: none; stroke: var(--axis); stroke-width: 1.2; }
+  .cmap-svg .head { fill: var(--text-muted); }
+  .cmap-svg .flow-head { fill: var(--axis); }
+  .cmap-key { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 0.85rem; color: var(--text-secondary); margin: 6px 0 0; padding: 0; list-style: none; }
+  .cmap-key svg { vertical-align: middle; margin-right: 6px; }
+</style>
+</head>
+<body>
+<!-- header:start -->
+<header class="site-header">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="inner">
+    <a class="brand" href="../">
+      <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true">
+        <rect x="1" y="1" width="6" height="6" rx="1.5" fill="var(--cell-free)"/><rect x="8" y="1" width="6" height="6" rx="1.5" fill="var(--cell-tx)"/><rect x="15" y="1" width="6" height="6" rx="1.5" fill="var(--cell-free)"/>
+        <rect x="1" y="8" width="6" height="6" rx="1.5" fill="var(--cell-own)"/><rect x="8" y="8" width="6" height="6" rx="1.5" fill="var(--cell-tx)"/><rect x="15" y="8" width="6" height="6" rx="1.5" fill="var(--cell-collision)"/>
+        <rect x="1" y="15" width="6" height="6" rx="1.5" fill="var(--cell-own)"/><rect x="8" y="15" width="6" height="6" rx="1.5" fill="var(--cell-free)"/><rect x="15" y="15" width="6" height="6" rx="1.5" fill="var(--cell-collision)"/>
+      </svg>
+      <span>WiLabV2Xsim</span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../learn/" aria-current="page">Learn</a>
+      <a href="../results/presets.html">Results</a>
+      <a href="../tools/try.html">Try it</a>
+      <a class="optional" href="https://github.com/V2Xgithub/WiLabV2Xsim/wiki">Wiki</a>
+      <a class="optional" href="https://github.com/V2Xgithub/WiLabV2Xsim">GitHub</a>
+      <button class="theme-toggle" type="button" aria-label="Theme: follows the system" title="Theme: follows the system">
+        <svg class="i-auto" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg>
+        <svg class="i-light" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3 3l1.4 1.4M11.6 11.6L13 13M3 13l1.4-1.4M11.6 4.4L13 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <svg class="i-dark" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 10.2A6 6 0 0 1 5.8 2.5a6 6 0 1 0 7.7 7.7z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+<!-- header:end -->
+<main id="main">
+  <div class="prose">
+    <div class="eyebrow">Learn</div>
+    <h1>Lessons on V2X channel access</h1>
+    <p class="lead">Five short lessons on how vehicles share the radio channel, and on what reaches the receiver.</p>
+    <p>Each lesson has a lab, a small model you can change and watch, and walks you through the mechanism in steps,
+      each of which sets the lab to show its point. Most lessons end with the results of WiLabV2Xsim on the same
+      scenario, and the command that reproduces them.</p>
+    <p>There are two paths. For the <dfn data-term="sidelink">NR sidelink</dfn> of 5G in
+      <dfn data-term="mode-2">Mode 2</dfn>: lessons 1, 2, 3 and 5, in this order. For IEEE 802.11p: lesson 1, then
+      lesson 4, which compares the two. About 70 minutes in all.</p>
+  </div>
+
+  <div class="learn-layout">
+    <div class="learn-main">
+    <ol class="lesson-cards" aria-label="The lessons">
+      <li class="card lesson-card" data-lesson="sharing-the-channel">
+        <p class="lesson-facts"><b>Lesson 1</b> · about 15 min · start here</p>
+        <h2><a href="sharing-the-channel.html">Sharing the channel: SB-DS, SB-SPS and sensing</a></h2>
+        <p>The resource grid of the NR sidelink in Mode 2, where each vehicle picks its own resource. The
+          sensing-based dynamic and semi-persistent scheduling (SB-DS and SB-SPS); why reservations make collisions
+          last; what sensing avoids, and what it cannot; the keep probability; half duplex.</p>
+      </li>
+      <li class="card lesson-card" data-lesson="choosing-a-resource">
+        <p class="lesson-facts"><b>Lesson 2</b> · about 15 min · builds on lesson 1</p>
+        <h2><a href="choosing-a-resource.html">Choosing a resource, step by step</a></h2>
+        <p>The selection procedure of 3GPP TS 38.214 Sec. 8.1.4 on one packet: the selection and sensing windows,
+          two exclusions (half duplex, and reservations received with a power, the RSRP, above a threshold), the X%
+          rule (20% by default) and the random choice.</p>
+      </li>
+      <li class="card lesson-card" data-lesson="age-of-information">
+        <p class="lesson-facts"><b>Lesson 3</b> · about 10 min · builds on lesson 1</p>
+        <h2><a href="age-of-information.html">The age of information</a></h2>
+        <p>Age, peak age and their mean: why two schedulers with the same packet reception ratio (PRR) have the
+          same mean peak age, and very different blind spots. The mean peak age is not the whole story.</p>
+      </li>
+      <li class="card lesson-card" data-lesson="listen-before-talking">
+        <p class="lesson-facts"><b>Lesson 4</b> · about 15 min · after lesson 1, to compare</p>
+        <h2><a href="listen-before-talking.html">Listen before talking: IEEE 802.11p</a></h2>
+        <p>Carrier sensing with collision avoidance (CSMA/CA) in broadcast: the fixed wait (AIFS) and the random
+          backoff, frozen counters, collisions in the same slot, hidden vehicles, and what overload does to a
+          broadcast channel.</p>
+      </li>
+      <li class="card lesson-card" data-lesson="one-link">
+        <p class="lesson-facts"><b>Lesson 5</b> · about 15 min · builds on lessons 1 and 3</p>
+        <h2><a href="one-link.html">One link on the highway</a></h2>
+        <p>Path loss, shadowing, vehicles in the way and interference: every packet of one link on a simulated
+          3GPP highway, with the outcome as the simulator decided it and the cause read from its link budget.</p>
+      </li>
+    </ol>
+
+    <section class="learn-bg" aria-labelledby="bg-title">
+      <h2 id="bg-title">Background</h2>
+      <p>Three short pages on what the lessons take for granted: the units in which they count, where the NR
+        sidelink comes from, and how long a vehicle keeps a resource.</p>
+      <ul class="lesson-cards" aria-label="The background pages">
+        <li class="card lesson-card">
+          <p class="lesson-facts"><b>Background</b> · about 5 min · for lessons 1 and 2</p>
+          <h3><a href="resource-grid.html">The resource grid of the NR sidelink</a></h3>
+          <p>Subcarriers, resource blocks, slots and subchannels, for the spacing and the channel you choose; what one
+            resource carries besides the data, down to the transport block at MCS 7.</p>
+        </li>
+        <li class="card lesson-card">
+          <p class="lesson-facts"><b>Background</b> · about 5 min · for lessons 1 and 2</p>
+          <h3><a href="lte-and-nr.html">LTE-V2X and NR-V2X</a></h3>
+          <p>The two generations of the cellular sidelink side by side: the frame, the control and the feedback, and
+            the selection of Mode 4 and Mode 2; which of them each version of WiLabV2Xsim models.</p>
+        </li>
+        <li class="card lesson-card">
+          <p class="lesson-facts"><b>Background</b> · about 10 min · for lesson 1</p>
+          <h3><a href="reselection-counter.html">The reselection counter, packet by packet</a></h3>
+          <p>When the counter of SB-SPS decreases, when the keep decision is drawn and when it is applied, with the
+            clauses of TS 38.321; how long a reservation lasts on average.</p>
+        </li>
+      </ul>
+    </section>
+    </div>
+
+    <div class="learn-side">
+      <section class="panel" aria-labelledby="before">
+        <h2 id="before">Before you start</h2>
+        <p><b>Independent events.</b> Two events are independent when knowing that one happened tells nothing about
+          the other; the probability that both happen is then the product of their probabilities. Lesson 1 builds its
+          formula this way: a packet reaches another vehicle if that vehicle is not transmitting in the same slot, and
+          if no other vehicle picked the same resource.</p>
+        <p><b><dfn data-term="dbm">dB and dBm</dfn>.</b> Radio powers span many orders of magnitude, so they are
+          written in decibels: x&nbsp;dB is a factor 10<sup>x/10</sup>, so 3&nbsp;dB is about twice and 10&nbsp;dB ten
+          times. dBm is a power relative to one milliwatt: 23&nbsp;dBm is about 200&nbsp;mW. In decibels, gains and
+          losses add up: lesson 5 adds the transmit power and the antenna gains, and subtracts the path loss, to get
+          the received power.</p>
+      </section>
+      <section class="panel" aria-labelledby="more-title">
+        <h2 id="more-title">Also here</h2>
+        <ul>
+          <li><a href="glossary.html">Glossary</a>: every term of the lessons, in plain words.</li>
+          <li><a href="misconceptions.html">Misconceptions</a>: the wrong ideas the lessons correct, each with the step
+            that corrects it.</li>
+          <li><a href="../results/validation.html#labs">How the labs are checked</a>: the labs are small models
+            written for the browser, compared with the simulator on every change.</li>
+        </ul>
+      </section>
+    </div>
+  </div>
+
+  <section id="map" aria-labelledby="map-title" hidden>
+    <h2 id="map-title">How the steps connect</h2>
+    <p class="muted prose">Each box is a step of a lesson, in order. When a step needs an idea from another lesson,
+      an arrow comes from the step that teaches it (on a narrow screen, a line under the box names it).</p>
+    <ul class="cmap-key" id="cmap-key" aria-hidden="true">
+      <li><svg width="30" height="10" viewBox="0 0 30 10"><path d="M1 5 H22" stroke="var(--text-muted)" stroke-width="1.2" fill="none"/><path d="M22 1.5 L29 5 L22 8.5 Z" fill="var(--text-muted)"/></svg>needs a step of another lesson</li>
+    </ul>
+    <div class="cmap-wrap" id="cmap-wrap"></div>
+  </section>
+</main>
+<!-- footer:start -->
+<footer class="site-footer">
+  <div class="inner">
+    <span>WiLabV2Xsim: a system-level simulator of V2X networks, in Python, MATLAB and Octave.</span>
+    <a href="https://github.com/V2Xgithub/WiLabV2Xsim">GitHub</a>
+    <a href="https://github.com/V2Xgithub/WiLabV2Xsim/wiki">Wiki</a>
+    <a href="../learn/glossary.html">Glossary</a>
+    <a href="../learn/misconceptions.html">Misconceptions</a>
+    <a href="../#cite">How to cite</a>
+  </div>
+</footer>
+<!-- footer:end -->
+<script type="module">
+  import { initGlossary } from "../assets/lesson.js";
+  import { LESSONS } from "../assets/site.js";
+
+  // The steps of the map, in the order of each lesson; `needs` names steps of other lessons (id of the node).
+  const MAP = {
+    "sharing-the-channel": [
+      { id: "grid", step: 1, label: "The resource grid" },
+      { id: "ds", step: 2, label: "SB-DS and the PRR" },
+      { id: "sps", step: 3, label: "SB-SPS: collisions that last" },
+      { id: "sensing", step: 4, label: "Sensing and the SCI" },
+      { id: "keep", step: 5, label: "The keep probability" },
+      { id: "hd", step: 6, label: "Half duplex" },
+      { id: "curve", step: 7, label: "The whole curve" },
+    ],
+    "choosing-a-resource": [
+      { id: "window", step: 1, label: "The selection window" },
+      { id: "sensewin", step: 2, label: "The sensing window", needs: ["sensing"] },
+      { id: "hdx", step: 3, label: "The half-duplex exclusion", needs: ["hd"] },
+      { id: "rsrp", step: 4, label: "The RSRP threshold" },
+      { id: "xpct", step: 5, label: "The X% rule" },
+      { id: "choice", step: 6, label: "The random choice" },
+    ],
+    "age-of-information": [
+      { id: "age", step: 1, label: "Age and peak age" },
+      { id: "mean", step: 2, label: "The mean peak age", needs: ["ds"] },
+      { id: "runs", step: 3, label: "Same PRR, losses in runs", needs: ["sps"] },
+      { id: "longer", step: 4, label: "Longer reservations", needs: ["keep"] },
+      { id: "tail", step: 5, label: "Why the tail matters" },
+    ],
+    "one-link": [
+      { id: "road", step: 1, label: "The road and the link" },
+      { id: "budget", step: 2, label: "The link budget" },
+      { id: "nlosv", step: 3, label: "Vehicles in the way" },
+      { id: "interf", step: 4, label: "Interference", needs: ["sps"] },
+      { id: "hd5", step: 5, label: "Half duplex on a road", needs: ["hd"] },
+      { id: "age5", step: 6, label: "The age on one link", needs: ["age"] },
+    ],
+    "listen-before-talking": [
+      { id: "aifs", step: 1, label: "AIFS and backoff" },
+      { id: "frozen", step: 2, label: "Frozen counters" },
+      { id: "sameslot", step: 3, label: "Collisions in the same slot" },
+      { id: "hidden", step: 4, label: "Hidden vehicles" },
+      { id: "overload", step: 5, label: "Too much traffic" },
+      { id: "curve4", step: 6, label: "The whole curve" },
+    ],
+  };
+  const ORDER = ["sharing-the-channel", "choosing-a-resource", "age-of-information", "one-link", "listen-before-talking"];
+
+  const $ = (id) => document.getElementById(id);
+  const byId = new Map(LESSONS.map((l) => [l.id, l]));
+  const nodes = new Map();
+  for (const lid of ORDER) for (const n of MAP[lid]) nodes.set(n.id, { ...n, lesson: lid });
+
+  // ------------------------------------------------------------------ the map
+  const NS = "http://www.w3.org/2000/svg";
+  function renderMap() {
+    const wrap = $("cmap-wrap");
+    const list = document.createElement("ul");
+    list.className = "cmap";
+    for (const lid of ORDER) {
+      const lesson = byId.get(lid);
+      const col = document.createElement("li");
+      col.className = "cmap-col" + (lid === "listen-before-talking" ? " track-2" : "");
+      const h = document.createElement("h3");
+      h.id = `cmap-${lid}`;
+      h.textContent = `Lesson ${lesson.number}: ${lesson.short}`;
+      const ol = document.createElement("ol");
+      ol.setAttribute("aria-labelledby", h.id);
+      for (const n of MAP[lid]) {
+        const li = document.createElement("li");
+        li.className = "cmap-node";
+        li.dataset.node = n.id;
+        const a = document.createElement("a");
+        a.href = `${lid}.html#step-${n.step}`;
+        const step = document.createElement("span");
+        step.className = "cmap-step";
+        step.textContent = `Step ${n.step}`;
+        a.append(step, n.label);
+        li.append(a);
+        if (n.needs) {
+          const needs = document.createElement("span");
+          needs.className = "cmap-needs";
+          needs.textContent = "Needs " + n.needs.map((k) => {
+            const m = nodes.get(k);
+            // lower the first letter of a word ("The keep probability"), never of an acronym ("SB-SPS: …")
+            const label = /^[A-Z][a-z]/.test(m.label) ? m.label.charAt(0).toLowerCase() + m.label.slice(1) : m.label;
+            return `${label} (lesson ${byId.get(m.lesson).number}, step ${m.step})`;
+          }).join(" and ") + ".";
+          li.append(needs);
+        }
+        ol.append(li);
+      }
+      col.append(h, ol);
+      list.append(col);
+    }
+    wrap.replaceChildren(list);
+    $("map").hidden = false;
+    drawEdges();
+  }
+
+  // Arrows, only while the five lessons stand side by side; otherwise the 'Needs …' lines say the same in words.
+  // An arrow between neighbouring columns is a curve; one that skips a column runs along a lane below the columns,
+  // so that it never seems to start or end at a box it passes.
+  function drawEdges() {
+    const wrap = $("cmap-wrap");
+    wrap.querySelector("svg")?.remove();
+    const cols = [...wrap.querySelectorAll(".cmap-col")];
+    const oneRow = cols.length && cols.every((c) => Math.abs(c.offsetTop - cols[0].offsetTop) < 2);
+    wrap.classList.toggle("drawn", oneRow);
+    $("cmap-key").hidden = !oneRow;
+    const long = [];
+    for (const n of nodes.values()) for (const k of n.needs || []) {
+      if (ORDER.indexOf(n.lesson) - ORDER.indexOf(nodes.get(k).lesson) > 1) long.push([k, n.id]);
+    }
+    const LANE = 6;
+    const pad = oneRow ? 14 + long.length * LANE : 0;
+    if (wrap.style.paddingBottom !== `${pad}px`) wrap.style.paddingBottom = `${pad}px`;
+    if (!oneRow) return;
+    const box = wrap.getBoundingClientRect();
+    const rect = (el) => {
+      const r = el.getBoundingClientRect();
+      return { l: r.left - box.left, r: r.right - box.left, t: r.top - box.top, b: r.bottom - box.top,
+               cx: (r.left + r.right) / 2 - box.left, cy: (r.top + r.bottom) / 2 - box.top };
+    };
+    const svg = document.createElementNS(NS, "svg");
+    svg.setAttribute("class", "cmap-svg");
+    svg.setAttribute("aria-hidden", "true");
+    const add = (tag, attrs) => {
+      const e = document.createElementNS(NS, tag);
+      for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+      svg.append(e);
+      return e;
+    };
+    const head = (x, y, cls, dir = "right") => {
+      const d = dir === "right" ? `M${x} ${y} l-7 -3.5 v7 z` : `M${x} ${y} l-3.5 -6 h7 z`;
+      add("path", { d, class: cls });
+    };
+    const el = (id) => wrap.querySelector(`[data-node="${id}"] a`);
+    for (const lid of ORDER) {                          // the order of the steps in each lesson
+      const list = MAP[lid];
+      for (let i = 1; i < list.length; i++) {
+        const a = rect(el(list[i - 1].id)), b = rect(el(list[i].id));
+        add("path", { d: `M${a.cx} ${a.b} V${b.t - 1}`, class: "flow" });
+        head(a.cx, b.t, "flow-head", "down");
+      }
+    }
+    const colRect = cols.map((c) => rect(c));
+    const gapX = (i) => (colRect[i].r + colRect[i + 1].l) / 2;      // the middle of the gap after column i
+    const bottom = Math.max(...[...wrap.querySelectorAll(".cmap-node a")].map((e) => rect(e).b)) + 12;
+    // The long arrows: lanes from shallow to deep by target column, then target height; in the gap they leave
+    // by, the lowest source runs leftmost; in the gap they arrive by, the highest target runs leftmost. So a
+    // lane rarely crosses another arrow's vertical.
+    const geo = long.map(([k, id]) => ({ k, id, a: rect(el(k)), b: rect(el(id)),
+      ia: ORDER.indexOf(nodes.get(k).lesson), ib: ORDER.indexOf(nodes.get(id).lesson) }));
+    [...geo].sort((p, q) => p.ib - q.ib || p.b.cy - q.b.cy).forEach((g, i) => { g.lane = i; });
+    const spread = (list, key, gap, out) => {
+      const groups = new Map();
+      for (const g of list) groups.set(g[key], [...(groups.get(g[key]) || []), g]);
+      for (const [col, gs] of groups) {
+        gs.sort(out === "x1" ? (p, q) => q.a.cy - p.a.cy : (p, q) => p.b.cy - q.b.cy);
+        gs.forEach((g, i) => { g[out] = gapX(gap(col)) + (i - (gs.length - 1) / 2) * 5; });
+      }
+    };
+    spread(geo, "ia", (c) => c, "x1");
+    spread(geo, "ib", (c) => c - 1, "x2");
+    for (const n of nodes.values()) {                   // what a step needs from another lesson
+      for (const k of n.needs || []) {
+        const a = rect(el(k)), b = rect(el(n.id));
+        const x1 = a.r, y1 = a.cy, x2 = b.l - 1, y2 = b.cy;
+        const g = geo.find((e) => e.k === k && e.id === n.id);
+        let d;
+        if (!g) {
+          const dx = Math.max(24, (x2 - x1) * 0.45);
+          d = `M${x1} ${y1} C${x1 + dx} ${y1}, ${x2 - dx} ${y2}, ${x2 - 6} ${y2}`;
+        } else {
+          const gx1 = g.x1, gx2 = g.x2, yb = bottom + g.lane * LANE, r = 4;
+          d = `M${x1} ${y1} H${gx1 - r} Q${gx1} ${y1} ${gx1} ${y1 + r} V${yb - r} Q${gx1} ${yb} ${gx1 + r} ${yb} `
+            + `H${gx2 - r} Q${gx2} ${yb} ${gx2} ${yb - r} V${y2 + r} Q${gx2} ${y2} ${gx2 + r} ${y2} H${x2 - 6}`;
+        }
+        add("path", { d, class: "edge" });
+        head(x2, y2, "head");
+      }
+    }
+    wrap.prepend(svg);
+  }
+
+  renderMap();
+  new ResizeObserver(() => drawEdges()).observe($("cmap-wrap"));
+  initGlossary(document.querySelector("main"));
+</script>
+</body>
+</html>

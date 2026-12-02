@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- head:start -->
+<script>try{var t=localStorage.getItem("wilabv2xsim-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 22 22%22%3E%3Cstyle%3E.f{fill:%23eceae4}.t{fill:%235a90d6}.o{fill:%23173c6e}.c{fill:%23c02222}%40media (prefers-color-scheme:dark){.f{fill:%232a2a28}.t{fill:%233369ab}.o{fill:%23b0d1f8}.c{fill:%23e67373}}%3C/style%3E%3Crect class=%22f%22 x=%221%22 y=%221%22 width=%226%22 height=%226%22 rx=%221.5%22/%3E%3Crect class=%22t%22 x=%228%22 y=%221%22 width=%226%22 height=%226%22 rx=%221.5%22/%3E%3Crect class=%22f%22 x=%2215%22 y=%221%22 width=%226%22 height=%226%22 rx=%221.5%22/%3E%3Crect class=%22o%22 x=%221%22 y=%228%22 width=%226%22 height=%226%22 rx=%221.5%22/%3E%3Crect class=%22t%22 x=%228%22 y=%228%22 width=%226%22 height=%226%22 rx=%221.5%22/%3E%3Crect class=%22c%22 x=%2215%22 y=%228%22 width=%226%22 height=%226%22 rx=%221.5%22/%3E%3Crect class=%22o%22 x=%221%22 y=%2215%22 width=%226%22 height=%226%22 rx=%221.5%22/%3E%3Crect class=%22f%22 x=%228%22 y=%2215%22 width=%226%22 height=%226%22 rx=%221.5%22/%3E%3Crect class=%22c%22 x=%2215%22 y=%2215%22 width=%226%22 height=%226%22 rx=%221.5%22/%3E%3C/svg%3E">
+<meta name="theme-color" content="#f9f9f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d0d0d" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://v2xgithub.github.io/WiLabV2Xsim/tools/try.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="WiLabV2Xsim">
+<meta property="og:title" content="Try it in the browser">
+<meta property="og:description" content="Run the Python version of WiLabV2Xsim in your browser, with nothing to install: pick a preset, edit the configuration, see the diagnostics and the results.">
+<meta property="og:url" content="https://v2xgithub.github.io/WiLabV2Xsim/tools/try.html">
+<meta property="og:image" content="https://v2xgithub.github.io/WiLabV2Xsim/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The grid logo of WiLabV2Xsim and its name">
+<meta name="twitter:card" content="summary_large_image">
+<!-- head:end -->
+<title>Try it in the browser · WiLabV2Xsim</title>
+<meta name="description" content="Run the Python version of WiLabV2Xsim in your browser, with nothing to install: pick a preset, edit the configuration, see the diagnostics and the results.">
+<link rel="stylesheet" href="../assets/site.css">
+<script type="module" src="../assets/site.js"></script>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<style>
+  .editor { width: 100%; min-height: 360px; resize: vertical; font: 13px/1.5 var(--mono); padding: 10px 12px;
+            border: 1px solid var(--rule); border-radius: 3px; background: var(--surface-1); color: var(--text-primary);
+            tab-size: 2; white-space: pre; overflow-wrap: normal; overflow-x: auto; }
+  .editor:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .editor[readonly] { background: var(--surface-2); }
+  select { font: inherit; padding: 6px 8px; border: 1px solid var(--rule); border-radius: 3px; background: var(--surface-1); color: var(--text-primary); width: 100%; }
+  .actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 12px; }
+  .actions .cost { font-size: 0.875rem; color: var(--text-secondary); }
+  .button.small { padding: 3px 10px; font-size: 0.82rem; }
+  .two-col > figure > h3 { font-size: 0.95rem; }
+  .status { display: flex; align-items: center; gap: 10px; font-size: 0.92rem; color: var(--text-secondary); margin-top: 10px; min-height: 1.6em; }
+  .status .clock { font-variant-numeric: tabular-nums; color: var(--text-primary); }
+  .spinner { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--surface-3); border-top-color: var(--text-secondary); animation: spin 0.8s linear infinite; flex: none; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) { .spinner { animation: none; } }
+  .gate { margin-top: 10px; }
+  .gate p { margin: 0 0 8px; }
+  .editor-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px 8px; margin-top: 14px; }
+  .editor-head label { font-size: 0.85rem; color: var(--text-secondary); }
+  .editor-head .tools { display: flex; flex-wrap: wrap; gap: 6px; }
+  .note { margin: 6px 0 0; }
+  code.url { overflow-wrap: anywhere; }
+  #status:focus { outline: none; }
+  #share-url { font: 0.8rem var(--mono); padding: 4px 6px; border: 1px solid var(--rule); border-radius: 3px;
+               background: var(--surface-1); color: var(--text-primary); width: 100%; }
+  .lab-side h2 { font-size: 0.9rem; font-variant-caps: all-small-caps; letter-spacing: 0.08em; font-weight: 600;
+    color: var(--text-secondary); margin: 0 0 6px; }
+  .lab-side h2 + * { margin-top: 0; }
+  .lab-side h2.next { margin-top: 16px; }
+  .stat.wide { grid-column: 1 / -1; }
+  details.effective pre { max-height: 320px; overflow: auto; font-size: 0.8rem; }
+  #results-title:focus { outline: none; }
+  .dim figure, .stats.dim { opacity: 0.5; }
+  .results-note { border-left: 2px solid var(--warning); padding: 2px 0 2px 10px; }
+  .results-note.critical { border-left-color: var(--critical); }
+  .lab-side .results-note { margin: 0 0 8px; }
+  .diag-head { font-weight: 600; }
+  .diag .pre { white-space: pre; font-family: var(--mono); font-size: 0.78rem; overflow-x: auto; }
+  figure .note { font-size: 0.875rem; color: var(--text-secondary); }
+</style>
+</head>
+<body>
+<!-- header:start -->
+<header class="site-header">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="inner">
+    <a class="brand" href="../">
+      <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true">
+        <rect x="1" y="1" width="6" height="6" rx="1.5" fill="var(--cell-free)"/><rect x="8" y="1" width="6" height="6" rx="1.5" fill="var(--cell-tx)"/><rect x="15" y="1" width="6" height="6" rx="1.5" fill="var(--cell-free)"/>
+        <rect x="1" y="8" width="6" height="6" rx="1.5" fill="var(--cell-own)"/><rect x="8" y="8" width="6" height="6" rx="1.5" fill="var(--cell-tx)"/><rect x="15" y="8" width="6" height="6" rx="1.5" fill="var(--cell-collision)"/>
+        <rect x="1" y="15" width="6" height="6" rx="1.5" fill="var(--cell-own)"/><rect x="8" y="15" width="6" height="6" rx="1.5" fill="var(--cell-free)"/><rect x="15" y="15" width="6" height="6" rx="1.5" fill="var(--cell-collision)"/>
+      </svg>
+      <span>WiLabV2Xsim</span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../learn/">Learn</a>
+      <a href="../results/presets.html">Results</a>
+      <a href="../tools/try.html" aria-current="page">Try it</a>
+      <a class="optional" href="https://github.com/V2Xgithub/WiLabV2Xsim/wiki">Wiki</a>
+      <a class="optional" href="https://github.com/V2Xgithub/WiLabV2Xsim">GitHub</a>
+      <button class="theme-toggle" type="button" aria-label="Theme: follows the system" title="Theme: follows the system">
+        <svg class="i-auto" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg>
+        <svg class="i-light" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3 3l1.4 1.4M11.6 11.6L13 13M3 13l1.4-1.4M11.6 4.4L13 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <svg class="i-dark" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 10.2A6 6 0 0 1 5.8 2.5a6 6 0 1 0 7.7 7.7z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+<!-- header:end -->
+<main id="main">
+  <!-- noscript:start -->
+  <noscript><p class="callout notice">This page runs the simulator in the browser and needs JavaScript, which is turned off. The same runs work on your own computer with the command line: see <a href="https://github.com/V2Xgithub/WiLabV2Xsim/wiki/Getting-started">Getting started</a>.</p></noscript>
+  <!-- noscript:end -->
+  <div class="prose">
+    <div class="eyebrow">Tools</div>
+    <h1>Try it in the browser</h1>
+    <p class="lead">The Python version of WiLabV2Xsim, running in this page: pick a preset or write a configuration,
+      check it, run it, look at the results. Nothing to install.</p>
+    <p class="small muted">The page loads Python compiled to WebAssembly (Pyodide), then numpy, pydantic, PyYAML and the
+      simulator: about 10&nbsp;MB to download the first time, kept by the browser afterwards. Your configuration and results stay
+      in your browser. Python in the browser runs about two to three times slower than installed Python: use it for small
+      scenarios, and <code>pip install wilabv2xsim</code> for studies.</p>
+  </div>
+
+  <section class="lab" style="--lab-side: 360px" aria-label="The simulator">
+    <div class="lab-main">
+      <div class="panel">
+        <div class="control"><label for="preset">Start from a preset</label>
+          <select id="preset" disabled><option>Loading…</option></select></div>
+        <div class="actions">
+          <button class="button" type="button" id="check" disabled>Check</button>
+          <button class="button primary" type="button" id="run" disabled>Run</button>
+          <button class="button" type="button" id="stop" hidden>Stop</button>
+          <span class="cost" id="cost"></span>
+        </div>
+        <div class="status" id="status" tabindex="-1"><span class="spinner" aria-hidden="true"></span><span id="status-text" role="status">Starting…</span><span class="clock" id="status-clock" aria-hidden="true"></span></div>
+        <div class="gate" id="gate" hidden>
+          <p class="small muted">On a small screen, or with data saving on, the simulator loads when you ask: about
+            10&nbsp;MB to download the first time.</p>
+          <button class="button primary" type="button" id="load">Load the simulator (about 10&nbsp;MB)</button>
+        </div>
+        <div class="editor-head">
+          <label for="yaml">Configuration (YAML)</label>
+          <span class="tools">
+            <button class="button small" type="button" id="share">Share this configuration</button>
+            <button class="button small" type="button" id="save-yaml">Download (YAML)</button>
+          </span>
+        </div>
+        <textarea id="yaml" class="editor" wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off"
+                  aria-describedby="preset-note yaml-help"></textarea>
+        <p class="small note" id="share-out" hidden><label for="share-url">Link to this configuration (press
+          Ctrl+C or ⌘C to copy it)</label><br><input id="share-url" readonly></p>
+        <p class="small muted note" id="preset-note"></p>
+        <p class="small muted note" id="yaml-help">Anything you do not write keeps its default. Every parameter is in
+          the <a href="https://github.com/V2Xgithub/WiLabV2Xsim/wiki/Parameter-reference">parameter reference</a>.</p>
+      </div>
+    </div>
+    <div class="panel lab-side">
+      <h2>Diagnostics</h2>
+      <div id="diagnostics" class="small muted">Press <b>Check</b> to see what the simulator thinks of the
+        configuration, without running it: the same as <code>wilabv2xsim check</code>.</div>
+      <h2 class="next">Summary</h2>
+      <p class="small results-note" id="summary-note" hidden></p>
+      <div class="stats" id="summary"><div class="small muted">No run yet.</div></div>
+    </div>
+  </section>
+
+  <section id="results" aria-labelledby="results-title" hidden>
+    <h2 id="results-title" tabindex="-1">Results</h2>
+    <p class="small results-note" id="results-note" hidden></p>
+    <p class="small muted" id="results-meta"></p>
+    <div class="actions">
+      <button class="button" type="button" id="keep">Keep this run</button>
+      <button class="button" type="button" id="forget" hidden>Forget the kept run</button>
+      <button class="button" type="button" id="download">Download the results (JSON)</button>
+    </div>
+    <p class="small muted note" id="keep-help">Keep this run, change the configuration and run again: the charts
+      then show both runs, and the Summary the differences.</p>
+    <div class="two-col" style="margin-top:14px">
+      <figure class="panel"><h3 style="margin:0 0 4px">Packet reception ratio by distance</h3><div id="chart-prr"></div>
+        <figcaption id="prr-caption"></figcaption></figure>
+      <figure class="panel"><h3 style="margin:0 0 4px">Peak age of information</h3><div id="chart-paoi"></div>
+        <figcaption id="paoi-caption"></figcaption></figure>
+    </div>
+  </section>
+
+  <h2>What runs here</h2>
+  <div class="prose">
+    <p>The page calls the same functions as the command line: <b>Check</b> is <code>wilabv2xsim check</code>, and
+      <b>Run</b> is <code>wilabv2xsim run --no-write</code>. With the same configuration, seed and version, a computer
+      gives the same numbers. The effective configuration, with every default filled in, is under the diagnostics
+      after a check. Save the configuration with <b>Download (YAML)</b> to run it on your own computer:</p>
+<pre><code id="install">pip install wilabv2xsim
+wilabv2xsim run my_configuration.yaml</code></pre>
+    <p>A link can carry a configuration. <code class="url">try.html#preset=nr_sbsps_highway&amp;set=technology.sl_prob_resource_keep=0.4</code>
+      loads the preset and changes one parameter, as <code>--set</code> does on the command line; <b>Share this
+      configuration</b> copies a link to what is in the editor.</p>
+    <p class="small muted">New to the models? The <a href="../learn/">lessons</a> explain them one at a time.</p>
+  </div>
+</main>
+<!-- footer:start -->
+<footer class="site-footer">
+  <div class="inner">
+    <span>WiLabV2Xsim: a system-level simulator of V2X networks, in Python, MATLAB and Octave.</span>
+    <a href="https://github.com/V2Xgithub/WiLabV2Xsim">GitHub</a>
+    <a href="https://github.com/V2Xgithub/WiLabV2Xsim/wiki">Wiki</a>
+    <a href="../learn/glossary.html">Glossary</a>
+    <a href="../learn/misconceptions.html">Misconceptions</a>
+    <a href="../#cite">How to cite</a>
+  </div>
+</footer>
+<!-- footer:end -->
+<script type="module" src="../assets/try.js"></script>
+</body>
+</html>

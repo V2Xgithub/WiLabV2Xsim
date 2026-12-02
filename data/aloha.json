@@ -1,0 +1,126 @@
+{
+ "meta": {
+  "package": "wilabv2xsim",
+  "version": "7.0.0b1",
+  "generated": "2026-12-02",
+  "seed": 1,
+  "duration_s": 20.0,
+  "config": {
+   "simulation": {
+    "duration_s": 20.0,
+    "warmup_s": 1.0,
+    "seed": 1
+   },
+   "scenario": {
+    "type": "fixed",
+    "n_nodes": 50
+   },
+   "traffic": {
+    "interval": {
+     "type": "periodic",
+     "period_s": 0.1
+    },
+    "size": {
+     "type": "fixed",
+     "bytes": 300
+    }
+   },
+   "channel": {
+    "path_loss": {
+     "model": "constant",
+     "loss_db": 80
+    },
+    "shadowing_std_db": 0
+   },
+   "technology": {
+    "type": "nr_sidelink",
+    "scheduling": "sb_ds",
+    "mcs": 7,
+    "sl_subchannel_size": 50,
+    "t2_ms": 100
+   }
+  }
+ },
+ "rows": [
+  {
+   "n_nodes": 10.0,
+   "load_G": 0.05,
+   "prr_sim": 0.959345,
+   "prr_theory": 0.95589,
+   "prr_ci95": 0.012872,
+   "throughput_sim": 0.047967,
+   "throughput_theory": 0.047794,
+   "throughput_G_exp_minus_G": 0.047561
+  },
+  {
+   "n_nodes": 25.0,
+   "load_G": 0.125,
+   "prr_sim": 0.884291,
+   "prr_theory": 0.886654,
+   "prr_ci95": 0.012217,
+   "throughput_sim": 0.110536,
+   "throughput_theory": 0.110832,
+   "throughput_G_exp_minus_G": 0.110312
+  },
+  {
+   "n_nodes": 50.0,
+   "load_G": 0.25,
+   "prr_sim": 0.786596,
+   "prr_theory": 0.782224,
+   "prr_ci95": 0.010733,
+   "throughput_sim": 0.196649,
+   "throughput_theory": 0.195556,
+   "throughput_G_exp_minus_G": 0.1947
+  },
+  {
+   "n_nodes": 100.0,
+   "load_G": 0.5,
+   "prr_sim": 0.601457,
+   "prr_theory": 0.608815,
+   "prr_ci95": 0.008192,
+   "throughput_sim": 0.300728,
+   "throughput_theory": 0.304407,
+   "throughput_G_exp_minus_G": 0.303265
+  },
+  {
+   "n_nodes": 150.0,
+   "load_G": 0.75,
+   "prr_sim": 0.474654,
+   "prr_theory": 0.473848,
+   "prr_ci95": 0.006279,
+   "throughput_sim": 0.355991,
+   "throughput_theory": 0.355386,
+   "throughput_G_exp_minus_G": 0.354275
+  },
+  {
+   "n_nodes": 200.0,
+   "load_G": 1.0,
+   "prr_sim": 0.368535,
+   "prr_theory": 0.368802,
+   "prr_ci95": 0.00486,
+   "throughput_sim": 0.368535,
+   "throughput_theory": 0.368802,
+   "throughput_G_exp_minus_G": 0.367879
+  },
+  {
+   "n_nodes": 300.0,
+   "load_G": 1.5,
+   "prr_sim": 0.220786,
+   "prr_theory": 0.223409,
+   "prr_ci95": 0.003032,
+   "throughput_sim": 0.331179,
+   "throughput_theory": 0.335114,
+   "throughput_G_exp_minus_G": 0.334695
+  },
+  {
+   "n_nodes": 400.0,
+   "load_G": 2.0,
+   "prr_sim": 0.136036,
+   "prr_theory": 0.135335,
+   "prr_ci95": 0.002017,
+   "throughput_sim": 0.272071,
+   "throughput_theory": 0.270669,
+   "throughput_G_exp_minus_G": 0.270671
+  }
+ ]
+}

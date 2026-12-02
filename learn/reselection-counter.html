@@ -1,0 +1,780 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- head:start -->
+<script>try{var t=localStorage.getItem("wilabv2xsim-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 22 22%22%3E%3Cstyle%3E.f{fill:%23eceae4}.t{fill:%235a90d6}.o{fill:%23173c6e}.c{fill:%23c02222}%40media (prefers-color-scheme:dark){.f{fill:%232a2a28}.t{fill:%233369ab}.o{fill:%23b0d1f8}.c{fill:%23e67373}}%3C/style%3E%3Crect class=%22f%22 x=%221%22 y=%221%22 width=%226%22 height=%226%22 rx=%221.5%22/%3E%3Crect class=%22t%22 x=%228%22 y=%221%22 width=%226%22 height=%226%22 rx=%221.5%22/%3E%3Crect class=%22f%22 x=%2215%22 y=%221%22 width=%226%22 height=%226%22 rx=%221.5%22/%3E%3Crect class=%22o%22 x=%221%22 y=%228%22 width=%226%22 height=%226%22 rx=%221.5%22/%3E%3Crect class=%22t%22 x=%228%22 y=%228%22 width=%226%22 height=%226%22 rx=%221.5%22/%3E%3Crect class=%22c%22 x=%2215%22 y=%228%22 width=%226%22 height=%226%22 rx=%221.5%22/%3E%3Crect class=%22o%22 x=%221%22 y=%2215%22 width=%226%22 height=%226%22 rx=%221.5%22/%3E%3Crect class=%22f%22 x=%228%22 y=%2215%22 width=%226%22 height=%226%22 rx=%221.5%22/%3E%3Crect class=%22c%22 x=%2215%22 y=%2215%22 width=%226%22 height=%226%22 rx=%221.5%22/%3E%3C/svg%3E">
+<meta name="theme-color" content="#f9f9f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d0d0d" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://v2xgithub.github.io/WiLabV2Xsim/learn/reselection-counter.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="WiLabV2Xsim">
+<meta property="og:title" content="The reselection counter, packet by packet">
+<meta property="og:description" content="When the reselection counter of NR-V2X Mode 2 SB-SPS decreases, when the keep decision is drawn and when it is applied: the checks made when a packet is generated, the events on the time axis, the clauses of TS 38.321 Sec. 5.22.1, and how long a reservation lasts on average.">
+<meta property="og:url" content="https://v2xgithub.github.io/WiLabV2Xsim/learn/reselection-counter.html">
+<meta property="og:image" content="https://v2xgithub.github.io/WiLabV2Xsim/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The grid logo of WiLabV2Xsim and its name">
+<meta name="twitter:card" content="summary_large_image">
+<!-- head:end -->
+<title>The reselection counter, packet by packet · WiLabV2Xsim</title>
+<meta name="description" content="When the reselection counter of NR-V2X Mode 2 SB-SPS decreases, when the keep decision is drawn and when it is applied: the checks made when a packet is generated, the events on the time axis, the clauses of TS 38.321 Sec. 5.22.1, and how long a reservation lasts on average.">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/lesson.css">
+<script type="module" src="../assets/site.js"></script>
+<style>
+  .bg { max-width: 800px; --ev-dec: var(--series-2); --ev-draw: var(--warning); --ev-no: var(--critical);
+    --ev-use: var(--series-3); }
+  .bg h2 { font-size: 1.25rem; font-weight: 600; margin: 2em 0 0.5em; scroll-margin-top: 72px; }
+  .bg p, .bg li { line-height: 1.6; }
+  .bg p { margin: 0 0 0.8em; }
+  .bg li b { font-weight: 600; }
+  .bg ul.points { margin: 0 0 0.8em; padding-left: 1.2em; }
+  .bg ul.points li + li { margin-top: 0.35em; }
+  .bg code { background: none; padding: 0; font-size: 0.86em; }
+  .bg figure.panel { margin: 1.4em 0 1.6em; }
+  @media (min-width: 1200px) { .bg figure.panel { margin-inline: -19px; } }
+  .bg figcaption { font-size: 0.85rem; line-height: 1.5; color: var(--text-secondary); margin-top: 12px; }
+  .bg figcaption b { color: var(--text-primary); font-weight: 600; }
+  .fig-controls { display: flex; flex-wrap: wrap; align-items: end; gap: 10px 26px; margin: 0 0 14px; }
+  .fig-buttons { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .fig-pos { font-size: 0.85rem; color: var(--text-muted); margin-left: 6px; font-variant-numeric: tabular-nums; }
+  .fig-note { font-size: 0.9rem; line-height: 1.5; margin: 12px 0 0; }
+  .fig-note b { font-weight: 600; }
+  #tl-note { min-height: 4.5em; }
+  #lf-note { margin-top: 16px; }
+
+  /* The colours of the events, the same in the answers and in the figures: the decrease, the keep drawn, the keep
+     used. Red is only for an RRI of 0. */
+  .h-dec { --hue: var(--ev-dec); }
+  .h-draw { --hue: var(--ev-draw); }
+  .h-use { --hue: var(--ev-use); }
+  .h-no { --hue: var(--ev-no); }
+  .h-tx { --hue: var(--text-muted); }
+  .rri0 { color: color-mix(in srgb, var(--ev-no) 75%, var(--text-primary)); font-weight: 600; }
+
+  /* The three answers, each beside the colour of its event. */
+  .answers { display: grid; gap: 10px; margin: 1.2em 0 0; padding: 0; list-style: none; }
+  .answers li { padding: 1px 0 1px 14px; border-left: 4px solid color-mix(in srgb, var(--hue) 75%, var(--page)); }
+
+  /* The sections of the page, under the answers. */
+  .on-page { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 18px; margin: 1.4em 0 0;
+    padding-top: 0.9em; border-top: 0.5px solid var(--axis); font-size: 0.9rem; }
+  .on-page b { font-weight: 600; color: var(--text-secondary); }
+
+  /* The tables: words, not numbers, so left-aligned and wrapping. */
+  .bg .lab-counts { font-size: 0.9rem; margin-bottom: 1.2em; }
+  .bg .lab-counts caption { font-size: 0.85rem; }
+  .bg .lab-counts tbody tr + tr > * { border-top: 0.5px solid var(--axis); }
+  .bg .lab-cmp th[scope="row"] { width: 24%; }
+  .bg .lab-cmp td { text-align: left; white-space: normal; padding-left: 1em; line-height: 1.45; }
+  .bg .lab-cmp thead th { text-align: left; }
+  .bg .lab-len { margin: 16px 0 0; }
+  .bg .lab-len th span { color: var(--text-muted); }
+
+  /* Figure 3: the six steps of a counter. A column below 660 px, a ring from there on. */
+  .ev { position: relative; border: 1px solid color-mix(in srgb, var(--hue, var(--rule)) 55%, var(--page));
+    border-radius: 4px; padding: 8px 11px 9px; background: var(--surface-1); }
+  .ev[class*="h-"] { background: color-mix(in srgb, var(--hue) 13%, var(--surface-1)); }
+  .ev .k { display: block; font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; font-weight: 600;
+    color: color-mix(in srgb, var(--hue, var(--rule)) 55%, var(--text-primary)); margin-bottom: 2px; }
+  .ev b { font-weight: 600; }
+  .cycle-wrap { position: relative; }
+  .cycle { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; font-size: 0.9rem; line-height: 1.4; }
+  .cycle .ev + .ev::before { content: ""; position: absolute; left: 50%; top: -15px; height: 14px;
+    border-left: 1px solid var(--axis); }
+  .cycle-ring { display: none; }
+  .cycle-mid { text-align: center; color: var(--text-secondary); font-size: 0.85rem; }
+  .cycle-mid b { display: block; color: var(--text-primary); font-weight: 600; font-size: 0.95rem; }
+  @media (min-width: 660px) {
+    .cycle-wrap { max-width: 760px; height: 580px; margin: 0 auto; }
+    .cycle { display: block; font-size: 0.85rem; }
+    .cycle-ring { display: block; position: absolute; inset: 0; width: 100%; height: 100%; color: var(--rule); }
+    .cycle .ev { position: absolute; width: 36%; left: var(--x); top: var(--y); transform: translate(-50%, -50%); }
+    .cycle .ev + .ev::before { display: none; }
+    .cycle-mid { position: absolute; left: 50%; top: 50%; width: 24%; transform: translate(-50%, -50%); }
+  }
+
+  /* Figure 1: the checks at the generation of a packet. One column below 660 px, with what follows a yes indented
+     under its check; from there on the checks on the left and what follows a yes beside them. */
+  .flow { --gapx: 46px; --gapy: 24px; display: grid; gap: 14px; margin: 0; padding: 0; list-style: none;
+    font-size: 0.9rem; line-height: 1.4; }
+  .flow .ev { align-content: center; }
+  .fl-start { justify-self: start; padding: 4px 13px; border: 1px solid var(--text-secondary); border-radius: 999px;
+    font-weight: 600; }
+  .fl-q { border-color: var(--text-secondary); }
+  .fl-q .k { color: var(--text-primary); }
+  @media (max-width: 659.98px) {
+    .fl-yes { margin-left: 26px; }
+    .flow li + li::before { content: ""; position: absolute; left: 20px; top: -15px; height: 14px;
+      border-left: 1px solid var(--axis); }
+  }
+  @media (min-width: 660px) {
+    .flow { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--gapy) var(--gapx); font-size: 0.85rem; }
+    .fl-main { grid-column: 1; --cx: 50%; }
+    .fl-wide { grid-column: 1 / -1; --cx: calc((100% - var(--gapx)) / 4); }
+    .fl-start { justify-self: center; }
+    .fl-yes { grid-column: 2; }
+    .fl-if { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    /* the main line, down from the box above: its label is the answer that leads here */
+    .fl-main[data-from]::before { content: attr(data-from); position: absolute; right: calc(100% - var(--cx));
+      bottom: 100%; box-sizing: border-box; height: var(--gapy); padding-right: 7px;
+      border-right: 1.5px solid var(--axis); font-size: 0.72rem; line-height: calc(var(--gapy) - 7px);
+      color: var(--text-muted); }
+    .fl-main[data-from]::after { content: ""; position: absolute; left: calc(var(--cx) - 5.75px); bottom: 100%;
+      border: 5px solid transparent; border-top: 6px solid var(--text-muted); border-bottom: 0; }
+    /* to what follows a yes, and back to the main line */
+    .fl-yes::before { content: "yes"; position: absolute; right: 100%; top: calc(50% - 15px); box-sizing: border-box;
+      width: var(--gapx); height: 15px; border-bottom: 1.5px solid var(--axis); text-align: center;
+      font-size: 0.72rem; line-height: 13px; color: var(--text-muted); }
+    .fl-yes::after { content: ""; position: absolute; right: 100%; top: calc(50% - 5.75px);
+      border: 5px solid transparent; border-left: 6px solid var(--text-muted); border-right: 0; }
+    .fl-back { position: absolute; top: 100%; right: 50%; box-sizing: border-box; height: calc(var(--gapy) / 2);
+      width: calc(100% + var(--gapx)); border: solid var(--axis); border-width: 0 1.5px 1.5px 0;
+      border-bottom-right-radius: 4px; }
+  }
+
+  /* Figure 2: three packets on the time axis, drawn by the script. It scrolls sideways on a narrow screen. */
+  .tl-scroll { overflow-x: auto; scrollbar-width: thin; padding-bottom: 6px; }
+  .tl { display: block; width: 100%; min-width: 540px; max-width: 700px; height: auto; margin: 0 auto; }
+  .tl text { fill: var(--text-primary); font-size: 13px; font-family: inherit; }
+  .tl .t-b { font-weight: 600; }
+  .tl .t-s { font-size: 11.5px; }
+  .tl .t-m { fill: var(--text-muted); }
+  .tl .t-c { font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .tl .gen { stroke: var(--text-muted); stroke-width: 1; }
+  .tl .gen-head { fill: var(--text-muted); }
+  .tl .axis { stroke: var(--text-muted); stroke-width: 1; fill: none; }
+  .tl .box { fill: color-mix(in srgb, var(--hue, var(--text-muted)) 14%, var(--surface-1));
+    stroke: color-mix(in srgb, var(--hue, var(--text-muted)) 60%, var(--page)); stroke-width: 1; }
+  .tl .box.dash { fill: none; stroke: var(--text-muted); stroke-dasharray: 4 3; }
+  .tl .lab { fill: color-mix(in srgb, var(--hue) 55%, var(--text-primary)); }
+  .tl .dot { fill: color-mix(in srgb, var(--hue) 80%, var(--text-primary)); stroke: var(--surface-1);
+    stroke-width: 1.5; }
+  .tl .link { stroke: color-mix(in srgb, var(--hue) 60%, var(--page)); stroke-width: 1; }
+  .tl .line-dec { stroke: var(--ev-dec); stroke-width: 1.5; stroke-dasharray: 3 3; }
+  .tl .cnt { fill: var(--surface-2); stroke: var(--rule); stroke-width: 1; }
+  .tl .cur { fill: none; stroke: var(--accent); stroke-width: 2.5; }
+
+  /* Figure 4: one row per counter, one cell per packet. */
+  .runs { display: grid; gap: 7px; margin: 0; padding: 0; list-style: none; font-size: 0.85rem; min-height: 60px;
+    align-content: start; }
+  .run { display: grid; grid-template-columns: 6.8em 1fr; align-items: center; gap: 3px 10px; }
+  .run-how { color: var(--text-secondary); }
+  .run-cells { display: flex; flex-wrap: wrap; gap: 3px; }
+  .run-what { color: var(--text-muted); }
+  .pk { box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; min-width: 25px;
+    height: 25px; padding: 0 4px; border-radius: 3px; border: 1px solid var(--axis); background: var(--surface-2);
+    color: var(--text-secondary); font-size: 12px; line-height: 1; font-variant-numeric: tabular-nums;
+    white-space: nowrap; }
+  .pk.first { color: var(--text-primary); font-weight: 600; border-color: var(--text-muted); }
+  .pk.end { padding: 0 8px; font-weight: 600; background: color-mix(in srgb, var(--hue) 20%, var(--surface-1));
+    border-color: color-mix(in srgb, var(--hue) 70%, var(--page));
+    color: color-mix(in srgb, var(--hue) 55%, var(--text-primary)); }
+  @media (max-width: 520px) { .run { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<!-- header:start -->
+<header class="site-header">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="inner">
+    <a class="brand" href="../">
+      <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true">
+        <rect x="1" y="1" width="6" height="6" rx="1.5" fill="var(--cell-free)"/><rect x="8" y="1" width="6" height="6" rx="1.5" fill="var(--cell-tx)"/><rect x="15" y="1" width="6" height="6" rx="1.5" fill="var(--cell-free)"/>
+        <rect x="1" y="8" width="6" height="6" rx="1.5" fill="var(--cell-own)"/><rect x="8" y="8" width="6" height="6" rx="1.5" fill="var(--cell-tx)"/><rect x="15" y="8" width="6" height="6" rx="1.5" fill="var(--cell-collision)"/>
+        <rect x="1" y="15" width="6" height="6" rx="1.5" fill="var(--cell-own)"/><rect x="8" y="15" width="6" height="6" rx="1.5" fill="var(--cell-free)"/><rect x="15" y="15" width="6" height="6" rx="1.5" fill="var(--cell-collision)"/>
+      </svg>
+      <span>WiLabV2Xsim</span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../learn/" aria-current="true">Learn</a>
+      <a href="../results/presets.html">Results</a>
+      <a href="../tools/try.html">Try it</a>
+      <a class="optional" href="https://github.com/V2Xgithub/WiLabV2Xsim/wiki">Wiki</a>
+      <a class="optional" href="https://github.com/V2Xgithub/WiLabV2Xsim">GitHub</a>
+      <button class="theme-toggle" type="button" aria-label="Theme: follows the system" title="Theme: follows the system">
+        <svg class="i-auto" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg>
+        <svg class="i-light" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3 3l1.4 1.4M11.6 11.6L13 13M3 13l1.4-1.4M11.6 4.4L13 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <svg class="i-dark" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 10.2A6 6 0 0 1 5.8 2.5a6 6 0 1 0 7.7 7.7z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+<!-- header:end -->
+<main id="main" class="lesson-sober">
+  <!-- noscript:start -->
+  <noscript><p class="callout notice">JavaScript is turned off in this browser: Figures 2 and 4 are drawn by a script and stay empty, and the terms do not open their definitions. The text, Figures 1 and 3 and the tables read without it.</p></noscript>
+  <!-- noscript:end -->
+  <div class="bg">
+    <div class="eyebrow"><a href="./">Learn</a> · Background</div>
+    <h1>The reselection counter, packet by packet</h1>
+    <div class="lesson-meta"><span>About 10 minutes</span><span>TS 38.321 Sec. 5.22.1</span><span>Background for <a href="sharing-the-channel.html">lesson 1</a></span></div>
+
+    <p class="overview">With <dfn data-term="sb-sps">SB-SPS</dfn> a vehicle keeps the resource it selected for several
+      packets. How many is set by the <dfn data-term="reselection-counter">reselection counter</dfn> and by the keep
+      probability <dfn data-term="p-keep">P<sub>keep</sub></dfn>. This page says when the counter decreases, when
+      the keep decision is drawn and when it is applied, with the clause of TS&nbsp;38.321 behind each answer, and
+      then how long a <dfn data-term="reservation">reservation</dfn> lasts: how many packets a vehicle sends between
+      one selection and the next.</p>
+
+    <ul class="answers" aria-label="The three answers in short">
+      <li class="h-dec"><b>The counter decreases once per packet</b>, after the last transmission of the
+        packet. With blind retransmissions it stays the same from one transmission of the packet to the next.</li>
+      <li class="h-draw"><b>The keep decision is drawn when the counter is at 1.</b> The packet that finds the
+        counter at 1 draws the decision at its generation, before its first transmission, and its SCIs announce the
+        result.</li>
+      <li class="h-use"><b>The decision is applied when the counter is at 0.</b> The next packet finds the counter
+        at 0 at its generation: it draws a new counter for the same resource, or selects a new resource.</li>
+    </ul>
+
+    <nav class="on-page" aria-label="On this page">
+      <b>On this page</b>
+      <a href="#checks">When a packet is generated</a>
+      <a href="#time">On the time axis</a>
+      <a href="#life">The life of a counter</a>
+      <a href="#standard">What the specification says</a>
+      <a href="#length">How long a reservation lasts</a>
+      <a href="#simulator">In WiLabV2Xsim</a>
+    </nav>
+
+    <h2 id="checks">When a packet is generated</h2>
+    <p>On this page a packet (a MAC PDU) has a fixed number of transmissions in each period: the first one and, if
+      configured, its blind retransmissions. There is no feedback, as in the simulator. C is the value of the
+      counter and P the period of the reservation. Every <dfn data-term="sci">SCI</dfn> announces the period to the
+      other vehicles as the resource reservation interval, RRI; an RRI of 0 says that the resource will not be used
+      in the next period.</p>
+    <p>When a packet is generated the vehicle makes three checks, always in the same order (Figure&nbsp;1). The
+      first is not about the counter: it asks whether the reserved resource can still be used for the packet. The other
+      two read the counter. The check at 0 comes before the check at 1 because it can draw a new counter, which the
+      check at 1 then reads.</p>
+
+    <figure class="panel" id="fig-checks" aria-labelledby="fig-checks-cap">
+      <ol class="flow">
+        <li class="fl-start fl-main">A packet is generated</li>
+        <li class="ev fl-main fl-q" data-from=""><span class="k">Check 1</span><b>Does the packet need a new
+          resource?</b> There is no reserved resource yet, or it went unused for too long, or it falls outside the
+          <dfn data-term="selection-window">selection window</dfn> of this packet, or it is too small for it.</li>
+        <li class="ev fl-yes"><span class="k"><span class="fl-if">If yes · </span>New selection</span>A resource
+          is selected and a new counter is drawn.<span class="fl-back" aria-hidden="true"></span></li>
+        <li class="ev fl-main fl-q" data-from="no"><span class="k">Check 2</span><b>Is the counter at 0?</b></li>
+        <li class="ev h-use fl-yes"><span class="k"><span class="fl-if">If yes · </span>Keep applied</span>The
+          decision drawn one packet earlier is applied. Kept: a new counter is drawn, on the same resource. Not
+          kept: a new selection, with a new counter.<span class="fl-back" aria-hidden="true"></span></li>
+        <li class="ev fl-main fl-q" data-from="no"><span class="k">Check 3</span><b>Is the counter at 1?</b></li>
+        <li class="ev h-draw fl-yes"><span class="k"><span class="fl-if">If yes · </span>Keep drawn</span>A value
+          between 0 and 1 is drawn: if it is at most P<sub>keep</sub>, the resource will be kept. The result is
+          stored for the next packet.<span class="fl-back" aria-hidden="true"></span></li>
+        <li class="ev h-tx fl-main fl-wide" data-from="no"><span class="k">Transmissions</span>The packet is sent.
+          Its SCIs announce RRI&nbsp;=&nbsp;P, or <span class="rri0">RRI&nbsp;=&nbsp;0</span> if the keep decision
+          has just been drawn and the resource will not be kept.</li>
+        <li class="ev h-dec fl-main fl-wide" data-from=""><span class="k">Decrease</span>After the last
+          transmission of the packet, not after each one: C&nbsp;−&nbsp;1.</li>
+      </ol>
+      <figcaption id="fig-checks-cap"><b>Figure 1.</b> The checks made when a packet is generated, in order, and
+        what follows a yes. Then the packet is sent, and after its last transmission the counter
+        decreases.</figcaption>
+    </figure>
+
+    <p>With the counter above 1, checks 2 and 3 both answer no and the packet uses the reserved resource as it is.
+      With periodic packets of one size, check 1 normally answers yes only for the first packet: after that, how
+      long the resource is used is decided by checks 2 and 3 alone.</p>
+
+    <h2 id="time">On the time axis</h2>
+    <p>Figure&nbsp;2 shows three consecutive packets of one vehicle around the end of a counter: at their generation
+      they find the counter at 2, at 1 and at 0. Each packet has two transmissions, the first and one blind retransmission, and
+      the reserved resource always fits the packet, so check 1 answers no and is not shown. Choose a case and follow the events
+      one at a time.</p>
+
+    <figure class="panel" id="fig-time" aria-labelledby="fig-time-cap">
+      <div class="fig-controls">
+        <div class="control"><span class="label" id="lbl-case">Case</span>
+          <div class="segmented" role="group" aria-labelledby="lbl-case" id="tl-case">
+            <button type="button" data-value="kept" aria-pressed="true">Resource kept</button><button type="button" data-value="free" aria-pressed="false">Resource not kept</button><button type="button" data-value="skip" aria-pressed="false">A transmission not made</button>
+          </div></div>
+        <div class="fig-buttons">
+          <button class="button" type="button" id="tl-start">From the start</button>
+          <button class="button" type="button" id="tl-prev">Previous</button>
+          <button class="button" type="button" id="tl-next">Next event</button>
+          <button class="button" type="button" id="tl-all">Show all</button>
+          <span class="fig-pos" id="tl-pos"></span>
+        </div>
+      </div>
+      <div class="tl-scroll" id="tl-box" tabindex="0" role="group" aria-label="The time axis of Figure 2"></div>
+      <p class="fig-note" id="tl-note" aria-live="polite"></p>
+      <figcaption id="fig-time-cap"><b>Figure 2.</b> Three packets of one vehicle. A triangle marks the generation
+        of each packet, with the counter it finds and the outcome of checks 2 and 3. Below are its two
+        transmissions, with the RRI that each SCI announces; −1 marks the decrease, and the band at the bottom is
+        the counter in time. A sketch of the rule, not a run of the simulator; the distances are not to
+        scale.</figcaption>
+    </figure>
+
+    <p>What each case shows:</p>
+    <ul class="points">
+      <li><b>Resource kept.</b> Every SCI announces the period and the transmissions never change place. From
+        outside, the end of a counter looks like its middle.</li>
+      <li><b>Resource not kept.</b> Both SCIs of packet 2 announce RRI&nbsp;=&nbsp;0, one period before the vehicle
+        leaves the resource. This is why the draw cannot wait for the counter to reach 0: at its first SCI the
+        vehicle must already know.</li>
+      <li><b>A transmission not made.</b> A special case: the last transmission of a packet gives way, for
+        example to an uplink transmission. The counter decreases all the same, where that transmission would have
+        ended.</li>
+    </ul>
+
+    <h2 id="life">The life of a counter</h2>
+    <p>Put one after the other, the packets of Figure&nbsp;2 make a cycle. Figure&nbsp;3 follows one counter, from
+      its draw to the draw of the next one.</p>
+
+    <figure class="panel" id="fig-ring" aria-labelledby="fig-ring-cap">
+      <div class="cycle-wrap">
+      <svg class="cycle-ring" viewBox="0 0 680 560" preserveAspectRatio="none" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <ellipse cx="340" cy="280" rx="211" ry="218" vector-effect="non-scaling-stroke"/>
+        <g stroke-width="2"><path d="M-7,-5 L2,0 L-7,5" transform="translate(475.6 113.0) rotate(40.9)"/><path d="M-7,-5 L2,0 L-7,5" transform="translate(551.0 280.0) rotate(90.0)"/><path d="M-7,-5 L2,0 L-7,5" transform="translate(475.6 447.0) rotate(139.1)"/><path d="M-7,-5 L2,0 L-7,5" transform="translate(204.4 447.0) rotate(-139.1)"/><path d="M-7,-5 L2,0 L-7,5" transform="translate(129.0 280.0) rotate(-90.0)"/><path d="M-7,-5 L2,0 L-7,5" transform="translate(204.4 113.0) rotate(-40.9)"/></g>
+      </svg>
+      <ol class="cycle">
+        <li class="ev" style="--x: 50%; --y: 11%"><span class="k">1 · New counter</span>At a selection, or at
+          step 6 when the resource is kept: C is drawn between 5 and&nbsp;15.</li>
+        <li class="ev h-dec" style="--x: 81%; --y: 33%"><span class="k">2 · Decrease</span><b>Every packet</b>,
+          after its last transmission: C&nbsp;−&nbsp;1.</li>
+        <li class="ev h-draw" style="--x: 81%; --y: 67%"><span class="k">3 · Keep drawn</span><b>The packet that
+          finds C&nbsp;=&nbsp;1</b> decides at its generation: the resource will be kept with probability
+          P<sub>keep</sub>.</li>
+        <li class="ev h-tx" style="--x: 50%; --y: 90%"><span class="k">4 · RRI announced</span><b>The same
+          packet</b>, in every SCI: RRI&nbsp;=&nbsp;P if kept, <span class="rri0">RRI&nbsp;=&nbsp;0</span> if
+          not.</li>
+        <li class="ev h-dec" style="--x: 19%; --y: 67%"><span class="k">5 · Decrease to 0</span><b>The same
+          packet</b>, after its last transmission: the counter goes from 1 to 0, kept or not.</li>
+        <li class="ev h-use" style="--x: 19%; --y: 33%"><span class="k">6 · Keep applied</span><b>The next
+          packet</b> finds C&nbsp;=&nbsp;0 at its generation: the same resource if kept, a new selection if
+          not.</li>
+        <li class="cycle-mid" aria-hidden="true"><b>One turn per counter</b>5 to 15 packets</li>
+      </ol>
+      </div>
+      <figcaption id="fig-ring-cap"><b>Figure 3.</b> The life of a counter, clockwise. Step 2 repeats for every
+        packet; step 5 is the same decrease, for the last packet of the counter. Steps 3 to 5 belong to the packet
+        that finds the counter at 1, steps 6 and 1 to the next one. The colours mark the same events as in Figures 1
+        and&nbsp;2.</figcaption>
+    </figure>
+
+    <h2 id="standard">What the specification says</h2>
+    <p>TS&nbsp;38.321 spreads the rule over three clauses of Sec.&nbsp;5.22.1. Table&nbsp;1 gives the clause behind
+      each step of Figures 1 and&nbsp;3. The rule is the same in versions 16.12.0, 18.10.0 and 19.4.0; the later two
+      add cases around it (SL-PRS, SL&nbsp;DRX, LBT) that do not change it.</p>
+    <p>The counter belongs to a Sidelink process, the entity that sends the packets of one reservation
+      (5.22.1.3.1a). A vehicle can run up to four such processes with SB-SPS, each with its own counter. A process
+      sends at most one packet (MAC PDU) in a period: its counter decreases once in a period with a packet, and not
+      at all in a period without one.</p>
+
+    <table class="lab-counts lab-cmp">
+      <caption><b>Table 1.</b> The steps of Figures 1 and&nbsp;3 in TS&nbsp;38.321, condensed</caption>
+      <thead><tr><td></td><th scope="col">Rule</th><th scope="col">Clause</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">New counter</th><td>An integer drawn with equal probability in [5,&nbsp;15], or in a
+          larger range for a period below 100&nbsp;ms, at a selection and when the resource is
+          kept.</td><td>5.22.1.1</td></tr>
+        <tr><th scope="row">Decrease</th><td>If a transmission is the last one of its packet (MAC PDU), the counter
+          decreases by 1. There is no exception for a counter at 1.</td><td>5.22.1.3.1a</td></tr>
+        <tr><th scope="row">Last transmission</th><td>The retransmissions are exhausted, or a positive
+          acknowledgement arrived, or, with negative-only acknowledgements, no negative one arrived. The other cases
+          are left to the implementation.</td><td>5.22.1.3.1a, Note&nbsp;1</td></tr>
+        <tr><th scope="row">A period without a packet</th><td>If no packet is ready for the reserved resource,
+          nothing is sent, and the decrease belongs to a transmission: the counter stays as it is. Unused periods
+          are handled apart: a new selection after sl-ReselectAfter of them in a row, if configured, or after one
+          second without transmissions.</td><td>5.22.1.3.1, 5.22.1.3.1a, 5.22.1.2</td></tr>
+        <tr><th scope="row">Keep drawn</th><td>A value in [0,&nbsp;1], drawn with equal probability “when
+          SL_RESOURCE_RESELECTION_COUNTER was equal to 1”, and compared with
+          P<sub>keep</sub>.</td><td>5.22.1.1, 5.22.1.2</td></tr>
+        <tr><th scope="row">RRI announced</th><td>If the MAC decides not to use the reservation for the next initial
+          transmission, the SCI announces a period of 0&nbsp;ms; otherwise, the selected
+          period.</td><td>5.22.1.1</td></tr>
+        <tr><th scope="row">Keep applied</th><td>Counter at 0 and the value drawn at most P<sub>keep</sub>: draw a
+          new counter and reuse the reservation. Above P<sub>keep</sub>: one of the conditions that trigger a new
+          selection.</td><td>5.22.1.1, 5.22.1.2</td></tr>
+        <tr><th scope="row">New selection for other reasons</th><td>Among others: there is no reservation, or it
+          cannot carry the packet, or it cannot meet the remaining delay budget. In the last two cases the
+          implementation may choose otherwise.</td><td>5.22.1.2, Notes&nbsp;1 and&nbsp;2</td></tr>
+      </tbody>
+    </table>
+
+    <p>Two points are our reading of the text:</p>
+    <ul class="points">
+      <li><b>The instant of the draw.</b> The specification requires the check that triggers a new selection to be
+        made continuously (5.22.1.1, Note&nbsp;3), and refers to the keep draw in the past tense, “was equal to 1”,
+        without naming the instant. The announcement bounds it: the first SCI of the packet that finds the counter
+        at 1 must already say whether the resource will be used in the next period. The draw is therefore made
+        before that SCI; we place it, with the other checks, at the generation of the packet.</li>
+      <li><b>A last transmission that is not made.</b> In the clause the decrease is written beside the instruction
+        to transmit, not under it, and only that instruction depends on the priority between sidelink and uplink.
+        The counter therefore decreases after the last transmission of the packet, made or not. With
+        acknowledgements, left out on this page, a packet can end earlier: at the transmission that is
+        acknowledged.</li>
+    </ul>
+
+    <h2 id="length">How long a reservation lasts</h2>
+    <p>A reservation lasts from one selection to the next: one or more turns of Figure&nbsp;3. A counter drawn at C
+      serves C packets, and when it ends the resource is kept with probability P<sub>keep</sub>. Figure&nbsp;4 draws
+      reservations with this rule, one row per counter.</p>
+
+    <figure class="panel" id="fig-life" aria-labelledby="fig-life-cap">
+      <div class="fig-controls">
+        <div class="control"><span class="label" id="lbl-keep">Keep probability</span>
+          <div class="segmented" role="group" aria-labelledby="lbl-keep" id="lf-keep">
+            <button type="button" data-value="0" aria-pressed="false">0</button><button type="button" data-value="0.2" aria-pressed="false">0.2</button><button type="button" data-value="0.4" aria-pressed="false">0.4</button><button type="button" data-value="0.6" aria-pressed="false">0.6</button><button type="button" data-value="0.8" aria-pressed="true">0.8</button>
+          </div></div>
+        <div class="fig-buttons">
+          <button class="button" type="button" id="lf-new">New reservation</button>
+        </div>
+      </div>
+      <ol class="runs" id="lf-runs" aria-label="The counters of the reservation, one per row"></ol>
+      <p class="fig-note" id="lf-note" aria-live="polite"></p>
+      <table class="lab-counts lab-len">
+        <caption>Length of a reservation at this keep probability, in packets</caption>
+        <thead><tr><td></td><th scope="col">Packets</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">This reservation <span id="lf-detail"></span></th><td id="lf-this"></td></tr>
+          <tr><th scope="row">Mean of 100,000 reservations drawn in the same way</th><td id="lf-mean"></td></tr>
+          <tr><th scope="row">Mean by the formula, 10 / (1 − P<sub>keep</sub>)</th><td id="lf-formula"></td></tr>
+        </tbody>
+      </table>
+      <figcaption id="fig-life-cap"><b>Figure 4.</b> One reservation, one row per counter. Each cell is a packet,
+        with the value of the counter when it is transmitted; the packet at 1 draws the keep decision. Drawn by this
+        page with the rule of Figure&nbsp;3, not by the simulator.</figcaption>
+    </figure>
+
+    <p>A counter between 5 and 15 is 10 on average, and a reservation has on average
+      1&nbsp;/&nbsp;(1&nbsp;−&nbsp;P<sub>keep</sub>) counters. Its mean length is therefore
+      10&nbsp;/&nbsp;(1&nbsp;−&nbsp;P<sub>keep</sub>) packets (Table&nbsp;2). The spread is wide: with
+      P<sub>keep</sub>&nbsp;=&nbsp;0.8 one reservation in five ends with its first counter, and more than one in a
+      hundred lasts more than 200 packets.</p>
+
+    <table class="lab-counts">
+      <caption><b>Table 2.</b> Mean length of a reservation, with a counter between 5 and 15</caption>
+      <thead><tr><th scope="col" style="text-align: left; padding-left: 0">P<sub>keep</sub></th><th scope="col">Counters</th><th scope="col">Packets</th><th scope="col">Time, with a period of 100 ms</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">0</th><td>1</td><td>10</td><td>1 s</td></tr>
+        <tr><th scope="row">0.2</th><td>1.25</td><td>12.5</td><td>1.25 s</td></tr>
+        <tr><th scope="row">0.4</th><td>1.67</td><td>16.7</td><td>1.67 s</td></tr>
+        <tr><th scope="row">0.6</th><td>2.5</td><td>25</td><td>2.5 s</td></tr>
+        <tr><th scope="row">0.8</th><td>5</td><td>50</td><td>5 s</td></tr>
+      </tbody>
+    </table>
+
+    <p>With a period below 100&nbsp;ms the specification scales the range of the counter up: 10 to 30 with a period
+      of 50&nbsp;ms, 25 to 75 with 20&nbsp;ms. With these periods a counter still lasts one second on average.</p>
+    <p>The length matters because a collision between two reservations repeats, period after period, until one of the
+      two ends (<a href="sharing-the-channel.html#step-3">lesson&nbsp;1, step&nbsp;3</a>).
+      <a href="age-of-information.html">Lesson&nbsp;3</a> shows what such a run of losses does to the age of the
+      information.</p>
+
+    <h2 id="simulator">In WiLabV2Xsim</h2>
+    <p>Four parameters of the Python version:</p>
+    <ul class="points">
+      <li><code>technology.sl_prob_resource_keep</code> sets P<sub>keep</sub>: 0, 0.2, 0.4, 0.6 or 0.8. The default
+        is 0.8, the value of ETSI EN&nbsp;303&nbsp;798.</li>
+      <li><code>technology.reselection_counter</code> replaces the range of the counter with one of your
+        choice.</li>
+      <li><code>technology.n_transmissions</code> sets the transmissions of each packet: 1 by default, up to 3, the
+        others being blind retransmissions. The counter stays the same between them and decreases after the last
+        one.</li>
+      <li><code>technology.sl_reselect_after</code> is sl-ReselectAfter: the periods without a packet, in a row,
+        after which the reserved resource is left. The default is 3, the value of ETSI EN&nbsp;303&nbsp;798;
+        <code>null</code> leaves the rule out.</li>
+    </ul>
+    <p>Choices of the model:</p>
+    <ul class="points">
+      <li>Each vehicle has one Sidelink process: one reservation and one counter.</li>
+      <li>The three checks of Figure&nbsp;1 are made once per packet, in that order, at the end of the slot in which
+        the packet is generated.</li>
+      <li>Check 1 answers yes when nothing was sent on the reserved resource for one second, or for
+        <code>sl_reselect_after</code> periods in a row; when the reserved resource falls outside the selection
+        window of the packet; when the packet needs more subchannels than it has. A reserved resource larger than
+        the packet needs is used as it is by default (<code>technology.shrink_policy</code>).</li>
+      <li>A period in which the reserved resource carries no packet does not decrease the counter, and the
+        reservation goes on: the next packet takes the first reserved occasion in its selection window.</li>
+      <li>If the range of the counter includes 1, a counter drawn at 1 by check 1 or 2 is found at 1 by check 3 of
+        the same packet, and the keep decision is drawn at once.</li>
+      <li>A reserved transmission is always made: the simulator has no uplink that could take its place. The third
+        case of Figure&nbsp;2, a last transmission that is not made, therefore never occurs in a run.</li>
+      <li>A packet replaced by a newer one after at least one transmission counts as sent, and decreases the
+        counter. A packet that is never transmitted does not.</li>
+      <li>With re-evaluation on (<code>technology.sl_reevaluation_enable</code>, off by default) the resources of
+        a new selection can be replaced before their first transmission. The counter does not change.</li>
+    </ul>
+    <p>A run counts its selections (<code>selections</code>, on the wiki page
+      <a href="https://github.com/V2Xgithub/WiLabV2Xsim/wiki/Results">Results</a>). The validation compares that
+      count with the one expected from the distribution of the reservation length, for P<sub>keep</sub> 0 and 0.8
+      (<a href="https://github.com/V2Xgithub/WiLabV2Xsim/wiki/Validation">Validation</a>). On the wiki,
+      <a href="https://github.com/V2Xgithub/WiLabV2Xsim/wiki/NR-Mode-2-SB-SPS">SB-SPS and the reselection
+      counter</a> describes the model and its parameters in both versions.</p>
+  </div>
+</main>
+<!-- footer:start -->
+<footer class="site-footer">
+  <div class="inner">
+    <span>WiLabV2Xsim: a system-level simulator of V2X networks, in Python, MATLAB and Octave.</span>
+    <a href="https://github.com/V2Xgithub/WiLabV2Xsim">GitHub</a>
+    <a href="https://github.com/V2Xgithub/WiLabV2Xsim/wiki">Wiki</a>
+    <a href="../learn/glossary.html">Glossary</a>
+    <a href="../learn/misconceptions.html">Misconceptions</a>
+    <a href="../#cite">How to cite</a>
+  </div>
+</footer>
+<!-- footer:end -->
+<script type="module">
+  import { initGlossary } from "../assets/lesson.js";
+
+  const $ = (id) => document.getElementById(id);
+  const el = (tag, cls, text) => {
+    const e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text !== undefined) e.textContent = text;
+    return e;
+  };
+  // A button that cannot act now keeps the focus: aria-disabled, not disabled.
+  const off = (b, v) => b.setAttribute("aria-disabled", String(v));
+  const press = (b, fn) => b.addEventListener("click", () => { if (b.getAttribute("aria-disabled") !== "true") fn(); });
+  const choose = (group, fn) => group.addEventListener("click", (e) => {
+    const b = e.target.closest("button");
+    if (b) fn(b.dataset.value);
+  });
+  const pressed = (group, value) => {
+    for (const b of group.querySelectorAll("button")) b.setAttribute("aria-pressed", String(b.dataset.value === value));
+  };
+
+  // ---- Figure 2: three packets on the time axis.
+  // The rule of TS 38.321 Sec. 5.22.1, as in the simulator: the keep decision is applied by the packet that finds
+  // the counter at 0 and drawn by the one that finds it at 1, both when the packet is generated; the counter
+  // decreases after the last transmission of every packet.
+  // Horizontal: a packet every PW from G0, its box KW wide, its two transmissions BW wide. Vertical: the rows of Y.
+  const G0 = 12, PW = 192, BW = 58, KW = PW - 14, END = G0 + 3 * PW + 2, W = END + 4, H = 248, NEW_C = 8;
+  const Y = { head: 14, keep: 24, keepH: 54, txLab: 98, tx: 104, txH: 32, chip: 146, band: 178, bandH: 28, axis: 224 };
+  const CASES = {
+    kept: { kept: true, made: true, name: "Resource kept",
+      sum: "Packet 2 draws the keep decision at 1; packet 3 applies it at 0 and draws a new counter for the same "
+        + "resource." },
+    free: { kept: false, made: true, name: "Resource not kept",
+      sum: "Packet 2 draws the keep decision at 1 and announces RRI = 0; packet 3 makes a new selection." },
+    skip: { kept: true, made: false, name: "A transmission not made",
+      sum: "The last transmission of packet 1 is not made; the counter decreases all the same." },
+  };
+  const tl = { id: "kept", step: 0 };   // step 0: all the events; 1 to N: one at a time
+
+  function tlEvents(c) {
+    const after = [1, 0, NEW_C - 1], ev = [];
+    for (let i = 0; i < 3; i++) {
+      const gx = G0 + i * PW, moved = i === 2 && !c.kept;
+      const a = gx + 18 + (moved ? 14 : 0), b = a + BW + 6, dx = b + BW + 6;
+      const geo = { i, gx, a, b, dx, moved };
+      const rri0 = i === 1 && !c.kept, where = moved ? "on the new resource" : "on the same resource";
+      const keepHl = [gx + 5, Y.keep - 3, KW + 6, Y.keepH + 6], txHl = (x) => [x - 3, Y.tx - 3, BW + 6, Y.txH + 6];
+      ev.push({ ...geo, kind: "gen", title: "Generation", clip: gx + 14, hl: [gx - 8, 1, KW + 19, Y.keep + Y.keepH + 2],
+        text: [`The packet finds the counter at 2. Check 2, is it at 0? No. Check 3, is it at 1? No. There is `
+          + `nothing to decide: the reserved resource is used as it is.`,
+          `The packet finds the counter at 1: it is the last packet of this counter. Check 2, is it at 0? No.`,
+          `The packet finds the counter at 0.`][i] });
+      if (i === 1) {
+        ev.push({ ...geo, kind: "draw", title: "Keep drawn", clip: gx + 14, hl: keepHl,
+          text: `Check 3, is the counter at 1? Yes: the keep decision is drawn now, at the generation, before the `
+            + `first SCI. Here the resource ${c.kept ? "will be kept" : "will not be kept"}. The result is stored `
+            + `for the next packet; this packet uses the resource in any case.` });
+      }
+      if (i === 2) {
+        ev.push({ ...geo, kind: "use", title: "Keep applied", clip: gx + 26, hl: keepHl,
+          text: `Check 2, is the counter at 0? Yes: the decision drawn by packet 2 is applied. `
+            + (c.kept
+              ? `The resource is kept: a new counter is drawn, here ${NEW_C}, on the same resource. `
+              : `The resource is not kept: the vehicle makes a new selection and draws a new counter, here ${NEW_C}. `)
+            + `Check 3: the new counter is not at 1.` });
+      }
+      ev.push({ ...geo, kind: "tx1", title: "First transmission", clip: a + BW, hl: txHl(a),
+        text: rri0
+          ? `The first transmission. Its SCI announces RRI = 0: the other vehicles learn that the resource is free `
+            + `from the next period.`
+          : i === 0
+            ? `The first transmission. Its SCI announces RRI = P: the same resource is reserved one period later.`
+            : i === 1
+              ? `The first transmission. Its SCI announces RRI = P, as before: the other vehicles see nothing new.`
+              : `The first transmission, ${where}. Its SCI announces RRI = P.` });
+      const skipped = i === 0 && !c.made;
+      ev.push({ ...geo, kind: "tx2", title: "Last transmission", clip: b + BW, hl: txHl(b), skipped,
+        text: skipped
+          ? `The second transmission is the last one of the packet, and here it is not made: for example, an `
+            + `uplink transmission has priority.`
+          : `The second transmission, a blind retransmission with the same RRI. The counter is still at `
+            + `${[2, 1, NEW_C][i]}: it does not change between the transmissions of a packet.` });
+      ev.push({ ...geo, kind: "dec", title: "Decrease", clip: Math.min(dx + 30, END),
+        hl: [dx - 17, Y.chip - 3, 34, 24], value: after[i],
+        text: i === 0
+          ? (skipped
+            ? `The counter goes from 2 to 1 all the same. What counts is that it was the last transmission of the `
+              + `packet, not that it was made.`
+            : `After the last transmission the counter goes from 2 to 1: once per packet, not once per transmission.`)
+          : i === 1
+            ? `The counter goes from 1 to 0, whether the resource is kept or not, and stays at 0 until the next `
+              + `packet.`
+            : `The counter goes from ${NEW_C} to ${NEW_C - 1}. A counter drawn at ${NEW_C} serves ${NEW_C} packets: `
+              + `this one, and ${NEW_C - 1} more until the counter is at 0 again.` });
+    }
+    return ev;
+  }
+
+  const txt = (x, y, s, cls = "", anchor = "middle") =>
+    `<text x="${x}" y="${y}" text-anchor="${anchor}"${cls ? ` class="${cls}"` : ""}>${s}</text>`;
+  const rect = (x, y, w, h, cls, rx = 4) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" class="${cls}"/>`;
+  // What happens at the generation of packet i: a box beside the generation instant with the counter found, what
+  // is done with the keep decision and its outcome, and a dot on the instant when something is done (a hue).
+  const keepBox = (i, gx, hue, event = "", outcome = "") => {
+    const x = gx + 8, mid = Y.keep + Y.keepH / 2;
+    return (hue ? `<line x1="${gx}" y1="${mid}" x2="${x}" y2="${mid}" class="link ${hue}"/>` : "")
+      + rect(x, Y.keep, KW, Y.keepH, hue ? `box ${hue}` : "box dash")
+      + (hue ? `<circle cx="${gx}" cy="${mid}" r="4" class="dot ${hue}"/>` : "")
+      + txt(x + 10, Y.keep + 15, `At generation: C = ${[2, 1, 0][i]}`, "t-s", "start")
+      + txt(x + 10, Y.keep + 31, event, hue ? `t-b lab ${hue}` : "t-b t-m", "start")
+      + txt(x + 10, Y.keep + 46, outcome, hue ? "t-s" : "t-s t-m", "start");
+  };
+
+  function tlDraw() {
+    const c = CASES[tl.id], ev = tlEvents(c), N = ev.length, all = tl.step === 0;
+    const upTo = all ? N : tl.step, seen = ev.slice(0, upTo), cur = all ? null : ev[upTo - 1];
+    const s = [];
+    // the frame: the name of each packet at its generation instant, and the time axis
+    for (let i = 0; i < 3; i++) {
+      const gx = G0 + i * PW, reached = seen.some((e) => e.i === i);
+      s.push(txt(gx + 9, Y.head, `Packet ${i + 1}`, reached ? "t-b" : "t-b t-m", "start"));
+      s.push(`<line x1="${gx}" y1="${Y.axis - 4}" x2="${gx}" y2="${Y.axis + 4}" class="axis"/>`);
+    }
+    s.push(`<path d="M0,${Y.axis} H${END}" class="axis"/>`,
+      `<path d="M${END - 6},${Y.axis - 4} L${END},${Y.axis} L${END - 6},${Y.axis + 4}" class="axis"/>`);
+    s.push(txt(G0 + PW / 2, Y.axis + 18, "one period, P", "t-s t-m"), txt(END, Y.axis + 18, "time", "t-s t-m", "end"));
+    // the events seen so far
+    for (const e of seen) {
+      if (e.kind === "gen") {
+        s.push(`<line x1="${e.gx}" y1="${Y.head}" x2="${e.gx}" y2="${Y.band}" class="gen"/>`,
+          `<path d="M${e.gx - 5},${Y.head - 9} H${e.gx + 5} L${e.gx},${Y.head} Z" class="gen-head"/>`);
+        // until its event is shown, the box of packets 2 and 3 holds only the counter found
+        if (e.i === 0) s.push(keepBox(0, e.gx, "", "Nothing to decide", "not at 0, not at 1"));
+        else if (!seen.some((x) => x.i === e.i && (x.kind === "draw" || x.kind === "use"))) s.push(keepBox(e.i, e.gx, ""));
+      } else if (e.kind === "draw") {
+        s.push(keepBox(1, e.gx, "h-draw", `Keep drawn: ${c.kept ? "kept" : "not kept"}`, "stored for the next packet"));
+      } else if (e.kind === "use") {
+        s.push(keepBox(2, e.gx, "h-use", `Keep applied: ${c.kept ? "kept" : "not kept"}`,
+          `${c.kept ? "same resource" : "new selection"}, new C = ${NEW_C}`));
+      } else if (e.kind === "tx1" || e.kind === "tx2") {
+        const x = e.kind === "tx1" ? e.a : e.b, zero = e.i === 1 && !c.kept;
+        s.push(txt(x + BW / 2, Y.txLab, e.kind === "tx1" ? "first" : "last", "t-s t-m"));
+        if (e.skipped) {
+          s.push(rect(x, Y.tx, BW, Y.txH, "box dash"), txt(x + BW / 2, Y.tx + 20, "not made", "t-s t-m"));
+        } else {
+          s.push(rect(x, Y.tx, BW, Y.txH, zero ? "box h-no" : "box"),
+            txt(x + BW / 2, Y.tx + 21, zero ? "RRI = 0" : "RRI = P", zero ? "t-b lab h-no" : "t-b"));
+        }
+        if (e.kind === "tx1" && e.moved) s.push(txt(e.a + BW + 3, Y.chip + 10, "new resource", "t-s t-m"));
+      } else {
+        s.push(`<line x1="${e.dx}" y1="${Y.tx}" x2="${e.dx}" y2="${Y.band}" class="line-dec"/>`,
+          rect(e.dx - 14, Y.chip, 28, 18, "box h-dec", 3), txt(e.dx, Y.chip + 13, "−1", "t-b lab h-dec"));
+      }
+    }
+    // the counter in time: it changes at each decrease seen, and when the keep decision is applied
+    const changes = [{ x: 0, v: 2 }];
+    for (const e of seen) {
+      if (e.kind === "dec") changes.push({ x: e.dx, v: e.value });
+      if (e.kind === "use") changes.push({ x: e.gx, v: NEW_C });
+    }
+    const clip = all ? END : cur.clip;
+    changes.forEach((ch, k) => {
+      const x2 = Math.min(k + 1 < changes.length ? changes[k + 1].x : END, clip), w = x2 - ch.x;
+      if (w < 2) return;
+      s.push(rect(ch.x, Y.band, w, Y.bandH, "cnt", 0));
+      if (w >= 14) s.push(txt(ch.x + w / 2, Y.band + 19, w >= 60 ? `C = ${ch.v}` : ch.v, "t-c"));
+    });
+    if (cur) s.push(rect(...cur.hl, "cur", 5));
+    const label = `${c.name}. ${c.sum}` + (all ? "" : ` Shown up to event ${upTo} of ${N}.`);
+    $("tl-box").innerHTML = `<svg class="tl" viewBox="0 0 ${W} ${H}" role="img" aria-label="${label}">${s.join("")}</svg>`;
+
+    const lead = el("b", "", all ? `${c.name}. ` : `Packet ${cur.i + 1} · ${cur.title}. `);
+    $("tl-note").replaceChildren(lead, all ? c.sum : cur.text);
+    $("tl-pos").textContent = all ? `${N} events` : `Event ${upTo} of ${N}`;
+    off($("tl-start"), tl.step === 1);
+    off($("tl-prev"), tl.step <= 1);
+    off($("tl-next"), tl.step === N);
+    off($("tl-all"), all);
+    pressed($("tl-case"), tl.id);
+    if (cur) {   // keep the current event in view where the figure scrolls sideways
+      const box = $("tl-box"), k = box.scrollWidth / W, x = cur.hl[0] * k;
+      if (x < box.scrollLeft + 40 || x > box.scrollLeft + box.clientWidth - 90) box.scrollLeft = Math.max(0, x - 100);
+    }
+  }
+
+  choose($("tl-case"), (v) => { tl.id = v; tlDraw(); });
+  press($("tl-start"), () => { tl.step = 1; tlDraw(); });
+  press($("tl-prev"), () => { tl.step -= 1; tlDraw(); });
+  press($("tl-next"), () => { tl.step += 1; tlDraw(); });
+  press($("tl-all"), () => { tl.step = 0; tlDraw(); });
+  tlDraw();
+
+  // ---- Figure 4: one reservation, a row per counter and a cell per packet.
+  // counters[i] is the i-th counter of the reservation, keeps[i] the keep decision at its end; the last one is false.
+  const LO = 5, HI = 15, MEAN = (LO + HI) / 2;
+  const lf = { keep: 0.8, draws: null, mean: 0 }, SAMPLE = 100000;
+  const fmt = (x) => x.toFixed(1);
+  const total = (d) => d.counters.reduce((p, q) => p + q, 0);
+
+  function newDraws() {
+    const counters = [], keeps = [];
+    for (;;) {
+      counters.push(LO + Math.floor(Math.random() * (HI - LO + 1)));
+      const kept = lf.keep > 0 && Math.random() < lf.keep;
+      keeps.push(kept);
+      if (!kept) return { counters, keeps };
+    }
+  }
+
+  function lfDraw() {
+    const { counters, keeps } = lf.draws, k = counters.length, len = total(lf.draws);
+    const rows = counters.map((c, i) => {
+      const row = el("li", "run"), cells = el("span", "run-cells");
+      cells.setAttribute("aria-hidden", "true");
+      for (let v = c; v >= 2; v--) cells.append(el("span", v === c ? "pk first" : "pk", v));
+      cells.append(el("span", `pk end ${keeps[i] ? "h-draw" : "h-no"}`, keeps[i] ? "1 · kept" : "1 · not kept"));
+      row.append(el("span", "run-how", i === 0 ? "New selection" : "Same resource"), cells,
+        el("span", "sr-only", `, counter ${c}: ${c} packets. At 1 the keep decision is drawn: `
+          + (keeps[i] ? "kept." : "not kept, RRI 0.")));
+      return row;
+    });
+    const next = el("li", "run");
+    next.append(el("span", "run-how", "New selection"), el("span", "run-what", "the next reservation starts here"));
+    $("lf-runs").replaceChildren(...rows, next);
+
+    const lead = el("b", "", `${len} packets. `);
+    $("lf-note").replaceChildren(lead, k === 1
+      ? "One counter: at its end the resource was not kept."
+      : `${k} counters: the resource was kept ${["once", "twice"][k - 2] ?? `${k - 1} times`}, then not.`);
+    $("lf-detail").textContent = k === 1 ? "(one counter)"
+      : k <= 8 ? `(${counters.join(" + ")})` : `(${k} counters)`;
+    $("lf-this").textContent = len;
+    $("lf-mean").textContent = fmt(lf.mean);
+    $("lf-formula").textContent = fmt(MEAN / (1 - lf.keep));
+    pressed($("lf-keep"), String(lf.keep));
+  }
+
+  const lfNew = () => { lf.draws = newDraws(); lfDraw(); };
+  // The keep probability sets the sample behind the mean; a new reservation changes only the one shown.
+  function lfKeep(v) {
+    lf.keep = v;
+    let sum = 0;
+    for (let j = 0; j < SAMPLE; j++) sum += total(newDraws());
+    lf.mean = sum / SAMPLE;
+    lfNew();
+  }
+
+  choose($("lf-keep"), (v) => lfKeep(+v));
+  press($("lf-new"), lfNew);
+  lfKeep(lf.keep);
+
+  initGlossary(document.querySelector("main"));
+</script>
+</body>
+</html>

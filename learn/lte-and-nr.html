@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- head:start -->
+<script>try{var t=localStorage.getItem("wilabv2xsim-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 22 22%22%3E%3Cstyle%3E.f{fill:%23eceae4}.t{fill:%235a90d6}.o{fill:%23173c6e}.c{fill:%23c02222}%40media (prefers-color-scheme:dark){.f{fill:%232a2a28}.t{fill:%233369ab}.o{fill:%23b0d1f8}.c{fill:%23e67373}}%3C/style%3E%3Crect class=%22f%22 x=%221%22 y=%221%22 width=%226%22 height=%226%22 rx=%221.5%22/%3E%3Crect class=%22t%22 x=%228%22 y=%221%22 width=%226%22 height=%226%22 rx=%221.5%22/%3E%3Crect class=%22f%22 x=%2215%22 y=%221%22 width=%226%22 height=%226%22 rx=%221.5%22/%3E%3Crect class=%22o%22 x=%221%22 y=%228%22 width=%226%22 height=%226%22 rx=%221.5%22/%3E%3Crect class=%22t%22 x=%228%22 y=%228%22 width=%226%22 height=%226%22 rx=%221.5%22/%3E%3Crect class=%22c%22 x=%2215%22 y=%228%22 width=%226%22 height=%226%22 rx=%221.5%22/%3E%3Crect class=%22o%22 x=%221%22 y=%2215%22 width=%226%22 height=%226%22 rx=%221.5%22/%3E%3Crect class=%22f%22 x=%228%22 y=%2215%22 width=%226%22 height=%226%22 rx=%221.5%22/%3E%3Crect class=%22c%22 x=%2215%22 y=%2215%22 width=%226%22 height=%226%22 rx=%221.5%22/%3E%3C/svg%3E">
+<meta name="theme-color" content="#f9f9f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d0d0d" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://v2xgithub.github.io/WiLabV2Xsim/learn/lte-and-nr.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="WiLabV2Xsim">
+<meta property="og:title" content="LTE-V2X and NR-V2X">
+<meta property="og:description" content="How the two generations of the cellular sidelink differ: releases, services, frame, control and feedback, and the sensing-based selection of LTE-V2X Mode 4 and NR-V2X Mode 2; and which of them each version of WiLabV2Xsim models.">
+<meta property="og:url" content="https://v2xgithub.github.io/WiLabV2Xsim/learn/lte-and-nr.html">
+<meta property="og:image" content="https://v2xgithub.github.io/WiLabV2Xsim/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The grid logo of WiLabV2Xsim and its name">
+<meta name="twitter:card" content="summary_large_image">
+<!-- head:end -->
+<title>LTE-V2X and NR-V2X · WiLabV2Xsim</title>
+<meta name="description" content="How the two generations of the cellular sidelink differ: releases, services, frame, control and feedback, and the sensing-based selection of LTE-V2X Mode 4 and NR-V2X Mode 2; and which of them each version of WiLabV2Xsim models.">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/lesson.css">
+<script type="module" src="../assets/site.js"></script>
+<style>
+  .bg { max-width: 720px; }
+  .bg h2 { font-size: 1.25rem; font-weight: 600; margin: 2em 0 0.5em; }
+  .bg p, .bg li { line-height: 1.6; }
+  .bg p { margin: 0 0 0.8em; }
+  .bg p.note { font-size: 0.9rem; color: var(--text-secondary); }
+  .bg p.note b { color: var(--text-primary); font-weight: 600; }
+  .bg code { background: none; padding: 0; font-size: 0.86em; }
+  .bg figure.panel { margin: 1.4em 0 1.6em; }
+  @media (min-width: 800px) { .bg figure.panel { margin-inline: -19px; } }
+  .bg figcaption { font-size: 0.8rem; line-height: 1.5; color: var(--text-secondary); margin-top: 10px; }
+  .bg figcaption b { color: var(--text-primary); font-weight: 600; }
+  .fig-controls { display: flex; flex-wrap: wrap; gap: 10px 26px; margin: 0 0 12px; }
+
+  /* Table 1 and the table of versions: words, not numbers, so left-aligned and wrapping. */
+  .bg .lab-cmp { font-size: 0.9rem; margin-bottom: 1.2em; }
+  .bg .lab-cmp th[scope="row"] { width: 26%; }
+  .bg .lab-cmp td { text-align: left; white-space: normal; padding-left: 1em; line-height: 1.45; }
+  .bg .lab-cmp thead th { text-align: left; }
+  .bg .lab-cmp tbody tr + tr > * { border-top: 0.5px solid var(--axis); }
+
+  /* Figure 1, drawn by the script at the width of its box. */
+  .frame-svg svg { display: block; width: 100%; height: auto; }
+  .bg svg text { font-family: var(--font); font-size: 11px; fill: var(--text-primary); }
+  .bg svg .t-muted { fill: var(--text-muted); }
+  .bg svg .t-strong { font-weight: 600; }
+  .bg svg .t-inv { fill: var(--page); font-weight: 600; }
+  .bg svg .chan { fill: none; stroke: var(--axis); stroke-width: 1; }
+  .bg svg .pssch { fill: var(--cell-free); }
+  .bg svg .pscch { fill: var(--cell-own); }
+  .bg svg .agc { fill: var(--axis); }
+  .bg svg .guard { fill: none; stroke: var(--text-muted); stroke-width: 1; stroke-dasharray: 3 2; }
+  .bg svg .tick { stroke: var(--axis); stroke-width: 1; }
+  .bg svg .re-line { stroke: var(--surface-1); stroke-width: 0.75; }
+  .swatch.pssch { background: var(--cell-free); outline: 1px solid var(--axis); outline-offset: -1px; }
+  .swatch.pscch { background: var(--cell-own); }
+  .swatch.agc { background: var(--axis); }
+  .swatch.guard { background: transparent; outline: 1px dashed var(--text-muted); outline-offset: -1px; }
+  .frame-note { font-size: 0.85rem; line-height: 1.5; margin: 10px 0 0; }
+
+  /* Figure 2: the two procedures side by side. A box across both columns is a step they share. */
+  .proc { display: grid; grid-template-columns: 1fr 1fr; column-gap: 12px; row-gap: 14px; font-size: 0.85rem;
+    line-height: 1.45; }
+  .proc-head { display: flex; flex-direction: column; gap: 1px; padding: 0 2px 2px; }
+  .proc-head b { font-weight: 600; }
+  .proc-head span { color: var(--text-muted); font-size: 0.78rem; }
+  .step { position: relative; border: 1px solid var(--axis); border-radius: 4px; padding: 7px 10px;
+    background: var(--page); }
+  .step.both { grid-column: 1 / -1; text-align: center; background: var(--surface-1); }
+  .step.none { border-style: dashed; color: var(--text-muted); background: transparent; display: flex;
+    align-items: center; justify-content: center; text-align: center; }
+  .step::before, .step.both::after { content: ""; position: absolute; top: -15px; height: 14px;
+    border-left: 1px solid var(--axis); }
+  .step::before { left: 50%; }
+  .step.both::before { left: calc(25% - 3px); }
+  .step.both::after { left: calc(75% + 3px); }
+  .step.first::before, .step.first::after { display: none; }
+</style>
+</head>
+<body>
+<!-- header:start -->
+<header class="site-header">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="inner">
+    <a class="brand" href="../">
+      <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true">
+        <rect x="1" y="1" width="6" height="6" rx="1.5" fill="var(--cell-free)"/><rect x="8" y="1" width="6" height="6" rx="1.5" fill="var(--cell-tx)"/><rect x="15" y="1" width="6" height="6" rx="1.5" fill="var(--cell-free)"/>
+        <rect x="1" y="8" width="6" height="6" rx="1.5" fill="var(--cell-own)"/><rect x="8" y="8" width="6" height="6" rx="1.5" fill="var(--cell-tx)"/><rect x="15" y="8" width="6" height="6" rx="1.5" fill="var(--cell-collision)"/>
+        <rect x="1" y="15" width="6" height="6" rx="1.5" fill="var(--cell-own)"/><rect x="8" y="15" width="6" height="6" rx="1.5" fill="var(--cell-free)"/><rect x="15" y="15" width="6" height="6" rx="1.5" fill="var(--cell-collision)"/>
+      </svg>
+      <span>WiLabV2Xsim</span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../learn/" aria-current="true">Learn</a>
+      <a href="../results/presets.html">Results</a>
+      <a href="../tools/try.html">Try it</a>
+      <a class="optional" href="https://github.com/V2Xgithub/WiLabV2Xsim/wiki">Wiki</a>
+      <a class="optional" href="https://github.com/V2Xgithub/WiLabV2Xsim">GitHub</a>
+      <button class="theme-toggle" type="button" aria-label="Theme: follows the system" title="Theme: follows the system">
+        <svg class="i-auto" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg>
+        <svg class="i-light" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3 3l1.4 1.4M11.6 11.6L13 13M3 13l1.4-1.4M11.6 4.4L13 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <svg class="i-dark" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 10.2A6 6 0 0 1 5.8 2.5a6 6 0 1 0 7.7 7.7z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+<!-- header:end -->
+<main id="main" class="lesson-sober">
+  <!-- noscript:start -->
+  <noscript><p class="callout notice">JavaScript is turned off in this browser: the buttons of the figure do not change it, and the terms do not open their definitions. The text reads without it.</p></noscript>
+  <!-- noscript:end -->
+  <div class="bg">
+    <div class="eyebrow"><a href="./">Learn</a> · Background</div>
+    <h1>LTE-V2X and NR-V2X</h1>
+    <div class="lesson-meta"><span>About 5 minutes</span><span>TR 37.985, TS 36.213, TS 38.214</span><span>Background for <a href="sharing-the-channel.html">lessons 1</a> and <a href="choosing-a-resource.html">2</a></span></div>
+
+    <p class="overview">The cellular <dfn data-term="sidelink">sidelink</dfn> has had two generations.
+      <dfn data-term="lte-v2x">LTE-V2X</dfn>, in 3GPP Release 14, was designed mainly for the messages that vehicles
+      broadcast at a regular rate for road safety; <dfn data-term="nr-v2x">NR-V2X</dfn>, in Release 16, for more demanding
+      services as well. NR-V2X kept the core of LTE-V2X, vehicles that sense the channel and reserve their resources,
+      and changed the frame, the control and the procedure around it. This page compares the two, and says which of
+      them each version of WiLabV2Xsim models.</p>
+
+    <h2 id="generations">Two generations</h2>
+    <p>LTE-V2X was specified in 2017 and enhanced in Release 15. It was designed mainly for the awareness messages of a
+      few hundred bytes that every vehicle broadcasts periodically (CAM in Europe, BSM in the United States), and
+      also for the warnings sent when an event occurs (DENM). NR-V2X, specified in 2020 and enhanced in Release 17,
+      adds services with tighter latency and reliability, whose traffic is periodic or aperiodic, often of variable
+      size: platooning, the exchange of sensor data, advanced and remote driving (TS&nbsp;22.186; TR&nbsp;37.985
+      Sec.&nbsp;4). It complements LTE-V2X rather than replacing it (TR&nbsp;38.885 Sec.&nbsp;4), and the two do not
+      interoperate: a vehicle that must talk to both supports both (TR&nbsp;37.985 Sec.&nbsp;6.2.5 and 7.1).</p>
+    <p>Each generation has two modes. In one the base station assigns the resources; in the other each vehicle
+      chooses its own, in or out of network coverage. LTE-V2X calls them Mode&nbsp;3 and Mode&nbsp;4, NR-V2X
+      Mode&nbsp;1 and <dfn data-term="mode-2">Mode&nbsp;2</dfn>. WiLabV2Xsim simulates the autonomous modes, where
+      nobody coordinates the choices and two vehicles may make the same one. Table&nbsp;1 sets the two generations side
+      by side.</p>
+
+    <table class="lab-counts lab-cmp">
+      <caption><b>Table 1.</b> The two generations of the cellular sidelink (TR&nbsp;37.985 and the specifications of
+        each)</caption>
+      <thead><tr><td></td><th scope="col">LTE-V2X</th><th scope="col">NR-V2X</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">3GPP release</th><td>14, 2017; enhanced in 15</td><td>16, 2020; enhanced in 17</td></tr>
+        <tr><th scope="row">Modes</th><td>3 (base station), 4 (autonomous)</td><td>1 (base station), 2 (autonomous)</td></tr>
+        <tr><th scope="row">Casting</th><td>broadcast</td><td>broadcast, groupcast, unicast</td></tr>
+        <tr><th scope="row">Waveform</th><td>SC-FDMA</td><td>CP-OFDM</td></tr>
+        <tr><th scope="row">Channel coding</th><td>turbo for the data, convolutional for the SCI</td><td>LDPC for the data, polar for the SCI</td></tr>
+        <tr><th scope="row">Subcarrier spacing</th><td>15&nbsp;kHz</td><td>15, 30 or 60&nbsp;kHz (FR1); 60 or 120&nbsp;kHz (FR2)</td></tr>
+        <tr><th scope="row">Time unit</th><td>subframe of 1&nbsp;ms</td><td>slot of 1 to 0.125&nbsp;ms</td></tr>
+        <tr><th scope="row">Modulation</th><td>QPSK, 16QAM; 64QAM from Release 15</td><td>up to 256QAM</td></tr>
+        <tr><th scope="row">Control</th><td>the SCI in one stage, on 2 resource blocks beside the data</td><td>the SCI in two stages: the first on the PSCCH, the second inside the PSSCH</td></tr>
+        <tr><th scope="row">DMRS</th><td>4 symbols per subframe</td><td>2, 3 or 4 symbols per slot</td></tr>
+        <tr><th scope="row">Retransmissions</th><td>at most one, blind</td><td>blind, or on <dfn data-term="harq-feedback">HARQ feedback</dfn> in unicast and groupcast</td></tr>
+        <tr><th scope="row">Reservation periods</th><td>20, 50, and 100 to 1000&nbsp;ms in steps of 100</td><td>1 to 99, and 100 to 1000&nbsp;ms in steps of 100</td></tr>
+      </tbody>
+    </table>
+
+    <h2 id="frame">Subframes and slots</h2>
+    <p>LTE-V2X keeps the frame of LTE: its time unit is the subframe of 1&nbsp;ms, 14 symbols at 15&nbsp;kHz, and a
+      vehicle selects one subframe and a group of subchannels. NR-V2X takes the numerologies of NR: at 30 or
+      60&nbsp;kHz its <dfn data-term="slot">slot</dfn> lasts 0.5 or 0.25&nbsp;ms, so a transmission is shorter and the
+      next one can start sooner (<a href="resource-grid.html">The resource grid of the NR sidelink</a>).</p>
+    <p>Figure&nbsp;1 shows the other change, the place of the control. In LTE-V2X the <dfn data-term="sci">SCI</dfn>
+      occupies 2 resource blocks beside the data for the whole subframe, so a receiver decodes it only when the
+      subframe ends. In NR-V2X the first stage of the SCI occupies the first symbols of the slot, on its first
+      subchannel, and can be decoded before the slot ends; the second stage travels inside the data
+      (<a href="resource-grid.html#inside">Inside a resource</a>).</p>
+
+    <figure class="panel" id="fig-frame" aria-labelledby="fig-frame-cap">
+      <div class="fig-controls">
+        <div class="control"><span class="label" id="lbl-scs">NR-V2X subcarrier spacing</span>
+          <div class="segmented" role="group" aria-labelledby="lbl-scs" data-key="scs">
+            <button type="button" data-value="15">15 kHz</button><button type="button" data-value="30" aria-pressed="true">30 kHz</button><button type="button" data-value="60">60 kHz</button>
+          </div></div>
+      </div>
+      <div class="frame-svg" id="frame-svg"></div>
+      <ul class="legend" aria-label="Legend of Figure 1">
+        <li><span class="swatch pscch" aria-hidden="true"></span>PSCCH: the SCI, in NR-V2X its first stage</li>
+        <li><span class="swatch pssch" aria-hidden="true"></span>PSSCH: the data, in NR-V2X with the second-stage SCI</li>
+        <li><span class="swatch agc" aria-hidden="true"></span>AGC symbol</li>
+        <li><span class="swatch guard" aria-hidden="true"></span>guard symbol</li>
+      </ul>
+      <p class="frame-note" id="frame-note" aria-live="polite">At 30&nbsp;kHz two NR-V2X slots of 0.5&nbsp;ms fit in
+        one LTE-V2X subframe, each with its own AGC symbol, PSCCH and guard symbol.</p>
+      <figcaption id="fig-frame-cap"><b>Figure 1.</b> One millisecond of the sidelink on one subchannel of 10 resource
+        blocks: symbols across, to scale in time; resource blocks up, not to scale in frequency (a resource block is
+        180&nbsp;kHz in LTE-V2X, 12 times the spacing in NR-V2X). LTE-V2X with the PSCCH adjacent to the PSSCH
+        (TS&nbsp;36.213 Sec.&nbsp;14.2.4); NR-V2X with a PSCCH of 3 symbols on 10 resource blocks, as in WiLabV2Xsim. The
+        DMRS, in both the PSCCH and the PSSCH, are not placed. A slot with a feedback channel (PSFCH) gives it two
+        symbols near its end; the figure, like the simulator, has none.</figcaption>
+    </figure>
+
+    <h2 id="selection">Choosing a resource</h2>
+    <p>The procedure by which a vehicle chooses its own resource is what NR-V2X inherited most closely
+      (Figure&nbsp;2). In both generations the vehicle lists the candidate resources of a
+      <dfn data-term="selection-window">selection window</dfn>, reads the SCIs it decoded in a
+      <dfn data-term="sensing-window">sensing window</dfn>, excludes the candidates that others have reserved with a
+      received power above a threshold, raises the threshold if too few survive, and leaves the final choice to chance,
+      so that vehicles with the same view of the channel rarely pick the same resource.</p>
+
+    <figure class="panel" id="fig-steps" aria-labelledby="fig-steps-cap">
+      <div class="proc">
+        <div class="proc-head" aria-hidden="true"><b>LTE-V2X Mode 4</b><span>TS 36.213 Sec. 14.1.1.6</span></div>
+        <div class="proc-head" aria-hidden="true"><b>NR-V2X Mode 2</b><span>TS 38.214 Sec. 8.1.4</span></div>
+
+        <div class="step first"><span class="sr-only">LTE-V2X: </span>Candidates: the resources of subframes
+          n&nbsp;+&nbsp;T1 to n&nbsp;+&nbsp;T2, with T1&nbsp;≤&nbsp;4&nbsp;ms and 20&nbsp;≤&nbsp;T2&nbsp;≤&nbsp;100&nbsp;ms</div>
+        <div class="step first"><span class="sr-only">NR-V2X: </span>Candidates: the resources of slots
+          n&nbsp;+&nbsp;T1 to n&nbsp;+&nbsp;T2, with T2 up to the remaining delay budget</div>
+
+        <div class="step"><span class="sr-only">LTE-V2X: </span>Sensing: the SCIs of the last 1000&nbsp;ms, with
+          their RSRP, and the power received on every resource</div>
+        <div class="step"><span class="sr-only">NR-V2X: </span>Sensing: the SCIs of the last 100 or 1100&nbsp;ms,
+          with their RSRP</div>
+
+        <div class="step"><span class="sr-only">LTE-V2X: </span>Exclude the candidates that may be reserved in the
+          subframes the vehicle did not hear, because it was transmitting</div>
+        <div class="step"><span class="sr-only">NR-V2X: </span>The same in slots; undone if it leaves fewer than X%
+          of the candidates</div>
+
+        <div class="step both"><span class="sr-only">Both: </span>Exclude the candidates reserved in an SCI whose
+          RSRP is above the threshold</div>
+
+        <div class="step"><span class="sr-only">LTE-V2X: </span>If fewer than 20% of the candidates are left, raise
+          the threshold by 3&nbsp;dB and exclude again</div>
+        <div class="step"><span class="sr-only">NR-V2X: </span>The same with an X% of 20, 35 or 50%, set per
+          priority</div>
+
+        <div class="step"><span class="sr-only">LTE-V2X: </span>Keep the survivors with the lowest average received
+          power, 20% of the candidates</div>
+        <div class="step none"><span class="sr-only">NR-V2X: </span>no such step</div>
+
+        <div class="step both"><span class="sr-only">Both: </span>Choose one of them at random</div>
+
+        <div class="step none"><span class="sr-only">LTE-V2X: </span>no such step</div>
+        <div class="step"><span class="sr-only">NR-V2X: </span>Shortly before the transmission, exclude again, and
+          choose anew if the resource is now taken</div>
+      </div>
+      <figcaption id="fig-steps-cap"><b>Figure 2.</b> The selection of the two autonomous modes, from top to bottom.
+        A box across both columns is a step the two share; a dashed box, a step one of them lacks. The steps are
+        condensed from the specifications; in both, the final random choice is made by the MAC (TS&nbsp;36.321
+        Sec.&nbsp;5.14.1.1, TS&nbsp;38.321 Sec.&nbsp;5.22.1).</figcaption>
+    </figure>
+
+    <p>Two steps exist in one generation only. LTE-V2X ranks the survivors by the power it received on them in the
+      past periods and keeps the quietest, to allow for transmissions whose SCI it did not decode (TR&nbsp;37.985
+      Sec.&nbsp;5.2.2.2); NR-V2X keeps every survivor. And NR-V2X checks its
+      choice again shortly before transmitting: a resource that another vehicle has reserved in the meantime is
+      replaced (<dfn data-term="re-evaluation">re-evaluation</dfn>), and a resource already announced is given up to a
+      vehicle with a higher priority (<dfn data-term="pre-emption">pre-emption</dfn>). Both catch the reservations made
+      after the selection, which aperiodic traffic makes frequent.</p>
+    <p class="note"><b>In WiLabV2Xsim.</b> The Python version follows the right column except pre-emption, not
+      modelled yet. Re-evaluation is modelled and off by default: <code>technology.sl_reevaluation_enable</code>
+      checks the resources of every new selection (<code>new_selections</code>, as the standard requires), or also
+      the occasion used after periods with nothing to send (<code>not_signalled</code>). The wiki page
+      <a href="https://github.com/V2Xgithub/WiLabV2Xsim/wiki/Re-evaluation">Re-evaluation</a> says when it moves a
+      resource, and when it lowers the PRR instead of raising it. There are no priorities, so one X%
+      (<code>technology.sl_tx_percentage</code>, 20 by default) and one initial threshold
+      (<code>technology.sl_thres_rsrp_dbm</code>, −94&nbsp;dBm by default, from ETSI EN&nbsp;303&nbsp;798) apply to
+      every packet. With <code>technology.scheduling: sb_sps</code> a vehicle
+      reserves the resource it chose for the following periods; with <code>sb_ds</code> it chooses anew for every
+      packet (<a href="sharing-the-channel.html">lesson&nbsp;1</a>).</p>
+
+    <h2 id="simulator">In WiLabV2Xsim</h2>
+    <p>The Python version, the official one from release 7.0, models NR-V2X Mode&nbsp;2 in
+      <dfn data-term="broadcast">broadcast</dfn>, with up to two blind retransmissions. It does not model Mode&nbsp;1,
+      unicast, groupcast or HARQ feedback; the wiki page
+      <a href="https://github.com/V2Xgithub/WiLabV2Xsim/wiki/Planned-models">Planned models</a> lists what is to come.
+      LTE-V2X is modelled in the MATLAB versions up to 6.2, not in 7.0.</p>
+    <table class="lab-counts lab-cmp">
+      <caption>The technologies of each version of WiLabV2Xsim</caption>
+      <thead><tr><td></td><th scope="col">Technologies</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Python 7.0 beta</th><td>NR-V2X Mode 2 (<dfn data-term="sb-sps">SB-SPS</dfn> and
+          <dfn data-term="sb-ds">SB-DS</dfn>); IEEE 802.11p</td></tr>
+        <tr><th scope="row">MATLAB 6.2, December 2022</th><td>LTE-V2X Mode 4; NR-V2X Mode 2 (SB-SPS); IEEE 802.11p</td></tr>
+        <tr><th scope="row">MATLAB 7.0, coming</th><td>NR-V2X Mode 2 (SB-SPS and SB-DS); IEEE 802.11p</td></tr>
+      </tbody>
+    </table>
+    <p><a href="choosing-a-resource.html">Lesson&nbsp;2</a> goes through the right column of Figure&nbsp;2 step by
+      step. On the wiki, <a href="https://github.com/V2Xgithub/WiLabV2Xsim/wiki/LTE-V2X">LTE-V2X</a> says what the
+      MATLAB versions model, and <a href="https://github.com/V2Xgithub/WiLabV2Xsim/wiki/Versions-and-porting">Versions
+      and porting</a> how the versions relate.</p>
+  </div>
+</main>
+<!-- footer:start -->
+<footer class="site-footer">
+  <div class="inner">
+    <span>WiLabV2Xsim: a system-level simulator of V2X networks, in Python, MATLAB and Octave.</span>
+    <a href="https://github.com/V2Xgithub/WiLabV2Xsim">GitHub</a>
+    <a href="https://github.com/V2Xgithub/WiLabV2Xsim/wiki">Wiki</a>
+    <a href="../learn/glossary.html">Glossary</a>
+    <a href="../learn/misconceptions.html">Misconceptions</a>
+    <a href="../#cite">How to cite</a>
+  </div>
+</footer>
+<!-- footer:end -->
+<script type="module">
+  import { initGlossary } from "../assets/lesson.js";
+
+  // Figure 1: one millisecond of the sidelink on one subchannel of 10 resource blocks, to scale in time.
+  // LTE-V2X: one subframe of 14 symbols, the PSCCH on 2 resource blocks beside the PSSCH, the last symbol a guard
+  // (PSCCH: TS 36.213 Sec. 14.2.4; guard: TS 36.211 Sec. 9.2.5). NR-V2X: slots of 14 symbols, an AGC symbol, the PSCCH on symbols 1 to 3 and 10 resource
+  // blocks (the defaults of wilabv2xsim/nr/phy.py), the last symbol a guard.
+  const RBS = 10, LTE_PSCCH_RBS = 2, NR_PSCCH_SYMBOLS = 3;
+  const state = { scs: 30 };
+  const $ = (id) => document.getElementById(id);
+  const NS = "http://www.w3.org/2000/svg";
+
+  function draw() {
+    const box = $("frame-svg");
+    const W = Math.max(280, Math.round(box.clientWidth));
+    const x0 = 0.5, x1 = W - 0.5, span = x1 - x0;
+    const H = 80, rb = H / RBS;
+    const yLte = 20, yNr = yLte + H + 36, yAxis = yNr + H;
+    const k = state.scs / 15;                                  // NR-V2X slots in one millisecond
+    const svg = document.createElementNS(NS, "svg");
+    svg.setAttribute("viewBox", `0 0 ${W} ${yAxis + 22}`);
+    svg.setAttribute("role", "img");
+    const add = (tag, attrs, text) => {
+      const e = document.createElementNS(NS, tag);
+      for (const [key, v] of Object.entries(attrs)) e.setAttribute(key, v);
+      if (text != null) e.textContent = text;
+      svg.append(e);
+      return e;
+    };
+    const label = (y, name, detail) => {
+      const t = add("text", { x: x0, y });
+      const a = document.createElementNS(NS, "tspan");
+      a.setAttribute("class", "t-strong");
+      a.textContent = name;
+      const b = document.createElementNS(NS, "tspan");
+      b.setAttribute("class", "t-muted");
+      b.setAttribute("dx", "8");
+      b.textContent = detail;
+      t.append(a, b);
+    };
+    // Lines between the resource blocks and between the symbols of a region, in the colour of the page.
+    const lines = (x, y, cols, sw, rows) => {
+      let d = "";
+      for (let i = 1; i < rows; i++) d += `M${x} ${y + i * rb}h${cols * sw}`;
+      if (sw >= 7) for (let j = 1; j < cols; j++) d += `M${x + j * sw} ${y}v${H}`;
+      if (d) add("path", { class: "re-line", d });
+    };
+    const guard = (x, y, sw) => add("rect", { class: "guard", x: x + 0.5, y: y + 0.5, width: sw - 1, height: H - 1 });
+    // A region's name, on a plate of the region's colour that hides the grid lines behind it.
+    const name = (x, y, w, region, cls, text, min) => {
+      if (w < min) return;
+      add("rect", { class: region, x: x + w / 2 - 21, y: y - 7, width: 42, height: 14 });
+      add("text", { x: x + w / 2, y, class: cls, "text-anchor": "middle", "dominant-baseline": "central" }, text);
+    };
+
+    // LTE-V2X: one subframe.
+    {
+      const sw = span / 14, top = (RBS - LTE_PSCCH_RBS) * rb;
+      label(yLte - 8, "LTE-V2X", "15 kHz: one subframe of 1 ms");
+      add("rect", { class: "pssch", x: x0, y: yLte, width: 13 * sw, height: top });
+      add("rect", { class: "pscch", x: x0, y: yLte + top, width: 13 * sw, height: LTE_PSCCH_RBS * rb });
+      lines(x0, yLte, 13, sw, RBS);
+      guard(x0 + 13 * sw, yLte, sw);
+      add("rect", { class: "chan", x: x0, y: yLte, width: span, height: H });
+      name(x0, yLte + top / 2, 13 * sw, "pssch", "t-strong", "PSSCH", 50);
+      name(x0, yLte + top + (LTE_PSCCH_RBS * rb) / 2, 13 * sw, "pscch", "t-inv", "PSCCH", 50);
+    }
+
+    // NR-V2X: k slots.
+    {
+      const sw = span / (14 * k);
+      label(yNr - 8, "NR-V2X", `${state.scs} kHz: ${k === 1 ? "one slot of 1 ms" : `${k} slots of ${1 / k} ms`}`);
+      for (let s = 0; s < k; s++) {
+        const xs = x0 + s * 14 * sw, xc = xs + sw, xd = xc + NR_PSCCH_SYMBOLS * sw;
+        const nd = 13 - 1 - NR_PSCCH_SYMBOLS;                  // symbols of the PSSCH alone
+        add("rect", { class: "agc", x: xs, y: yNr, width: sw, height: H });
+        add("rect", { class: "pscch", x: xc, y: yNr, width: NR_PSCCH_SYMBOLS * sw, height: H });
+        add("rect", { class: "pssch", x: xd, y: yNr, width: nd * sw, height: H });
+        lines(xs, yNr, 13, sw, RBS);
+        guard(xs + 13 * sw, yNr, sw);
+        name(xc, yNr + H / 2, NR_PSCCH_SYMBOLS * sw, "pscch", "t-inv", "PSCCH", 44);
+        name(xd, yNr + H / 2, nd * sw, "pssch", "t-strong", "PSSCH", 50);
+      }
+      add("rect", { class: "chan", x: x0, y: yNr, width: span, height: H });
+    }
+
+    // The time axis, shared: a tick at every NR-V2X slot.
+    for (let s = 0; s <= k; s++) {
+      const x = x0 + (s * span) / k;
+      add("path", { class: "tick", d: `M${x} ${yAxis} v4` });
+      const ms = s / k;
+      if (s === 0 || s === k || span / k >= 44) {
+        add("text", { x, y: yAxis + 16, class: "t-muted", "text-anchor": s === 0 ? "start" : (s === k ? "end" : "middle") },
+          s === 0 ? "0" : (s === k ? "1 ms" : String(ms)));
+      }
+    }
+    box.replaceChildren(svg);
+    svg.setAttribute("aria-label", "One millisecond of the sidelink on one subchannel. LTE-V2X: one subframe of 14 "
+      + "symbols, with the PSCCH on 2 resource blocks beside the PSSCH for 13 symbols, and the last symbol a guard. "
+      + summary());
+  }
+
+  function summary() {
+    if (state.scs === 15) {
+      return "At 15 kHz an NR-V2X slot lasts 1 ms, as an LTE-V2X subframe does: what differs is the place of the "
+        + "control, in the first symbols of the slot rather than beside the data.";
+    }
+    const k = state.scs / 15;
+    return `At ${state.scs} kHz ${k === 2 ? "two" : "four"} NR-V2X slots of ${1 / k} ms fit in one LTE-V2X subframe, `
+      + "each with its own AGC symbol, PSCCH and guard symbol"
+      + (k === 4 ? ": a transmission can start four times as often, and each slot gives 2 of its 14 symbols to AGC "
+        + "and guard." : ".");
+  }
+
+  function render() {
+    for (const b of document.querySelectorAll("#fig-frame .segmented button")) {
+      b.setAttribute("aria-pressed", String(+b.dataset.value === state.scs));
+    }
+    draw();
+    $("frame-note").textContent = summary();
+  }
+
+  document.querySelector("#fig-frame .segmented").addEventListener("click", (e) => {
+    const b = e.target.closest("button");
+    if (!b) return;
+    state.scs = +b.dataset.value;
+    render();
+  });
+  render();
+  new ResizeObserver(() => draw()).observe($("frame-svg"));
+  initGlossary(document.querySelector("main"));
+</script>
+</body>
+</html>
