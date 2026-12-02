@@ -13,6 +13,16 @@ authors:
   - given-names: Vittorio
     family-names: Todisco
     affiliation: University of Bologna
+  - given-names: Alessandro
+    family-names: Bazzi
+    affiliation: University of Bologna
+  - given-names: Zhuofei
+    family-names: Wu
+    alias: Felix
+    affiliation: Anqing Normal University
+  - given-names: Caspian
+    family-names: Toh
+    alias: caspycat
 license: GPL-3.0-only
 repository-code: "https://github.com/V2Xgithub/WiLabV2Xsim"
 keywords:
