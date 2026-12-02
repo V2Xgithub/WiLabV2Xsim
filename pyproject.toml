@@ -11,11 +11,12 @@ license = "GPL-3.0-only"
 license-files = ["LICENSE"]
 requires-python = ">=3.11"
 authors = [
-    { name = "Vittorio Todisco", email = "vittorio.todisco@unibo.it" },
+    { name = "Vittorio Todisco" },
     { name = "Alessandro Bazzi" },
     { name = "Zhuofei Wu" },
     { name = "Caspian Toh" },
 ]
+maintainers = [{ name = "Vittorio Todisco", email = "vittorio.todisco@unibo.it" }]
 keywords = ["V2X", "sidelink", "NR-V2X", "IEEE 802.11p", "simulator", "Mode 2"]
 classifiers = [
     "Development Status :: 4 - Beta",
