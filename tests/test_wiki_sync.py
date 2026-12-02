@@ -64,7 +64,9 @@ def test_a_heading_that_repeats_the_page_name_is_not_copied(dirs):
     (source / "Getting-started.md").write_text("# Getting started\n\nInstall it.\n")
     (source / "Models.md").write_text("# The models\n\nText.\n")      # a different heading stays
     (source / "One-study-two-versions.md").write_text("# One study, two versions\n\nText.\n")
+    (source / "Results.md").write_bytes(b"# Results\r\n\r\nText.\r\n")   # a page with Windows line endings
     assert sync.sync(wiki, source=source) == 0
+    assert (wiki / "Results.md").read_bytes() == b"Text.\r\n"
     assert (wiki / "Getting-started.md").read_text() == "Install it.\n"
     assert (wiki / "Models.md").read_text() == "# The models\n\nText.\n"
     assert (wiki / "One-study-two-versions.md").read_text() == "Text.\n"

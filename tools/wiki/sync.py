@@ -70,14 +70,15 @@ def published(rel: str, src: Path) -> bytes:
 
     GitHub shows the page name (the file name with hyphens as spaces) as the title of a wiki
     page, so a first heading with the same words, punctuation aside, would appear twice. In
-    docs/wiki the heading stays, for whoever reads the pages there.
+    docs/wiki the heading stays, for whoever reads the pages there. The blank lines after the heading
+    go with it, whether the page has the line endings of Unix or of Windows.
     """
     data = src.read_bytes()
     if "/" not in rel and rel.endswith(".md"):
         first, _, rest = data.decode("utf-8").partition("\n")
         same = re.sub(r"[^0-9a-z]", "", first[2:].lower()) == re.sub(r"[^0-9a-z]", "", Path(rel).stem.lower())
         if first.startswith("# ") and same:   # "One study, two versions" repeats One-study-two-versions
-            return rest.lstrip("\n").encode("utf-8")
+            return rest.lstrip("\r\n").encode("utf-8")
     return data
 
 
