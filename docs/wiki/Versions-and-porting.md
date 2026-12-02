@@ -10,7 +10,7 @@ is going.
 | | Python | MATLAB |
 |---|---|---|
 | Role | the official version from 7.0 | the original version; its release 7.0 has the corrections made so far, and no others are planned |
-| Branch | the default branch | its own branch (see its README) |
+| Branch | `Python-version`, the default branch | [`Matlab-version`](https://github.com/V2Xgithub/WiLabV2Xsim/tree/Matlab-version) (see its README) |
 | Releases | 7.0 beta | 6.2 published (December 2022), 7.0 coming |
 | Technologies | IEEE 802.11p, 5G NR sidelink Mode 2 (SB-SPS, SB-DS) | IEEE 802.11p, 5G NR sidelink Mode 2; LTE-V2X in 6.2, coexistence in the code after 6.2 |
 | Needs | Python 3.11+ | MATLAB R2021b or later, with the Statistics and Machine Learning Toolbox |

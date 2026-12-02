@@ -6,10 +6,11 @@ semi-persistent (SB-SPS) and dynamic (SB-DS) scheduling, variable packet
 sizes and analytical validation. It is the successor of LTEV2Vsim.
 
 This branch holds its **Python version**, the official one from release
-7.0. The original **MATLAB version** is on its own branch and is kept for
-parity and backward compatibility as long as it is useful. The Python
-version is a reimplementation, not a wrapper: it neither calls nor needs
-MATLAB. Porting the models found problems, now corrected, and points where
+7.0. The original **MATLAB version** is on the branch
+[`Matlab-version`](https://github.com/V2Xgithub/WiLabV2Xsim/tree/Matlab-version)
+and is kept for parity and backward compatibility as long as it is useful.
+The Python version is a reimplementation, not a wrapper: it neither calls
+nor needs MATLAB. Porting the models found problems, now corrected, and points where
 the MATLAB code departed from the 3GPP and IEEE specifications, now aligned
 with them. The changes are listed in the [changelog](CHANGELOG.md); the
 wiki page

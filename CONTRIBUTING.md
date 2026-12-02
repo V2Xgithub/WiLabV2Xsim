@@ -8,12 +8,12 @@ of this file.
 
 This repository holds WiLabV2Xsim in two versions, on separate branches:
 
-- **Python**: the default branch, and the official version from 7.0. Open
-  Python issues and pull requests here.
-- **MATLAB**: its own branch, described in the README of that branch, kept
-  for parity and backward compatibility. Pull requests for the MATLAB code
-  go to that branch. The branch `Octave-version` runs an older MATLAB code
-  with GNU Octave.
+- **Python**: the branch `Python-version`, which is the default one, and the
+  official version from 7.0. Open Python issues and pull requests here.
+- **MATLAB**: the branch `Matlab-version`, described in its README, kept for
+  parity and backward compatibility. Pull requests for the MATLAB code go to
+  that branch. The branch `Octave-version` runs an older MATLAB code with
+  GNU Octave.
 
 Please label an issue `python` or `matlab` when you open it (`matlab` for
 Octave too). The wiki page

@@ -76,7 +76,7 @@ pre-emption, priorities, HARQ feedback, live coupling with SUMO, and
 built-in urban scenarios (the scenarios are a highway, fixed nodes, and
 [traces](Mobility-traces), which can come from an urban map in SUMO).
 [Planned models](Planned-models) says where each one stands. The MATLAB
-version, on its own branch of this repository, has some of them; which
+version, on the branch `Matlab-version` of this repository, has some of them; which
 release has which is in
 [Versions and porting](Versions-and-porting#only-in-one-of-them).
 
