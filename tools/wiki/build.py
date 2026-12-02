@@ -336,8 +336,9 @@ def run_examples() -> list[str]:
     problems = []
     with tempfile.TemporaryDirectory(prefix="wiki-examples-") as tmp:
         tmp = Path(tmp)
-        study = re.search(r"```yaml\n# my_study.yaml\n(.*?)```", (WIKI / "Getting-started.md").read_text(), re.S)
-        (tmp / "my_study.yaml").write_text(study.group(1) if study else "{}\n")
+        started = (WIKI / "Getting-started.md").read_text(encoding="utf-8")
+        study = re.search(r"```yaml\n# my_study.yaml\n(.*?)```", started, re.S)
+        (tmp / "my_study.yaml").write_text(study.group(1) if study else "{}\n", encoding="utf-8")
         from wilabv2xsim.simulation import run
         folder = run("nr_sbsps_highway", {"simulation.duration_s": 1.5, "simulation.warmup_s": 0.5,
                                           "simulation.output_dir": str(tmp / "results")}, write=True).folder

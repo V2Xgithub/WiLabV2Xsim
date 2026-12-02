@@ -34,7 +34,7 @@ def _printed_table(text: str) -> list[str]:
 
 def _figure_rows() -> tuple:
     """``ALOHA_ROWS`` of tools/wiki/figures.py, read without importing matplotlib."""
-    for node in ast.parse(FIGURES.read_text()).body:
+    for node in ast.parse(FIGURES.read_text(encoding="utf-8")).body:
         if isinstance(node, ast.Assign) and any(getattr(t, "id", None) == "ALOHA_ROWS" for t in node.targets):
             return ast.literal_eval(node.value)
     raise AssertionError("ALOHA_ROWS not found in tools/wiki/figures.py")
@@ -46,7 +46,7 @@ def test_the_wiki_prints_what_validate_aloha_prints():
                          text=True, check=True, cwd=ROOT).stdout
     printed = _printed_table(out)
     assert len(printed) == 9
-    assert _printed_table(PAGE.read_text()) == printed
+    assert _printed_table(PAGE.read_text(encoding="utf-8")) == printed
 
     # N, G, S sim, half-width of the PRR, S th: the columns the figure draws
     rows = [line.split() for line in printed[1:]]
