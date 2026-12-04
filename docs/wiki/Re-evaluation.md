@@ -19,7 +19,8 @@ the same resource in the same slot, whose SCI comes too late.
 
 `false` stands for `disabled` and `true` for `new_selections`. The name
 follows sl-PreemptionEnable, but it is not a field of TS 38.331: in the
-standard re-evaluation always applies.
+standard re-evaluation always applies, except the check that NOTE 6
+leaves to the UE.
 
 ## When
 
@@ -76,7 +77,8 @@ no longer among the candidates that survive (S_A):
   and allows it for the others (NOTE 3), so that every retransmission stays
   within 31 slots of another transmission, where an SCI can announce it;
 - the reselection counter and the period do not change: re-evaluation
-  replaces resources, it does not reselect;
+  replaces resources of the selected grant and draws no new counter
+  (TS 38.321 Sec. 5.22.1.2a, whose NOTE 3 calls this a reselection);
 - the new resources have their own cut-off m′ − T3, and are re-evaluated
   again (TR 37.985 Sec. 6.3.2.2).
 

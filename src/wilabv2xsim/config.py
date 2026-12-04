@@ -278,8 +278,8 @@ class NrSidelinkCfg(RadioCfg):
         "used after occasions with nothing to send, which no SCI announced (left to the UE by NOTE 6); that "
         "occasion is then always moved, because the half-duplex step of TS 38.214 Sec. 8.1.4 (step 5) "
         "projects the node's own last transmission on the reservation onto it. true stands for "
-        "new_selections, false for disabled. Not a field of TS 38.331, where re-evaluation always applies; "
-        "disabled by default, as in the MATLAB version")
+        "new_selections, false for disabled. Not a field of TS 38.331: in the standard re-evaluation always "
+        "applies, except the check that NOTE 6 leaves to the UE; disabled by default, as in the MATLAB version")
     t1_ms: float = Field(0.5, ge=0, description="Start of the selection window, n + T1, with n the slot in "
                          "which the packet is generated (TS 38.214 Sec. 8.1.4); at least one slot, since slot n "
                          "has begun: 0 and one slot give the same window. TS 38.214 allows up to T_proc,1 (3, 5 "

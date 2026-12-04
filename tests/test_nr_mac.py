@@ -1205,8 +1205,9 @@ def test_re_evaluation_moves_off_a_resource_announced_after_the_selection():
     After the first selection of node 0 an SCI with a strong RSRP is recorded, announcing a
     retransmission on the very resource node 0 chose. At m - T3 the resource is out of S_A:
     node 0 replaces it with one that does not overlap it, transmits there, keeps its counter
-    (TS 38.321 Sec. 5.22.1.2a replaces resources, it does not reselect) and reuses the new
-    resource every period. The replacement is re-evaluated in turn if it is more than T3 ahead.
+    (TS 38.321 Sec. 5.22.1.2a replaces resources in the selected grant; it draws no new counter)
+    and reuses the new resource every period. The replacement is re-evaluated in turn if it is
+    more than T3 ahead.
     """
     s = Simulation(_cfg(2, size=100, scheduling="sb_sps", rri_ms=100, duration=1.5, sl_reevaluation_enable="new_selections"))
     tech, info = s.tech, {}

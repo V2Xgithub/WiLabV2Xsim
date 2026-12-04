@@ -78,7 +78,7 @@ change.
 
 | Topic | Python version | MATLAB 7.0 |
 |---|---|---|
-| Reselection counter | a kept resource lasts the drawn number of periods (the MATLAB code gave one period less: a mean lifetime of 46 periods instead of 50 with `sl_prob_resource_keep: 0.8`); TS 38.321 Sec. 5.22.1 | yes |
+| Reselection counter | a kept resource lasts the drawn number of packets sent (the MATLAB code gave one less: a mean lifetime of 46 packets instead of 50 with `sl_prob_resource_keep: 0.8`); TS 38.321 Sec. 5.22.1 | yes |
 | SCI | decided for each transmission and receiver; data are combined only over the transmissions whose SCI was decoded; a node that transmits decodes no SCI (for the data, the MATLAB code adds up the SINR of the data and of the SCI over all the transmissions) | no |
 | 802.11p threshold | computed on the symbols of the frame, SERVICE and tail bits included, like the frame duration (the MATLAB code leaves those 22 bits out, so its threshold is up to 0.3 dB higher) | yes |
 | Age of information | every decoded packet renews it, at any distance; the radius only selects the peaks recorded (in the MATLAB code a reception beyond the radius does not renew it) | no |

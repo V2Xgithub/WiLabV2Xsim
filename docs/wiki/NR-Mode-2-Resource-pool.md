@@ -100,10 +100,10 @@ zone) took 79 REs here; the MATLAB code used it before its 7.0.
 The second-stage SCI is always QPSK (TS 38.211 Sec. 8.3.1.2; its number of
 REs is in TS 38.212 Sec. 8.4.4), so at a higher MCS it takes more REs than
 the data around it would. It and the PSCCH are paid once per transmission,
-so each further subchannel adds about 160 bytes at MCS 7. The second-stage
-SCI is not padded to the end of its last resource block: TS 38.214
-Sec. 8.1.3.2 counts its REs with the padding γ of TS 38.212 Sec. 8.4.4
-(at most 11 REs) set to 0.
+so each further subchannel adds about 160 bytes at MCS 7. For the TBS, the
+second-stage SCI is not padded to the end of its last resource block:
+TS 38.214 Sec. 8.1.3.2 counts its REs with the padding γ of TS 38.212
+Sec. 8.4.4 (at most 11 REs) set to 0.
 
 </details>
 

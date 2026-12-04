@@ -62,8 +62,8 @@ packet that it can locate, and decodes the packet when the sum reaches the
 SINR threshold of the packet
 ([Resource pool](NR-Mode-2-Resource-pool#the-sinr-threshold)):
 
-- by default, only the transmissions whose own SCI it decoded, as TS 38.214
-  Sec. 8.3 requires;
+- by default, only the transmissions whose own SCI it decoded (TS 38.214
+  Sec. 8.3 decodes the PSSCH upon detection of its SCI);
 - optionally, also a transmission whose SCI it missed, if the SCI of the
   previous one announced it.
 

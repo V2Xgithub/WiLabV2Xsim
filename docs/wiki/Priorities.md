@@ -15,7 +15,8 @@ Sec. 8.1.4):
   one per pair (`sl-Thres-RSRP-List`);
 - the share X of candidates that must survive is set per priority
   (`sl-TxPercentageList`);
-- so is T2min, the smallest T2 allowed, which bounds how early the
+- so is T2min, the smallest T2 allowed when the remaining budget is
+  longer, which bounds how early the
   [selection window](NR-Mode-2-Selection-window) may end
   (`sl-SelectionWindowList`).
 
