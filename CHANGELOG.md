@@ -7,6 +7,10 @@ releases before 7.0 may still change the interfaces.
 
 ## [Unreleased]
 
+### Added
+
+- `wilabv2xsim --version` prints the version of the package.
+
 ### Fixed
 
 - The NR Mode 2 selection follows TS 38.214 Sec. 8.1.4 in six cases at its

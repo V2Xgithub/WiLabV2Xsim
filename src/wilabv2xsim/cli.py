@@ -202,8 +202,10 @@ SET_HELP = "override a parameter by its dotted path, e.g. technology.mcs=12 (rep
 
 
 def main(argv: list[str] | None = None) -> int:
+    from . import __version__
     parser = argparse.ArgumentParser(prog="wilabv2xsim", description="WiLabV2Xsim V2X network simulator",
                                      epilog=EPILOG, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--version", action="version", version=f"wilabv2xsim {__version__}")
     sub = parser.add_subparsers(dest="command", required=True)
     p = sub.add_parser("run", help="run a simulation", epilog=f"documentation: {DOCS}")
     p.add_argument("config", help="YAML file or preset name")

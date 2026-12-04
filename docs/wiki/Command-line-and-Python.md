@@ -10,6 +10,7 @@ wilabv2xsim presets
 wilabv2xsim validate aloha [--seed N] [--duration SECONDS]
 wilabv2xsim validate sps [--seeds N] [--duration SECONDS]
 wilabv2xsim schema
+wilabv2xsim --version
 ```
 
 `CONFIG` is a YAML file or a preset name; for `config` and `check` it can be
@@ -24,6 +25,7 @@ omitted, and the defaults are used.
 | `wilabv2xsim validate aloha` | runs the slotted-ALOHA validation sweep and prints simulation against theory ([Validation](Validation)) |
 | `wilabv2xsim validate sps` | runs two exact SB-SPS cases with co-located nodes (no sensing; simultaneous first selections) and prints simulation against theory |
 | `wilabv2xsim schema` | prints the JSON Schema of a configuration: every parameter with its type, default, range and description ([AI agents](AI-agents)) |
+| `wilabv2xsim --version` | prints the version of the package, the one a run records in its manifest |
 
 | Option | Meaning |
 |---|---|

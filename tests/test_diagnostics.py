@@ -424,3 +424,9 @@ def test_cli_schema_describes_every_section_and_parameter(capsys):
     mcs = schema["$defs"]["NrSidelinkCfg"]["properties"]["mcs"]
     assert (mcs["default"], mcs["minimum"], mcs["maximum"]) == (7, 0, 28) and mcs["description"]
 
+
+def test_cli_prints_its_version(capsys):
+    from wilabv2xsim import __version__
+    with pytest.raises(SystemExit) as stop:
+        main(["--version"])
+    assert stop.value.code == 0 and capsys.readouterr().out.strip() == f"wilabv2xsim {__version__}"
