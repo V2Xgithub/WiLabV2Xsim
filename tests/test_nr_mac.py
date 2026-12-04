@@ -638,6 +638,24 @@ def test_short_window_no_longer_loses_packets():
     assert "RUN_HALF_DUPLEX_UNDONE" in {d["code"] for d in r.diagnostics}
 
 
+@pytest.mark.parametrize("n_sensed", [1, 40])
+def test_an_rsrp_equal_to_the_threshold_does_not_exclude(n_sensed):
+    """TS 38.214 Sec. 8.1.4 step 6 b excludes a resource whose RSRP is *higher than* the threshold.
+
+    n = 10000, window 10001..10200 on one subchannel, SCIs with a period of 200 slots announcing
+    the first ``n_sensed`` slots. At exactly -94 dBm they exclude nothing, at -93.9 dBm they
+    exclude their slots: with one SCI the loop decides, with 40 (more than 32 announced resources)
+    the vectorized count.
+    """
+    from wilabv2xsim.nr.mode2 import Mode2Params, candidate_set
+    params = Mode2Params(t2_slots=200, sl_thres_rsrp_dbm=-94.0)
+    for rsrp, kept in ((-94.0, 200), (-93.9, 200 - n_sensed)):
+        sensed = [_sensed(slot=9801 + k, start=0, length=1, rri_slots=200, rsrp_dbm=rsrp) for k in range(n_sensed)]
+        cs = candidate_set(now_slot=10001, first_slot=10001, last_slot=10200, n_subchannels=1, length=1,
+                           params=params, sensed=sensed)
+        assert cs.threshold_dbm == -94.0 and int(cs.survivors.sum()) == kept
+
+
 def test_reported_threshold_is_the_one_used_when_every_step_is_spent():
     """With every resource reserved above any threshold the loop runs out: the threshold reported is
     the last one tried, not one step above it."""
@@ -698,7 +716,7 @@ def _reference_candidates(*, now_slot, first_slot, last_slot, n_subchannels, len
         threshold = params.sl_thres_rsrp_dbm + step * params.threshold_step_db
         survivors = available.copy()
         for rsrp, s, a, ln in occupied:
-            if rsrp >= threshold:
+            if rsrp > threshold:
                 survivors[s - lo, max(0, a - length + 1):min(n_starts - 1, a + ln - 1) + 1] = False
         if survivors.sum() >= params.sl_tx_percentage / 100 * m_total:
             break
@@ -738,7 +756,7 @@ def _random_selection_case(rng, case):
             reserved = ((target, a if rng.random() < 0.5 else int(rng.integers(0, n_sub - ln + 1))),)
             moved += reserved[0][1] != a
         sensed.append(_sensed(slot=min(s, now - 1), start=a, length=ln, rri_slots=period,
-                              rsrp_dbm=-110.0 + 3.0 * int(rng.integers(-5, 12)), reserved=reserved))
+                              rsrp_dbm=-94.0 + 3.0 * int(rng.integers(-10, 7)), reserved=reserved))
     kw = dict(now_slot=now, first_slot=lo, last_slot=hi, n_subchannels=n_sub, length=length, params=params,
               own_tx_slots=own, sensed=sensed, rri_slots=rri, reselection_counter=int(rng.integers(0, 16)))
     return kw, moved
@@ -749,7 +767,7 @@ def test_vectorized_steps_1_to_7_match_the_loops():
 
     Random windows, pools, own transmissions and sensed reservations (periodic, dynamic, with
     retransmissions on the subchannels of their SCI or on others), RSRPs on the 3 dB grid of the
-    thresholds so that the >= of step 6 is tested at equality, crowded enough for the threshold
+    thresholds so that the > of step 6 is tested at equality, crowded enough for the threshold
     to rise. ``select_resources`` keeps its random stream, so every result of the simulator stays
     the same (tests/test_golden.py).
     """

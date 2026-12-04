@@ -308,13 +308,13 @@ def candidate_set(*, now_slot: int, first_slot: int, last_slot: int, n_subchanne
             threshold = params.sl_thres_rsrp_dbm + step * params.threshold_step_db
             survivors = available.copy()
             for r, s, a, ln in zip(rsrp_l, slot_l, start_l, len_l):
-                if r >= threshold:
+                if r > threshold:   # step 6 b: "higher than" the threshold
                     survivors[s - lo, max(0, a - length + 1):min(n_starts - 1, a + ln - 1) + 1] = False
             if survivors.sum() >= need:
                 break
     else:
         # many resources: a candidate is excluded at threshold th if a resource overlapping it has
-        # RSRP >= th, that is if the largest RSRP among them (its "blocking" RSRP) is >= th, so the
+        # RSRP > th, that is if the largest RSRP among them (its "blocking" RSRP) is > th, so the
         # survivors of every threshold are counted at once. A candidate that no resource overlaps
         # ("clear") survives every threshold, minus infinity included
         a = np.asarray(start_l)
@@ -329,10 +329,10 @@ def candidate_set(*, now_slot: int, first_slot: int, last_slot: int, n_subchanne
         overlapped = available & ~clear
         thresholds = params.sl_thres_rsrp_dbm + np.arange(steps) * params.threshold_step_db
         counts = (candidates - int(overlapped.sum())
-                  + np.searchsorted(np.sort(blocking[overlapped]), thresholds, side="left"))
+                  + np.searchsorted(np.sort(blocking[overlapped]), thresholds, side="right"))
         enough = np.flatnonzero(counts >= need)
         threshold = float(thresholds[enough[0] if enough.size else steps - 1])
-        survivors = available & (clear | (blocking < threshold))
+        survivors = available & (clear | (blocking <= threshold))
     return CandidateSet(lo=lo, length=length, survivors=survivors, threshold_dbm=threshold,
                         candidates=candidates, undone=undone)
 
