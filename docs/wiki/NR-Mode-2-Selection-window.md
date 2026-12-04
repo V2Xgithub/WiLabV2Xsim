@@ -63,13 +63,15 @@ packet is.
 
 ## Choosing T1 and T2
 
-TS 38.214 Sec. 8.1.4 leaves T1 and T2 to the implementation, within limits:
-T1 up to T_proc,1 (3, 5 or 9 slots at 15, 30 or 60 kHz), and T2 from T2min
-(1, 5, 10 or 20 ms, configured per priority) up to the remaining budget. The
-Python version accepts any value and reports the unusual cases before the
-run ([Diagnostics](Diagnostics#nr-sidelink)); T2min is not checked. T1
-above T_proc,1 gives a warning, and with [re-evaluation](Re-evaluation#when)
-on, from T3 + 2 slots, a second one.
+TS 38.214 Sec. 8.1.4 (step 1) leaves T1 and T2 to the implementation,
+within limits: T1 up to T_proc,1 (3, 5 or 9 slots at 15, 30 or 60 kHz,
+Table 8.1.4-2), and T2 from T2min (1, 5, 10 or 20 ms, configured per
+priority) up to the remaining budget, or equal to the budget when it is not
+longer than T2min. The Python version accepts any value and reports the
+unusual cases before the run ([Diagnostics](Diagnostics#nr-sidelink)). T2
+below T2min, 20 ms in EN 303 798, with a budget of at least 20 ms gives the
+warning `CFG_NR_T2_BELOW_T2MIN`. T1 above T_proc,1 gives a warning, and with
+[re-evaluation](Re-evaluation#when) on, from T3 + 2 slots, a second one.
 
 A longer window gives more resources to choose from, but a longer delay: the
 resource is drawn at random in the window, so the mean delay is about half
