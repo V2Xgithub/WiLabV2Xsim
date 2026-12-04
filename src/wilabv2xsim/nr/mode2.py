@@ -250,10 +250,13 @@ def candidate_set(*, now_slot: int, first_slot: int, last_slot: int, n_subchanne
     if n_starts <= 0:
         return None
     available = np.ones((n_slots, n_starts), dtype=bool)
+    # T2 of step 1, counted from the slot of the request n: T_scal of condition 6 c, which step 5
+    # uses too (in a re-evaluation, what is left of the window from the slot that has just ended)
+    t2 = hi - (first_slot - max(1, params.t1_slots))
 
     # Step 5: half-duplex and persistent exclusion. A half-duplex slot excludes its whole row.
     if params.half_duplex_exclusion and len(own_tx_slots):
-        blind = _half_duplex_slots(own_tx_slots, now_slot, hi - now_slot, params)
+        blind = _half_duplex_slots(own_tx_slots, now_slot, t2, params)
         for s in blind:
             if lo <= s <= hi:
                 available[s - lo, :] = False
@@ -283,7 +286,6 @@ def candidate_set(*, now_slot: int, first_slot: int, last_slot: int, n_subchanne
     rsrp_l, slot_l, start_l, len_l = [], [], [], []
     for r, rsrp_dbm in sensed:
         if r.rri_slots > 0:
-            t2 = hi - (first_slot - max(1, params.t1_slots))   # the window length from n
             recent = now_slot - r.slot <= r.rri_slots
             q_max = math.ceil(t2 / r.rri_slots) if (r.rri_slots < t2 and recent) else 1
             for q in range(1, q_max + 1):

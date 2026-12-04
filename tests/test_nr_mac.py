@@ -576,6 +576,25 @@ def test_the_sensing_window_starts_at_n_minus_t0():
     assert not cs.contains(10200, 0) and int(cs.survivors.sum()) == 199
 
 
+def test_half_duplex_projects_with_the_t2_of_step_6():
+    """Step 5 of TS 38.214 Sec. 8.1.4 borrows condition 6 c, so it projects a slot not monitored
+    ceil(T2 / P) times with the same T2 as step 6, counted from n.
+
+    15 kHz (one slot per ms), n = 10000, T2 = 101 ms: window 10001..10101. The node transmitted in
+    slot 9953; with the period of 50 ms the slot is projected to 10003, 10053 and 10103 (three
+    times, ceil(101 / 50)). 10103 is past the window, but with SB-SPS (RRI 20 ms) the candidate
+    10083 repeats there and is excluded: 91 candidates are left. Before 4 December 2026 step 5
+    counted with T2 - 1, projected twice and kept 95.
+    """
+    from wilabv2xsim.nr.mode2 import Mode2Params, _half_duplex_slots, candidate_set
+    params = Mode2Params(t2_slots=101, sensing_slots=1100,
+                         hd_rri_slots=(50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 1000))
+    assert 10103 in _half_duplex_slots([9953], 10001, 101, params)
+    cs = candidate_set(now_slot=10001, first_slot=10001, last_slot=10101, n_subchannels=1, length=1,
+                       params=params, own_tx_slots=[9953], rri_slots=20, reselection_counter=5)
+    assert not cs.contains(10083, 0) and cs.candidates == 91
+
+
 def test_short_sensing_window_excludes_nothing_for_older_transmissions():
     """A packet every 300 ms with a sensing window of 100 ms: the previous transmission of the node
     is out of the window at every selection, so half duplex excludes no candidate. Before, the
@@ -699,7 +718,7 @@ def _reference_candidates(*, now_slot, first_slot, last_slot, n_subchannels, len
     n_slots, n_starts = hi - lo + 1, n_subchannels - length + 1
     available = np.ones((n_slots, n_starts), dtype=bool)
     if params.half_duplex_exclusion and len(own_tx_slots):
-        blind = _half_duplex_slots(own_tx_slots, now_slot, hi - now_slot, params)
+        blind = _half_duplex_slots(own_tx_slots, now_slot, hi - (first_slot - max(1, params.t1_slots)), params)
         for s in blind:
             if lo <= s <= hi:
                 available[s - lo, :] = False
