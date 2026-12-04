@@ -7,7 +7,7 @@ and how to put a confidence interval on your own results.
 ## How the Python version is checked
 
 `pytest` runs all the tests in six to seven minutes; `pytest -m "not slow"`
-leaves out two long runs, about two minutes. The tests are of two kinds:
+leaves out the four long runs, about two minutes. The tests are of three kinds:
 
 - **Unit tests** check single rules against their source, often with values
   worked by hand: the transport block sizes and the second-stage SCI against
@@ -15,6 +15,15 @@ leaves out two long runs, about two minutes. The tests are of two kinds:
   backoff draw, the selection window, the sensing steps, the reselection
   counter, the SCI, the configuration checks, the conservation of packets,
   the metric definitions.
+- **A differential test** compares the set of candidates of the NR
+  selection (steps 1 to 7 of TS 38.214 Sec. 8.1.4) with a second
+  implementation written from the standard alone, by a session that could
+  not see the simulator (`tests/reference/`). On random windows, sensed
+  SCIs and slots not monitored (180 cases, and 4000 more in the slow
+  run), the two must give the same
+  set, threshold and step 5a flag, once the departures the simulator
+  declares are applied by name; any other difference fails. It is a check
+  of rules, not a notable case.
 - **Validation tests** are notable cases: scenarios in which strong, stated
   assumptions make a result exact, compared with the simulation. Their
   tolerances come from the Monte Carlo error alone (the standard error of
