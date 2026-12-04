@@ -31,7 +31,12 @@ lists [what is planned](#what-is-planned).
   Schema with every parameter, its type, default, range and description;
   [Parameters](Parameter-reference) is the same for people. Unknown keys are
   rejected, with the closest valid ones in `did_you_mean`, so a misspelt
-  parameter never passes silently.
+  parameter never passes silently. Most parameters that TS 38.331 draws
+  from a fixed set list their values in the schema (`enum`). Two give only
+  their type: `technology.sl_prob_resource_keep`, where 1 also runs, with a
+  warning, and `technology.sl_thres_rsrp_dbm`, whose values are −∞, −128 to
+  0 dBm in steps of 2, and +∞. Their allowed values are in the description,
+  and `wilabv2xsim check` rejects the others with `CFG_ENUM`.
 - **Instructions for coding agents.** `AGENTS.md` in the repository gives the
   rules for agents that change the code.
 
