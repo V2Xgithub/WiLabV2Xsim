@@ -9,6 +9,26 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and the project uses [semantic versioning](https://semver.org/); the beta
 releases before 7.0 may still change the interfaces.
 
+## [Unreleased]
+
+### Fixed
+
+- The NR Mode 2 selection follows TS 38.214 Sec. 8.1.4 in six cases at its
+  edges, which the differential test of the selection against an
+  implementation written from the standard alone found: an RSRP equal to
+  the threshold no longer excludes (step 6 b, "higher than"); the sensing
+  window starts at n − T0, not one slot later (step 2); step 5 projects the
+  slots not monitored with the T2 of step 6, counted from n; with SB-SPS
+  every repetition of a candidate is checked against them, not only those
+  within T0 of the decision; step 7 raises the threshold as far as it takes,
+  not 40 times at most (`Mode2Params.max_threshold_steps` is gone); the age
+  of a sensed reservation, and of a slot not monitored, is counted from n,
+  not from n + 1 as in WiLab. The results of the presets do not change: the
+  cases need an RSRP exactly on the 3 dB grid, the sensing window of 100 ms,
+  an unusual T2, an RSRP above −11 dBm per resource element, or an SCI
+  exactly one period old whose next reservation its node announces again
+  in slot n, an SCI that the simulator also uses.
+
 ## [7.0.0b1] - 2026-12-02
 
 ### Added
