@@ -148,16 +148,17 @@ class Selection:
 def _half_duplex_slots(own_tx_slots, now_slot: int, t2_slots: int, params: Mode2Params) -> set[int]:
     """Future slots that a hypothetical SCI in a non-monitored slot could reserve.
 
-    For every slot h of the sensing window in which the node transmitted, and
-    every allowed period P, the slots h + q P (q = 1, or up to ceil(T2/P) when
-    P < T2 and h is within the last period), as in WiLab ``resourceExclusion``.
+    For every slot h of the sensing window [n - T0, n] (n = ``now_slot`` - 1) in which
+    the node transmitted, and every allowed period P, the slots h + q P (q = 1, or up
+    to ceil(T2/P) when P < T2 and h is within the last period), as in WiLab
+    ``resourceExclusion``.
     A transmission older than the sensing window excludes nothing: step 5 of
     TS 38.214 Sec. 8.1.4 is about the slots not monitored "in Step 2", the
     sensing window, and WiLab reads them from its sensing matrix, which is that
     long. It matters with a window shorter than the longest period (1000 ms).
     """
     blocked = set()
-    horizon = now_slot - params.sensing_slots
+    horizon = now_slot - 1 - params.sensing_slots     # n - T0, the first slot of the sensing window
     for h in own_tx_slots:
         if h < horizon:
             continue

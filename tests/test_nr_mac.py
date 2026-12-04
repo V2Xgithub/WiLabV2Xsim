@@ -549,10 +549,31 @@ def test_half_duplex_ignores_transmissions_older_than_the_sensing_window():
     from wilabv2xsim.nr.mode2 import Mode2Params, _half_duplex_slots, candidate_set
     params = Mode2Params(sensing_slots=200, hd_rri_slots=(200, 600))
     assert _half_duplex_slots([500, 850], 1000, 200, params) == {1050, 1450}
-    assert _half_duplex_slots([800], 1000, 200, params) == {1000, 1400}     # the oldest slot of the window
+    assert _half_duplex_slots([800], 1000, 200, params) == {1000, 1400}
+    assert _half_duplex_slots([799], 1000, 200, params) == {1399}     # n - T0 (n = 999): still in the window
+    assert _half_duplex_slots([798], 1000, 200, params) == set()      # one slot older: out of it
     cs = candidate_set(now_slot=1000, first_slot=1000, last_slot=1199, n_subchannels=2, length=1,
                        params=params, own_tx_slots=[500, 850])
     assert cs.candidates == 2 * 199 and not cs.contains(1050, 0) and cs.contains(1100, 0)
+
+
+def test_the_sensing_window_starts_at_n_minus_t0():
+    """TS 38.214 Sec. 8.1.4 step 2: the sensing window is [n - T0, n - T_proc,0).
+
+    Sensing window of 200 slots, n = 10000 (the MAC decides at slot 10001). An SCI decoded in slot
+    9800 = n - T0 with a period of 400 slots is kept and excludes slot 10200, the last of the window;
+    one decoded a slot earlier is forgotten. Before 4 December 2026 slot n - T0 was forgotten too.
+    """
+    from types import SimpleNamespace
+    from wilabv2xsim.nr.mode2 import Mode2Params, candidate_set
+    params = Mode2Params(t2_slots=200, sensing_slots=200)
+    ue = SimpleNamespace(sensed=[_sensed(slot=s, start=0, length=1, rri_slots=400, rsrp_dbm=-80.0)
+                                 for s in (9799, 9800)])
+    sidelink.NrSidelink._prune(SimpleNamespace(mode2=params), ue, 10001)
+    assert [sci.slot for sci, _ in ue.sensed] == [9800]
+    cs = candidate_set(now_slot=10001, first_slot=10001, last_slot=10200, n_subchannels=1, length=1,
+                       params=params, sensed=ue.sensed)
+    assert not cs.contains(10200, 0) and int(cs.survivors.sum()) == 199
 
 
 def test_short_sensing_window_excludes_nothing_for_older_transmissions():
