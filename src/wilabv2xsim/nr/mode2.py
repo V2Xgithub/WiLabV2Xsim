@@ -261,10 +261,10 @@ def candidate_set(*, now_slot: int, first_slot: int, last_slot: int, n_subchanne
             if lo <= s <= hi:
                 available[s - lo, :] = False
         if rri_slots > 0 and blind and reselection_counter > 0:
-            # WiLab resourceExclusionPersistent: a candidate whose own future occurrences
-            # y + i RRI, i = 1 .. 10 C - 1, within the sensing horizon, hit a half-duplex slot
-            horizon = now_slot + params.sensing_slots
-            b = np.fromiter((t for t in blind if t <= horizon), dtype=np.int64)
+            # condition 6 c for the candidate itself: one whose future occurrences y + i RRI,
+            # i = 1 .. 10 C - 1, hit a half-duplex slot is excluded, however far ahead (WiLab's
+            # resourceExclusionPersistent looked no further than now_slot + T0)
+            b = np.fromiter(blind, dtype=np.int64)
             rows = np.flatnonzero(available[:, 0])
             if b.size and rows.size:
                 d = b[None, :] - (lo + rows)[:, None]

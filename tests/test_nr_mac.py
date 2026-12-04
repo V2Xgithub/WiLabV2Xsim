@@ -595,6 +595,25 @@ def test_half_duplex_projects_with_the_t2_of_step_6():
     assert not cs.contains(10083, 0) and cs.candidates == 91
 
 
+def test_every_repetition_of_the_candidate_is_checked_against_half_duplex():
+    """Step 5 with SB-SPS (TS 38.214 Sec. 8.1.4, condition 6 c for j = 0 .. C_resel - 1): every future
+    occurrence of the candidate counts, with no time limit.
+
+    30 kHz, sensing window of 100 ms (200 slots), n = 10000, RRI 20 ms (40 slots), counter 5. The
+    node transmitted in slot 9950; the period of 200 ms projects it to 10350, where the fourth
+    repetition of the candidate 10190 falls. Before 4 December 2026 the half-duplex slots beyond
+    now_slot + T0 = 10201 were ignored, and 10190 stayed. With the window of 1100 ms that limit is
+    beyond every projection, and both exclude it.
+    """
+    from wilabv2xsim.nr.mode2 import Mode2Params, candidate_set
+    periods = tuple(2 * p for p in (50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 1000))
+    for sensing in (200, 2200):
+        params = Mode2Params(t2_slots=200, sensing_slots=sensing, hd_rri_slots=periods)
+        cs = candidate_set(now_slot=10001, first_slot=10001, last_slot=10200, n_subchannels=1, length=1,
+                           params=params, own_tx_slots=[9950], rri_slots=40, reselection_counter=5)
+        assert not cs.contains(10190, 0), sensing
+
+
 def test_short_sensing_window_excludes_nothing_for_older_transmissions():
     """A packet every 300 ms with a sensing window of 100 ms: the previous transmission of the node
     is out of the window at every selection, so half duplex excludes no candidate. Before, the
@@ -723,13 +742,10 @@ def _reference_candidates(*, now_slot, first_slot, last_slot, n_subchannels, len
             if lo <= s <= hi:
                 available[s - lo, :] = False
         if rri_slots > 0 and blind and reselection_counter > 0:
-            horizon = now_slot + params.sensing_slots
             for s in range(lo, hi + 1):
                 if available[s - lo, 0]:
                     for i in range(1, 10 * reselection_counter):
                         t = s + i * rri_slots
-                        if t > horizon:
-                            break
                         if t in blind:
                             available[s - lo, :] = False
                             break
