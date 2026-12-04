@@ -30,7 +30,9 @@ The procedure, with the step numbers of TS 38.214 Sec. 8.1.4:
    step 5 is undone;
 6. SCI exclusion: resources reserved by SCIs decoded in the sensing window
    with RSRP above the threshold (``sensed``: for each decoded SCI, its
-   content, a :class:`Sci`, and the RSRP the node measured on it);
+   content, a :class:`Sci`, and the RSRP the node measured on it).
+   Departure: condition 6 c also checks the candidate's own later
+   occurrences, j >= 1, one period apart; they are not checked here;
 7. if fewer than X% of the M_total candidates survive, raise the threshold
    by 3 dB and repeat step 6. The specification goes back to step 4; steps 5
    and 5a do not depend on the threshold, so their result is kept.
@@ -224,6 +226,13 @@ def candidate_set(*, now_slot: int, first_slot: int, last_slot: int, n_subchanne
     its RSRP, and a candidate that none overlaps is kept. Minus infinity cannot rise by 3 dB, and
     step 7 of TS 38.214 Sec. 8.1.4 has no other way out: here the set is then returned as the first
     pass leaves it, with fewer than X% of the candidates too, and empty if every one is announced.
+
+    Departure: step 6 c of TS 38.214 Sec. 8.1.4 checks the candidate R_x,y and its later
+    occurrences R_x,y+j P'_rsvp_TX, j = 1, ..., C_resel - 1, against the sensed reservations; only
+    the candidate (j = 0) is checked here. With one period for every node, as in the simulator, the
+    later occurrences would exclude nothing more, except with blind retransmissions and a period of
+    30 slots or less (the wiki page NR-Mode-2-Sensing-and-selection says the same). Step 5 does
+    check them against the slots not monitored.
 
     Departure: TS 38.214 Sec. 8.1.4 senses over [n - T0, n - T_proc,0), with n the slot of the
     request and T_proc,0 of 1, 1 and 2 slots at 15, 30 and 60 kHz (Table 8.1.4-1). The MAC
