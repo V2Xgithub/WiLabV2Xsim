@@ -544,7 +544,9 @@ class NrSidelink:
 
     def _prune(self, ue: _UeState, now_slot: int) -> None:
         """Forget the SCIs older than the sensing window, and those with nothing left to
-        announce. Both conditions only grow with time, so pruning early (``_receive``) removes
-        nothing that the pruning before a later selection or re-evaluation would keep."""
+        announce: whose last reservation is before n = ``now_slot`` - 1. An SCI whose last
+        reservation is slot n can still be recent (TS 38.214 Sec. 8.1.4: n' - m <= P') and repeat
+        into the window. Both conditions only grow with time, so pruning early (``_receive``)
+        removes nothing that the pruning before a later selection or re-evaluation would keep."""
         horizon = now_slot - 1 - self.mode2.sensing_slots   # n - T0: the sensing window starts there
-        ue.sensed = [e for e in ue.sensed if e[0].slot >= horizon and e[0].last >= now_slot]
+        ue.sensed = [e for e in ue.sensed if e[0].slot >= horizon and e[0].last >= now_slot - 1]

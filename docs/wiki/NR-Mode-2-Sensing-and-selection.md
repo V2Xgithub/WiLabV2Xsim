@@ -61,8 +61,8 @@ in S_A is chosen again.
 <details><summary>More on steps 5 and 6 and on the choice, and the departures from TS 38.214</summary>
 
 - **Step 5.** The list is the pool's sl-ResourceReservePeriodList. When one
-  of its periods is shorter than T2 and the slot is less than one period
-  old, the slot is projected several times, one period apart. The list does
+  of its periods is shorter than T2 and the slot is at most one period
+  before n, the slot is projected several times, one period apart. The list does
   not follow the reservation period in use: a period of 20 ms, for example,
   is not in it.
 - **Step 6.** TS 38.214 Sec. 8.1.4 (step 6 c) also checks the candidate's

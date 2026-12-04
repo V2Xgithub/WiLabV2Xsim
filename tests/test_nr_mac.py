@@ -614,6 +614,29 @@ def test_every_repetition_of_the_candidate_is_checked_against_half_duplex():
         assert not cs.contains(10190, 0), sensing
 
 
+def test_recency_is_counted_from_the_slot_of_the_request():
+    """TS 38.214 Sec. 8.1.4 condition 6 c repeats a reservation Q = ceil(T2 / P) times when P < T2
+    and the SCI is at most one period old: n' - m <= P', counted from the slot of the request n.
+
+    30 kHz, n = 10000 (the MAC decides at slot 10001), T2 = 200 slots, period 100 slots. An SCI
+    decoded in slot 9900, exactly one period before n, is kept and repeats to 10000 and 10100, so
+    10100 is excluded; the same holds for a slot the node did not monitor. Before 4 December 2026
+    the age was counted from n + 1, as in WiLab: the SCI was forgotten (its first repetition, slot
+    10000, had passed) and 10100 stayed a candidate.
+    """
+    from types import SimpleNamespace
+    from wilabv2xsim.nr.mode2 import Mode2Params, candidate_set
+    params = Mode2Params(t2_slots=200, hd_rri_slots=(100,))
+    ue = SimpleNamespace(sensed=[_sensed(slot=9900, start=0, length=1, rri_slots=100, rsrp_dbm=-80.0)])
+    sidelink.NrSidelink._prune(SimpleNamespace(mode2=params), ue, 10001)
+    assert len(ue.sensed) == 1
+    window = dict(now_slot=10001, first_slot=10001, last_slot=10200, n_subchannels=1, length=1, params=params)
+    cs = candidate_set(**window, sensed=ue.sensed)
+    assert not cs.contains(10100, 0) and int(cs.survivors.sum()) == 199
+    cs = candidate_set(**window, own_tx_slots=[9900])
+    assert not cs.contains(10100, 0) and cs.candidates == 199
+
+
 def test_short_sensing_window_excludes_nothing_for_older_transmissions():
     """A packet every 300 ms with a sensing window of 100 ms: the previous transmission of the node
     is out of the window at every selection, so half duplex excludes no candidate. Before, the
@@ -765,7 +788,7 @@ def _reference_candidates(*, now_slot, first_slot, last_slot, n_subchannels, len
         q_max = 0
         if r.rri_slots > 0:
             t2 = hi - (first_slot - max(1, params.t1_slots))
-            recent = now_slot - r.slot <= r.rri_slots
+            recent = now_slot - 1 - r.slot <= r.rri_slots
             q_max = math.ceil(t2 / r.rri_slots) if (r.rri_slots < t2 and recent) else 1
         # the resources of the SCI as received (the one it was sent on is in the past), and of the
         # same SCI taken as received again q periods later

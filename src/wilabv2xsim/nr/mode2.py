@@ -149,8 +149,8 @@ def _half_duplex_slots(own_tx_slots, now_slot: int, t2_slots: int, params: Mode2
 
     For every slot h of the sensing window [n - T0, n] (n = ``now_slot`` - 1) in which
     the node transmitted, and every allowed period P, the slots h + q P (q = 1, or up
-    to ceil(T2/P) when P < T2 and h is within the last period), as in WiLab
-    ``resourceExclusion``.
+    to ceil(T2/P) when P < T2 and h is at most one period before n: n - h <= P, the
+    recency of condition 6 c), as in WiLab ``resourceExclusion``.
     A transmission older than the sensing window excludes nothing: step 5 of
     TS 38.214 Sec. 8.1.4 is about the slots not monitored "in Step 2", the
     sensing window, and WiLab reads them from its sensing matrix, which is that
@@ -162,7 +162,7 @@ def _half_duplex_slots(own_tx_slots, now_slot: int, t2_slots: int, params: Mode2
         if h < horizon:
             continue
         for p in params.hd_rri_slots:
-            q_max = math.ceil(t2_slots / p) if (p < t2_slots and now_slot - h < p) else 1
+            q_max = math.ceil(t2_slots / p) if (0 < p < t2_slots and now_slot - 1 - h <= p) else 1
             for q in range(1, q_max + 1):
                 if h + q * p >= now_slot:   # the window can start at now_slot
                     blocked.add(h + q * p)
@@ -196,10 +196,11 @@ def select_resources(*, rng: np.random.Generator, now_slot: int, first_slot: int
     """Select resources for one packet in [first_slot, last_slot]; return ``None`` if no resource is left.
 
     ``now_slot`` is the slot at whose start the decision is taken (``first_slot`` is not
-    earlier): the reference of the half-duplex projection, of the recency of the sensed
-    reservations and of their expiry, as in WiLab. The number of future periods of a sensed
-    reservation is counted over the window from the slot of generation n = first_slot - T1
-    (TS 38.214 Sec. 8.1.4: T_scal = T2). The MAC passes the window of :func:`selection_window`.
+    earlier), n + 1 with n the slot of the request: the half-duplex projection starts from it.
+    The recency of the sensed reservations and of the slots not monitored is counted from n, as
+    in TS 38.214 Sec. 8.1.4 (n' - m <= P'), and so is the number of their future periods, over
+    the window from n = first_slot - T1 (T_scal = T2); until 4 December 2026 the recency was
+    counted from now_slot, as in WiLab. The MAC passes the window of :func:`selection_window`.
     """
     cs = candidate_set(now_slot=now_slot, first_slot=first_slot, last_slot=last_slot,
                        n_subchannels=n_subchannels, length=length, params=params, own_tx_slots=own_tx_slots,
@@ -234,9 +235,9 @@ def candidate_set(*, now_slot: int, first_slot: int, last_slot: int, n_subchanne
     every resource it indicates (step 6 c) of TS 38.214 Sec. 8.1.4, whose set of resources is that
     of Sec. 8.1.5): the one it was sent on and the further ones (``Sci.reserved``), which so repeat
     with the period too. Q is 1, or ceil(T2 / period) if the period is shorter than T2 and the SCI
-    at most one period old. The copies are not taken as received again in their turn. Each
-    resource excludes with the RSRP of the SCI that indicates it, on its own: a candidate goes if
-    one of the resources that overlap it is above the threshold.
+    at most one period older than n (n - m <= P). The copies are not taken as received again in
+    their turn. Each resource excludes with the RSRP of the SCI that indicates it, on its own: a
+    candidate goes if one of the resources that overlap it is above the threshold.
     """
     if first_slot < now_slot:
         raise ValueError(f"the window starts at slot {first_slot}, before the decision at slot {now_slot}")
@@ -285,7 +286,7 @@ def candidate_set(*, now_slot: int, first_slot: int, last_slot: int, n_subchanne
     rsrp_l, slot_l, start_l, len_l = [], [], [], []
     for r, rsrp_dbm in sensed:
         if r.rri_slots > 0:
-            recent = now_slot - r.slot <= r.rri_slots
+            recent = now_slot - 1 - r.slot <= r.rri_slots     # n' - m <= P', n = now_slot - 1
             q_max = math.ceil(t2 / r.rri_slots) if (r.rri_slots < t2 and recent) else 1
             for q in range(1, q_max + 1):
                 shift = q * r.rri_slots
