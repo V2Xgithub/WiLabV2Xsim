@@ -114,8 +114,8 @@ class TbsOverhead:
     REs per PRB. The model takes the value of the list for every transmission,
     for the TBS and for the SINR threshold. The defaults are those of EN 303 798
     V2.1.1, Table A.2.1: patterns {2, 3, 4}, 18 REs (row 19); a PSCCH of 3
-    symbols (row 15) and 10 PRBs (row 16, 12 at 10 MHz); sl-Scaling f1
-    (row 21), a bound that no allocation of the model reaches.
+    symbols (row 15) and 10 PRBs (row 16: 10 at 20 MHz, 12 at 10 MHz);
+    sl-Scaling f1 (row 21), a bound that no allocation of the model reaches.
     """
 
     sidelink_symbols: int = 14          # sl-LengthSymbols
@@ -167,10 +167,10 @@ def sidelink_tbs(n_prb: int, mcs_index: int, oh: TbsOverhead = TbsOverhead()) ->
 class SidelinkPhy:
     """Numerology and resource grid of one NR sidelink resource pool.
 
-    The pool is ``n_subchannels`` subchannels of ``sl_subchannel_size`` PRBs;
-    leftover PRBs of the channel are unused, as TS 38.331 prescribes
-    (sl-RB-Number: "The remaining RB cannot be used") and as in the MATLAB
-    version.
+    The pool is ``n_subchannels`` subchannels of ``sl_subchannel_size`` PRBs,
+    as many as fit in the channel (as EN 303 798 row 65); the PRBs left over
+    are unused, as TS 38.331 prescribes (sl-RB-Number: "The remaining RB
+    cannot be used") and as in the MATLAB version.
     """
 
     bandwidth_mhz: float = 20.0

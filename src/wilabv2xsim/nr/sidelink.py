@@ -16,8 +16,9 @@ How a packet flows through this module:
    a reselection is triggered (TS 38.321 Sec. 5.22.1.2: no reservation, no
    transmission on it in the second before the packet, sl-ReselectAfter
    periods in a row with nothing sent, a booked transmission outside the
-   window, packet larger than the reservation, reselection counter at 0 and
-   the resource not kept). The window is :func:`~wilabv2xsim.nr.mode2.selection_window`:
+   window (the delay trigger, simplified), packet larger than the
+   reservation (the size trigger, without segmentation), reselection counter
+   at 0 and the resource not kept). The window is :func:`~wilabv2xsim.nr.mode2.selection_window`:
    [n+T1, n+T2] of TS 38.214 Sec. 8.1.4, counted from the slot of
    generation, where T2 bounds the slot in which a transmission starts, and
    the delay budget bounds its reception (TS 23.287 Sec. 5.4.3.4). So no
@@ -40,7 +41,8 @@ How a packet flows through this module:
 
 The SB-SPS reselection counter follows TS 38.321 Sec. 5.22.1: it is
 decremented after the last transmission of each packet (5.22.1.3.1a; a
-packet replaced after at least one transmission counts as sent, NOTE 1).
+packet replaced after at least one transmission counts as sent, a choice
+that NOTE 1 leaves to the UE).
 The first packet that finds it at 1 draws the keep decision once and stores
 it (5.22.1.2, "when SL_RESOURCE_RESELECTION_COUNTER was equal to 1"): every
 transmission of that packet announces the period if the resource will be
@@ -272,7 +274,8 @@ class NrSidelink:
                 skipped = -(-(first_slot - ue.next_occasion) // self.rri_slots)
                 ue.next_occasion += skipped * self.rri_slots
                 ue.unused_periods += skipped
-            # the triggers of TS 38.321 Sec. 5.22.1.2 that the model has
+            # the triggers of TS 38.321 Sec. 5.22.1.2 that the model has, and the optional shrink
+            # policy of the simulator
             if pkt.generated_ns // self.slot_ns - ue.last_used_slot >= self.second_slots:
                 # neither transmission nor retransmission during the second before the data arrived
                 reselect = True

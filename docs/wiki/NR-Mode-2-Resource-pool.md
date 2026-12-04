@@ -6,14 +6,15 @@
 
 The channel at its subcarrier spacing has a number of PRBs given by
 TS 38.101-1 Table 5.3.2-1: 51 at 20 MHz and 30 kHz, the defaults of the
-Python version. It is divided into subchannels of a given number of PRBs,
-and the PRBs left over are unused, as TS 38.331 prescribes (sl-RB-Number:
-"The remaining RB cannot be used") and as in the MATLAB version: with
-10 PRBs per subchannel, 51 PRBs give 5 subchannels. The default
-subchannel follows EN 303 798 V2.1.1 (Table A.2.1, rows 31 and 33): 10 PRBs,
-and 12 PRBs at 10 MHz with 30 kHz, where the 24 PRBs make 2 subchannels of
-12 (`technology.sl_subchannel_size`). Time is divided into slots of 1, 0.5
-or 0.25 ms at 15, 30 or 60 kHz. With subchannels of 10 PRBs:
+Python version. It is divided into as many subchannels of a given number of
+PRBs as fit, which form the resource pool; the PRBs left over are unused, as
+TS 38.331 prescribes (sl-RB-Number: "The remaining RB cannot be used") and as
+in the MATLAB version: with 10 PRBs per subchannel, 51 PRBs give 5
+subchannels. The default subchannel follows EN 303 798 V2.1.1 (Table A.2.1,
+rows 31 and 33): 10 PRBs, and 12 PRBs at 10 MHz with 30 kHz, where the 24 PRBs
+make 2 subchannels of 12 (`technology.sl_subchannel_size`). Time is divided
+into slots of 1, 0.5 or 0.25 ms at 15, 30 or 60 kHz. With subchannels of 10
+PRBs:
 
 | Channel | 15 kHz (1 ms slots) | 30 kHz (0.5 ms) | 60 kHz (0.25 ms) |
 |---|---|---|---|

@@ -215,8 +215,10 @@ class NrSidelinkCfg(RadioCfg):
 
     type: Literal["nr_sidelink"] = "nr_sidelink"
     scheduling: Literal["sb_ds", "sb_sps"] = Field("sb_sps", description="SB-DS (dynamic) or SB-SPS (semi-persistent)")
-    tx_power_dbm: float = Field(23.0, ge=-30, le=33, description="Transmit power, -30 to 33 dBm (sl-MaxTransPower, "
-                                "TS 38.331); see power_mode. Default 23 dBm (EN 303 798 row 69, R)")
+    tx_power_dbm: float = Field(23.0, ge=-30, le=33, description="Transmit power, -30 to 33 dBm, the range of "
+                                "sl-MaxTransPower (TS 38.331); see power_mode. Default 23 dBm, the maximum of "
+                                "EN 303 798 (sl-MaxTransPower, row 69, R): with no power control configured "
+                                "(rows 72 and 73), a node transmits at its maximum (TS 38.213 Sec. 16.2.1)")
     bandwidth_mhz: float = Field(20.0, description="Channel bandwidth: 5, 10, 15, 20, 25, 30, 40, 50, 60, 70, "
                                  "80, 90 or 100 MHz (not above 50 MHz at 15 kHz, not 5 MHz at 60 kHz); with "
                                  "scs_khz it gives the number of PRBs (TS 38.101-1 Table 5.3.2-1; 20 MHz at "
@@ -226,14 +228,16 @@ class NrSidelinkCfg(RadioCfg):
                                          "Default 30 kHz (EN 303 798 row 2, M)")
     sl_subchannel_size: Literal[10, 12, 15, 20, 25, 50, 75, 100] | None = Field(
         None, description="PRBs per subchannel (sl-SubchannelSize); PRBs left over by the division are unused, "
-        "as TS 38.331 prescribes (sl-RB-Number). Default (null): 12 at 10 MHz with 30 kHz, 10 otherwise, as "
-        "EN 303 798 (rows 31 and 33, M: 2 subchannels of 12 PRBs at 10 MHz, 5 of 10 at 20 MHz); the value "
-        "used is written to config.yaml")
+        "as TS 38.331 prescribes (sl-RB-Number). Default (null): 12 at 10 MHz with 30 kHz, 10 otherwise. "
+        "EN 303 798 gives 2 subchannels of 12 PRBs at 10 MHz and 5 of 10 at 20 MHz (rows 31 and 33, M); "
+        "other channels keep 10, not from the standard. The value used is written to config.yaml")
     sl_freq_resource_pscch: Literal[10, 12, 15, 20, 25] | None = Field(
         None, description="PRBs of the PSCCH, which carries the first-stage SCI (sl-FreqResourcePSCCH), within "
         "the first subchannel of the allocation: it enters the overhead of the transport block. Default "
-        "(null): 12 at 10 MHz with 30 kHz if the subchannel has at least 12 PRBs, 10 otherwise, as EN 303 798 "
-        "(row 16, M); the value used is written to config.yaml. Larger than the subchannel: an error")
+        "(null): 12 at 10 MHz with 30 kHz if the subchannel has at least 12 PRBs, 10 otherwise. EN 303 798 "
+        "gives 12 at 10 MHz and 10 at 20 MHz, within the subchannel (row 16, M); with a subchannel of 10 PRBs "
+        "only 10 fits, and other channels keep 10, not from the standard. The value used is written to "
+        "config.yaml. Larger than the subchannel: an error")
     sl_pssch_dmrs_time_pattern_list: list[Literal[2, 3, 4]] = Field(
         [2, 3, 4], description="Numbers of PSSCH DMRS symbols per slot allowed in the pool "
         "(sl-PSSCH-DMRS-TimePatternList): a non-empty set of 2, 3 and 4, written in increasing order. The "
@@ -419,7 +423,8 @@ def _etsi_10mhz(tc: NrSidelinkCfg) -> bool:
 
 def effective_subchannel_size(tc: NrSidelinkCfg) -> int:
     """PRBs per subchannel: ``sl_subchannel_size``, or by default 12 at 10 MHz with 30 kHz and 10 otherwise
-    (EN 303 798 Table A.2.1, rows 31 and 33)."""
+    (EN 303 798 Table A.2.1, rows 31 and 33, gives 12 at 10 MHz and 10 at 20 MHz; elsewhere 10 is not from
+    the standard)."""
     if tc.sl_subchannel_size is not None:
         return tc.sl_subchannel_size
     return 12 if _etsi_10mhz(tc) else 10
@@ -427,7 +432,8 @@ def effective_subchannel_size(tc: NrSidelinkCfg) -> int:
 
 def effective_freq_resource_pscch(tc: NrSidelinkCfg) -> int:
     """PRBs of the PSCCH: ``sl_freq_resource_pscch``, or by default 12 at 10 MHz with 30 kHz if the
-    subchannel has at least 12 PRBs, and 10 otherwise (EN 303 798 Table A.2.1, row 16)."""
+    subchannel has at least 12 PRBs, and 10 otherwise (EN 303 798 Table A.2.1, row 16, gives 12 at 10 MHz
+    and 10 at 20 MHz, within the subchannel; elsewhere 10 is not from the standard)."""
     if tc.sl_freq_resource_pscch is not None:
         return tc.sl_freq_resource_pscch
     return 12 if _etsi_10mhz(tc) and effective_subchannel_size(tc) >= 12 else 10

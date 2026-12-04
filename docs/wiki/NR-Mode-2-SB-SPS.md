@@ -80,7 +80,8 @@ sent against 16%.
 ## Other reasons to reselect
 
 A new selection also happens, whatever the counter, when (TS 38.321
-Sec. 5.22.1.2):
+Sec. 5.22.1.2; for the last two, its NOTE 1 and NOTE 2 leave the choice of
+reselecting to the UE):
 
 - nothing was sent on the reservation in the second before the packet;
 - `sl_reselect_after` periods in a row went by with nothing sent (see
@@ -89,7 +90,7 @@ Sec. 5.22.1.2):
   window of the current packet (with aperiodic traffic, or a period
   different from the generation period);
 - the packet needs more subchannels than the reservation has, or fewer when
-  the policy for smaller packets is to reselect
+  the policy for smaller packets is to reselect, an option of the simulator
   ([Resource pool](NR-Mode-2-Resource-pool#how-many-subchannels-a-packet-needs)).
 
 ## Why the keep probability matters

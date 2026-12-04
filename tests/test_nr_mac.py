@@ -307,9 +307,10 @@ def test_reselection_counter_range_can_be_set():
 def test_no_reuse_after_an_unannounced_occasion():
     """T2 longer than the interval and the RRI: packets are replaced between their transmissions.
 
-    A replaced packet that went on air counts as sent (TS 38.321 Sec.
-    5.22.1.3.1a NOTE 1), so its counter goes down: a reservation whose last
-    SCI carried RRI 0 is never used again, and the counter cannot freeze.
+    A replaced packet that went on air counts as sent (a choice that TS 38.321
+    Sec. 5.22.1.3.1a NOTE 1 leaves to the UE), so its counter goes down: a
+    reservation whose last SCI carried RRI 0 is never used again, and the
+    counter cannot freeze.
     """
     iv = {"type": "aperiodic", "min_interval_s": 0.095, "mean_extra_s": 0.005}
     with pytest.warns(UserWarning):

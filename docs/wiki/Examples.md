@@ -1,10 +1,11 @@
 # Examples
 
 Two small studies, with the numbers WiLabV2Xsim gives at the defaults of
-30 November 2026, those of ETSI EN 303 798. Each value is the mean over 10
-seeds of 10 simulated seconds (1 s of warm-up), with its 95% confidence
-interval. "PRR at 300 m" is the bin from 290 to 300 m; the mean
-PAoI is over the links within 150 m.
+30 November 2026, which follow ETSI EN 303 798 (Table A.2.1) where it
+gives a value. Each value is the mean over 10 seeds of 10 simulated
+seconds (1 s of warm-up), with its 95% confidence interval. "PRR at 300 m"
+is the bin from 290 to 300 m; the mean PAoI is over the links within
+150 m.
 
 ## Semi-persistent or dynamic scheduling?
 
