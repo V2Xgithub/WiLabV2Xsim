@@ -715,18 +715,23 @@ def test_an_rsrp_equal_to_the_threshold_does_not_exclude(n_sensed):
         assert cs.threshold_dbm == -94.0 and int(cs.survivors.sum()) == kept
 
 
-def test_reported_threshold_is_the_one_used_when_every_step_is_spent():
-    """With every resource reserved above any threshold the loop runs out: the threshold reported is
-    the last one tried, not one step above it."""
-    import numpy as np
-    from wilabv2xsim.nr.mode2 import Mode2Params, select_resources
-    params = Mode2Params(max_threshold_steps=4, sl_thres_rsrp_dbm=-110.0, threshold_step_db=3.0)
-    sensed = [_sensed(slot=1000 - 100 + k, start=0, length=1, rri_slots=100, rsrp_dbm=0.0)
-              for k in range(1, 10)]           # nine of the ten slots, so one survives: below 20%
-    sel = select_resources(rng=np.random.default_rng(1), now_slot=1000, first_slot=1001, last_slot=1010,
-                           n_subchannels=1, length=1, n_tx=1, params=params, sensed=sensed)
-    assert sel.survivors == 1 and sel.slots == [1010]
-    assert sel.threshold_dbm == -110.0 + 3 * 3.0
+@pytest.mark.parametrize("n_slots", [20, 200])
+def test_step_7_raises_the_threshold_as_far_as_it_takes(n_slots):
+    """TS 38.214 Sec. 8.1.4 step 7 has no limit on the passes: the threshold rises until X% survive.
+
+    Initial threshold -128 dBm, the lowest finite value of SL-Thres-RSRP, and every candidate of the
+    window announced by an SCI received at -10 dBm. The threshold must reach -8 dBm, 40 increases,
+    and then every candidate survives; it is the threshold reported. Before 4 December 2026 the
+    search stopped after 40 passes at -11 dBm with no candidate left, as in WiLab. With 20 slots the
+    loop decides, with 200 the vectorized count.
+    """
+    from wilabv2xsim.nr.mode2 import Mode2Params, candidate_set
+    params = Mode2Params(t2_slots=n_slots, sl_thres_rsrp_dbm=-128.0)
+    sensed = [_sensed(slot=10001 - n_slots + k, start=0, length=1, rri_slots=n_slots, rsrp_dbm=-10.0)
+              for k in range(n_slots)]
+    cs = candidate_set(now_slot=10001, first_slot=10001, last_slot=10000 + n_slots, n_subchannels=1, length=1,
+                       params=params, sensed=sensed)
+    assert cs.threshold_dbm == -8.0 and int(cs.survivors.sum()) == n_slots
 
 
 def _reference_candidates(*, now_slot, first_slot, last_slot, n_subchannels, length, params, own_tx_slots,
@@ -768,14 +773,18 @@ def _reference_candidates(*, now_slot, first_slot, last_slot, n_subchannels, len
             for s, a in ((r.slot, r.start),) + tuple(r.reserved):
                 if lo <= s + q * r.rri_slots <= hi:
                     occupied.append((rsrp_dbm, s + q * r.rri_slots, a, r.length))
-    for step in range(params.max_threshold_steps):
+    top = max((o[0] for o in occupied), default=-math.inf)
+    step = 0
+    while True:     # step 7 until X% survive; at the strongest RSRP nothing is excluded, so it ends
         threshold = params.sl_thres_rsrp_dbm + step * params.threshold_step_db
         survivors = available.copy()
         for rsrp, s, a, ln in occupied:
             if rsrp > threshold:
                 survivors[s - lo, max(0, a - length + 1):min(n_starts - 1, a + ln - 1) + 1] = False
-        if survivors.sum() >= params.sl_tx_percentage / 100 * m_total:
+        if (survivors.sum() >= params.sl_tx_percentage / 100 * m_total or not math.isfinite(threshold)
+                or threshold >= top):
             break
+        step += 1
     return survivors, threshold, candidates, undone
 
 
@@ -876,8 +885,8 @@ def test_infinite_thresholds_match_the_loops():
     """At minus and plus infinity too ``candidate_set`` gives the set of the loops it replaced.
 
     The random cases of :func:`test_vectorized_steps_1_to_7_match_the_loops`, with wider candidates,
-    half duplex and its undoing, and announced retransmissions. At minus infinity the 40 passes of
-    the reference are all the same, and ``candidate_set`` makes one.
+    half duplex and its undoing, and announced retransmissions. At minus infinity the reference
+    stops after one pass, as ``candidate_set`` does: the threshold cannot rise.
     """
     from dataclasses import replace
 

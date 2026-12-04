@@ -76,7 +76,6 @@ class Mode2Params:
     sl_thres_rsrp_dbm: float = -94.0   # initial SL-RSRP threshold, per RE (SL-Thres-RSRP; EN 303 798)
     threshold_step_db: float = 3.0
     sl_tx_percentage: float = 20.0     # X of TS 38.214, in percent (sl-TxPercentage: 20, 35 or 50)
-    max_threshold_steps: int = 40
     half_duplex_exclusion: bool = True
     hd_rri_slots: tuple[int, ...] = ()  # RRIs used to project half-duplex slots (in slots)
     retx_max_gap_slots: int = 31        # blind retransmissions within 32 slots
@@ -302,9 +301,14 @@ def candidate_set(*, now_slot: int, first_slot: int, last_slot: int, n_subchanne
     # Step 7: the threshold rises by 3 dB while fewer than X% of M_total, all the candidates of
     # the window, survive. Step 5a guarantees that ``available`` holds at least that many, so a high
     # enough threshold ends the search (the MATLAB code before 7.0 compared with the candidates left
-    # after half duplex). A threshold of minus infinity cannot rise: one pass, whatever it leaves.
+    # after half duplex). There is no limit on the passes: as many as it takes for the last
+    # threshold to reach the strongest RSRP, where step 6 excludes nothing (before 4 December 2026,
+    # 40 at most, as in WiLab). A threshold of plus or minus infinity cannot rise: one pass, whatever
+    # it leaves.
     need = params.sl_tx_percentage / 100 * m_total
-    steps = params.max_threshold_steps if params.sl_thres_rsrp_dbm > -math.inf else 1
+    steps = 1
+    if math.isfinite(params.sl_thres_rsrp_dbm) and rsrp_l:
+        steps = max(1, math.ceil((max(rsrp_l) - params.sl_thres_rsrp_dbm) / params.threshold_step_db) + 2)
     if len(rsrp_l) <= 32:
         # few resources (SB-DS above all): threshold by threshold, a loop costs less than numpy
         for step in range(steps):
