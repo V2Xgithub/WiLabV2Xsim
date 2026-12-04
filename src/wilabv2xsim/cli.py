@@ -176,7 +176,9 @@ def _cmd_schema(args) -> int:
 
 
 def _strict_options(p) -> None:
-    p.add_argument("--strict", action="store_true", help="treat warnings as errors")
+    p.add_argument("--strict", action="store_true",
+                   help="treat the warnings on the configuration (CFG_) as errors; the warnings "
+                        "after the run (RUN_) are only reported")
     p.add_argument("--accept", action="append", default=[], metavar="CODE",
                    help="a warning that is expected: allowed with --strict, recorded as accepted")
 
