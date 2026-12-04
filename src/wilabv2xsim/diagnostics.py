@@ -26,11 +26,12 @@ given warning once per place, so in a sweep the results, not the console,
 are the record. ``wilabv2xsim check`` prints the diagnostics as JSON without
 running.
 
-A parameter that the standard draws from a fixed set of values (TS 38.331
-enumerations: sl-ProbResourceKeep, SL-Thres-RSRP, sl-SensingWindow, ...)
-accepts only those values; another one is the error ``CFG_ENUM``. The
-exceptions useful in parametric studies run with a warning: keep 1, an RRI
-outside the periods of the EN 303 798 pool, T2 below T2min.
+A parameter that the standard draws from a fixed set of values (value sets
+of TS 38.331 Sec. 6.3.5: sl-ProbResourceKeep, SL-Thres-RSRP,
+sl-SensingWindow, ...) accepts only those values; another one is the error
+``CFG_ENUM``. The exceptions useful in parametric studies run with a
+warning: keep 1, an RRI outside the periods of the EN 303 798 pool, T2
+below T2min.
 
 Codes are stable: tools and agents match on the code, never on the message.
 ``CFG_`` codes come from the configuration, ``RUN_`` codes from the run.

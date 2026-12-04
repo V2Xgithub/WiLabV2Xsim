@@ -35,14 +35,14 @@ allows (`technology.sl_pssch_dmrs_time_pattern_list`; all three by default,
 as EN 303 798 sets, row 19), and its SCI says which. With a PSCCH of 3
 symbols and 13 symbols for PSCCH and PSSCH, the 4 DMRS symbols of the figure
 are 1, 4, 7 and 10; each takes half the subcarriers of every PRB outside the
-PSCCH, 6 REs (TS 38.214 Sec. 8.1.2.2). For the TBS, TS 38.214
-Table 8.1.3.2-1 counts the DMRS by the list of the pool, not by the
-transmission: 18 REs per PRB for {2, 3, 4}, 24 for {4} alone. The model
-takes that number for every transmission, in the TBS and in the SINR
-threshold. The second-stage SCI starts on the first DMRS symbol, frequency
-first: in the figure, at MCS 7, its 65 REs fill what the DMRS leave of
-symbol 1 in the second subchannel and one PRB of the third, since the PSCCH
-takes the first.
+PSCCH, 6 REs (TS 38.211 Sec. 8.4.1.1.2, configuration type 1; the PSCCH area
+by TS 38.214 Sec. 8.1.2.2). For the TBS, TS 38.214 Table 8.1.3.2-1 counts
+the DMRS by the list of the pool, not by the transmission: 18 REs per PRB
+for {2, 3, 4}, 24 for {4} alone. The model takes that number for every
+transmission, in the TBS and in the SINR threshold. The second-stage SCI
+starts on the first DMRS symbol, frequency first: in the figure, at MCS 7,
+its 65 REs fill what the DMRS leave of symbol 1 in the second subchannel and
+one PRB of the third, since the PSCCH takes the first.
 [HARQ feedback](HARQ-feedback), not modelled, would take 3 more symbols (a
 gap, the PSFCH and its copy for the gain control), and the 10 left hold at
 most 3 DMRS.

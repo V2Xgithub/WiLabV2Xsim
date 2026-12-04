@@ -127,7 +127,7 @@ class TbsOverhead:
     sci2_payload_bits: int = 35         # O_SCI2: SCI format 2-A, broadcast (2-B has 48 bits)
     sci2_crc_bits: int = 24             # L_SCI2
     sci2_beta_offset: float = 1.125
-    sl_scaling: float = 1.0             # alpha of TS 38.212 Sec. 8.4.4: 0.5, 0.65, 0.8 or 1
+    sl_scaling: float = 1.0             # alpha of TS 38.212 Sec. 8.4.4, sl-Scaling of TS 38.331: 0.5, 0.65, 0.8 or 1
 
     def __post_init__(self):
         if tuple(sorted(set(self.sl_pssch_dmrs_time_pattern_list))) not in DMRS_RES_PER_PRB:

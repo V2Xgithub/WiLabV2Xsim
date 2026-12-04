@@ -2,10 +2,11 @@
 
 The methods are those of the MATLAB version (``findTBS_5G``,
 ``calculateSubchannelsAndSINR``, ``packetDuration11p``, ``autoSINRmin11p``)
-with three corrections: the second-stage SCI is QPSK (TS 38.212 Sec. 8.4.4)
-and has the 35 bits of SCI format 2-A (Sec. 8.4.1.1), and the 802.11p
-threshold counts the SERVICE and tail bits, like the frame duration. Values
-that the corrections change are worked by hand below.
+with three corrections: the second-stage SCI is QPSK (TS 38.211
+Sec. 8.3.1.2) and has the 35 bits of SCI format 2-A (TS 38.212
+Sec. 8.4.1.1), and the 802.11p threshold counts the SERVICE and tail bits,
+like the frame duration. Values that the corrections change are worked by
+hand below.
 
 The NR defaults are those of EN 303 798: DMRS patterns {2, 3, 4}, 18 REs per
 PRB (TS 38.214 Table 8.1.3.2-1), and sl-Scaling 1. The MATLAB version has 24

@@ -256,10 +256,10 @@ class NrSidelinkCfg(RadioCfg):
                                  "SB-DS with a value outside the allowed ones stops with CFG_ENUM")
     sl_prob_resource_keep: float = Field(
         0.8, description="SB-SPS: probability of keeping the resources when the reselection counter runs out "
-        "(sl-ProbResourceKeep: 0, 0.2, 0.4, 0.6 or 0.8; TS 38.321 Sec. 5.22.1.1). Default 0.8 (EN 303 798 row "
-        "141, R). 1, never reselecting when the counter runs out, is outside the standard and runs with a "
-        "warning; the other triggers still apply, sl_reselect_after among them, so with aperiodic traffic "
-        "never reselecting also needs sl_reselect_after: null")
+        "(TS 38.331 sl-ProbResourceKeep: 0, 0.2, 0.4, 0.6 or 0.8; used as in TS 38.321 Sec. 5.22.1.1). "
+        "Default 0.8 (EN 303 798 row 141, R). 1, never reselecting when the counter runs out, is outside the "
+        "standard and runs with a warning; the other triggers still apply, sl_reselect_after among them, so "
+        "with aperiodic traffic never reselecting also needs sl_reselect_after: null")
     reselection_counter: tuple[Annotated[int, Field(ge=1)], Annotated[int, Field(ge=1)]] | None = Field(
         None, description="SB-SPS: smallest and largest value of the reselection counter, drawn uniformly "
         "between them and used as given; equal values give a constant counter. Default: the range of "
