@@ -6,8 +6,9 @@ and how to put a confidence interval on your own results.
 
 ## How the Python version is checked
 
-`pytest` runs all the tests in six to seven minutes; `pytest -m "not slow"`
-leaves out the four long runs, about two minutes. The tests are of three kinds:
+`pytest` runs all the tests in about eight minutes; `pytest -m "not slow"`
+leaves out the four long runs, about five minutes. The tests are of three
+kinds:
 
 - **Unit tests** check single rules against their source, often with values
   worked by hand: the transport block sizes and the second-stage SCI against
