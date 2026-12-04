@@ -183,6 +183,8 @@ from scipy import stats
 import wilabv2xsim.simulation as sim
 
 base = sim.load_config("nr_sbsps_highway", {"simulation.duration_s": 10})
+# prr_within(300) pools every bin up to 300 m; the PRR at 300 m, the bin from 290 to 300 m
+# alone, is the row of r.prr() whose distance_m is 295, as in Getting started
 values = np.array([sim.run(base, {"simulation.seed": s}).metrics.prr_within(300)
                    for s in range(1, 11)])
 half = stats.t.ppf(0.975, len(values) - 1) * values.std(ddof=1) / np.sqrt(len(values))

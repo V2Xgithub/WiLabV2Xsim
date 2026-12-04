@@ -193,7 +193,8 @@ for manifest in sorted(study.glob("[!.]*/manifest.json")):   # not .staging- fol
     if json.loads(manifest.read_text())["status"] != "completed":
         continue                                   # failed its consistency check
     prr = np.genfromtxt(manifest.parent / "prr.csv", delimiter=",", names=True)
-    near = prr["distance_m"] < 300                 # the bins from 0 to 300 m
+    near = prr["distance_m"] < 300                 # the bins from 0 to 300 m: the PRR within 300 m
+    # (the PRR at 300 m is the bin from 290 to 300 m alone: prr["distance_m"] == 295, the bin centre)
     values.append(prr["received"][near].sum() / prr["total"][near].sum())
 values = np.array(values)
 print(f"PRR within 300 m: {values.mean():.4f} over {len(values)} seeds")
