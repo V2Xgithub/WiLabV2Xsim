@@ -58,7 +58,7 @@ class FixedSize(SizeModel):
 
 @dataclass
 class UniformStepsSize(SizeModel):
-    """Uniform over ``min, min+step, ..., max`` (TR 37.885 aperiodic: 200:200:2000)."""
+    """Uniform over ``min, min+step, ..., max`` (TR 37.885 Sec. 6.1.5, aperiodic Model 1: 200:200:2000)."""
 
     min_bytes: int = 200
     max_bytes: int = 2000
@@ -115,7 +115,10 @@ class Periodic(IntervalModel):
 
 @dataclass
 class Aperiodic(IntervalModel):
-    """Constant part plus exponential part (TR 37.885: 50 ms + Exp(mean 50 ms))."""
+    """Constant part plus exponential part.
+
+    TR 37.885 Sec. 6.1.5, aperiodic Model 1: 50 ms + Exp(mean 50 ms).
+    """
 
     min_interval_ns: int = 50_000_000
     mean_extra_ns: int = 50_000_000

@@ -93,7 +93,7 @@ class Lifetime:
 
 
 def lifetime(p_keep: float = 0.0, counter: tuple[int, int] = (5, 15)) -> Lifetime:
-    """Lifetime of a reservation under TS 38.321 Sec. 5.22.1.
+    """Lifetime of a reservation under TS 38.321 Sec. 5.22.1, when only the counter and the keep draw end it.
 
     The counter is uniform on ``counter`` (inclusive). Each draw of C gives C
     transmissions; when the counter runs out the resource is kept with

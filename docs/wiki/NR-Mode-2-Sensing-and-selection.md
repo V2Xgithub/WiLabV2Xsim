@@ -7,7 +7,7 @@ remembers which resources that SCI announces and how strong it was (the
 RSRP). When it has to choose a resource, it excludes those that look taken
 and picks one of the rest at random.
 
-![Steps 1, 5 and 6 of TS 38.214, from the sensing window to the candidates of the selection window, and the random choice of the MAC](images/nr_sensing_selection.png)
+![Steps 1, 5 and 6 of TS 38.214 Sec. 8.1.4, from the sensing window to the candidates of the selection window, and the random choice of the MAC](images/nr_sensing_selection.png)
 
 ## The steps
 
@@ -34,7 +34,7 @@ in it (TS 38.321 Sec. 5.22.1.1).
 - **Step 6, SCI exclusion**: the resources announced by the SCIs decoded in
   the sensing window are projected into the window and excluded if their
   RSRP is above the threshold (−94 dBm per resource element by default, the
-  value of EN 303 798).
+  value of EN 303 798 Table A.2.1, row 43).
 - **Step 7, threshold**: if fewer than X% of the M_total candidates survive,
   the threshold rises by 3 dB and the steps from 4 are repeated (steps 5
   and 5a do not depend on the threshold, so only step 6 changes). Step 5a

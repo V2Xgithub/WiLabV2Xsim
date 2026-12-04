@@ -11,10 +11,10 @@ leaves out the four long runs, about two minutes. The tests are of three kinds:
 
 - **Unit tests** check single rules against their source, often with values
   worked by hand: the transport block sizes and the second-stage SCI against
-  TS 38.214 and TS 38.212, the 802.11p frame durations and thresholds, the
-  backoff draw, the selection window, the sensing steps, the reselection
-  counter, the SCI, the configuration checks, the conservation of packets,
-  the metric definitions.
+  TS 38.214 Sec. 8.1.3.2 and TS 38.212 Sec. 8.4.4, the 802.11p frame
+  durations and thresholds, the backoff draw, the selection window, the
+  sensing steps, the reselection counter, the SCI, the configuration checks,
+  the conservation of packets, the metric definitions.
 - **A differential test** compares the set of candidates of the NR
   selection (steps 1 to 7 of TS 38.214 Sec. 8.1.4) with a second
   implementation written from the standard alone, by a session that could

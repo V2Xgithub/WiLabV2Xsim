@@ -29,7 +29,7 @@ Diagnostics are printed by `wilabv2xsim run`, returned as JSON by
 | `CFG_UNKNOWN_KEY` | a parameter that does not exist; `did_you_mean` lists the closest |
 | `CFG_VARIANT_MISMATCH` | a parameter of another variant, such as `technology.rri_ms` with 802.11p |
 | `CFG_UNKNOWN_VARIANT` | a `type` that does not exist |
-| `CFG_ENUM` | a value outside the allowed list (for example `technology.scs_khz: 20`); for the NR parameters, the values of TS 38.331, such as `technology.sl_prob_resource_keep: 0.5` or `technology.sl_thres_rsrp_dbm: -95` |
+| `CFG_ENUM` | a value outside the allowed list (for example `technology.scs_khz: 20`); for the NR parameters, the values of TS 38.331 Sec. 6.3.5, such as `technology.sl_prob_resource_keep: 0.5` or `technology.sl_thres_rsrp_dbm: -95` |
 | `CFG_RANGE` | a value outside its range (for example a negative duration) |
 | `CFG_TYPE` | a value of the wrong type |
 | `CFG_NOT_FINITE` | infinity or NaN where a number is needed |
@@ -60,10 +60,10 @@ studies, run with a warning: `sl_prob_resource_keep: 1`
 
 | Code | Severity | When |
 |---|---|---|
-| `CFG_NR_BANDWIDTH_UNDEFINED` | error | the bandwidth has no PRB count at this subcarrier spacing (TS 38.101-1) |
+| `CFG_NR_BANDWIDTH_UNDEFINED` | error | the bandwidth has no PRB count at this subcarrier spacing (TS 38.101-1 Table 5.3.2-1) |
 | `CFG_NR_NO_SUBCHANNEL` | error | a subchannel is wider than the channel |
 | `CFG_NR_PSCCH_ABOVE_SUBCHANNEL` | error | `sl_freq_resource_pscch` is wider than the subchannel (the default never is) |
-| `CFG_NR_PERIOD_NOT_RRI` | error | SB-SPS without `rri_ms`, whose generation period is not an allowed reservation period of TS 38.331 (0, 1–99 ms, or 100–1000 in steps of 100); the hint gives the closest |
+| `CFG_NR_PERIOD_NOT_RRI` | error | SB-SPS without `rri_ms`, whose generation period is not an allowed reservation period of TS 38.331 Sec. 6.3.5 (SL-ResourceReservePeriod: 0, 1–99 ms, or 100–1000 in steps of 100); the hint gives the closest |
 | `CFG_NR_PACKET_TOO_LARGE` | error | the largest packet does not fit the whole pool at this MCS |
 | `CFG_NR_IMPLEMENTATION_LOSS_TOO_SMALL` | error | `implementation_loss` is so small that the SINR threshold 2^(η/α) − 1 cannot be computed (η/α above 1000: with the default pool, α below 0.0052 at MCS 28 and below 0.001 at MCS 7) |
 | `CFG_NR_NOT_SLOT_MULTIPLE` | warning (info for a default) | a time in ms is not a whole number of slots; the message says what the MAC uses |
@@ -75,13 +75,13 @@ studies, run with a warning: `sl_prob_resource_keep: 1`
 | `CFG_NR_WINDOW_LONGER_THAN_INTERVAL` | warning | the window can reach past the next packet: packets can be replaced ([why](NR-Mode-2-Selection-window#one-packet-at-a-time)) |
 | `CFG_NR_T2_CAPPED_BY_BUDGET` | info, or warning | T2 is longer than the delay budget, so the budget ends the window; a warning when it cancels a T2 longer than the interval |
 | `CFG_NR_RRI_ZERO_SPS` | warning | SB-SPS with a reservation period of 0: every packet reselects |
-| `CFG_NR_RRI_NOT_IN_POOL_LIST` | warning | the reservation period is allowed by TS 38.331 but is not among the periods of the EN 303 798 pool (0, 50, 100–1000 ms): the other nodes do not project it in the half-duplex step |
+| `CFG_NR_RRI_NOT_IN_POOL_LIST` | warning | the reservation period is allowed by TS 38.331 (SL-ResourceReservePeriod) but is not among the periods of the EN 303 798 pool (0, 50, 100–1000 ms; Table A.2.1, rows 49 to 51): the other nodes do not project it in the half-duplex step |
 | `CFG_NR_RRI_NOT_PERIOD` | warning | the reservation period differs from the generation period |
 | `CFG_NR_RRI_SHORTER_THAN_WINDOW` | warning | the reservation period is shorter than the window |
 | `CFG_NR_SPS_APERIODIC` | info | SB-SPS with aperiodic traffic: reuse at the first occasion in the window; occasions with nothing to send are skipped, up to `sl_reselect_after` |
 | `CFG_NR_KEEP_NOT_3GPP` | warning | `sl_prob_resource_keep` is 1, outside sl-ProbResourceKeep: the node never reselects when the counter runs out (other values outside the set are `CFG_ENUM`) |
 | `CFG_NR_KEEP_WITH_SBDS` | warning | `sl_prob_resource_keep` other than its default with SB-DS has no effect |
-| `CFG_NR_COUNTER_NOT_3GPP` | warning | `reselection_counter` is not the range of TS 38.321 for the reservation period |
+| `CFG_NR_COUNTER_NOT_3GPP` | warning | `reselection_counter` is not the range of TS 38.321 Sec. 5.22.1.1 for the reservation period |
 | `CFG_NR_COUNTER_WITH_SBDS` | warning | `reselection_counter` with SB-DS has no effect |
 | `CFG_NR_RESELECT_AFTER_WITH_SBDS` | warning | `sl_reselect_after` other than its default with SB-DS has no effect |
 | `CFG_NR_REEVAL_AFTER_SKIP_NO_EFFECT` | warning | `sl_reevaluation_enable: not_signalled` re-evaluates the same as `new_selections` with SB-DS, which has no occasion after skipped ones |

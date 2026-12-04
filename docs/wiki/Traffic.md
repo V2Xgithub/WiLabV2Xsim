@@ -11,7 +11,7 @@ are chosen independently, so any interval model works with any size model.
 
 - **Periodic** (default): every 100 ms.
 - **Aperiodic**: a minimum interval plus an exponential time, 50 ms + 50 ms
-  on average, as in TR 37.885.
+  on average, as in TR 37.885 Sec. 6.1.5 (aperiodic Model 1).
 
 The first packet of each node is generated at a random time in [0, 1 s), as
 in the MATLAB version. The nodes thus enter the channel gradually, and each
@@ -24,8 +24,8 @@ is to scale, with the default intervals.
 ## How large
 
 - **Fixed** (default): 300 bytes.
-- **Uniform steps**: uniform over a range, in steps; TR 37.885 uses 200 to
-  2000 bytes in steps of 200.
+- **Uniform steps**: uniform over a range, in steps; TR 37.885 Sec. 6.1.5
+  uses 200 to 2000 bytes in steps of 200 (aperiodic Model 1).
 - **Choice**: one of a few sizes with given probabilities, drawn
   independently for each packet; for example 190 bytes without the
   low-frequency container (probability 0.8) or 300 bytes with it (0.2), as

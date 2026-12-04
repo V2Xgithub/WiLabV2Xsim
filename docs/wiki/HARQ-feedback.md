@@ -7,9 +7,9 @@
 With unicast and groupcast, a receiver can answer each transmission on the
 physical sidelink feedback channel (PSFCH) with an ACK or a NACK (in
 groupcast, possibly only NACKs), and the transmitter sends the packet again
-only when it is needed (TS 38.213 Sec. 16.3). Both versions model
-broadcast, which has no feedback: a packet can only be repeated blindly, a
-fixed number of times
+only when it is needed (TS 38.213 Sec. 16.3, TS 38.321 Sec. 5.22.1.3). Both
+versions model broadcast, which has no feedback: a packet can only be
+repeated blindly, a fixed number of times
 ([SCI and reception](NR-Mode-2-SCI-and-reception#blind-retransmissions)).
 With feedback configured, PSFCH occasions come every 1, 2 or 4 slots
 (`sl-PSFCH-Period`) and take 3 symbols. The transport block size leaves

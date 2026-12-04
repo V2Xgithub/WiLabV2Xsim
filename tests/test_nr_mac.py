@@ -675,7 +675,7 @@ def test_sensed_period_is_projected_over_the_whole_window():
 
 
 def test_half_duplex_exclusion_of_the_whole_window_is_undone():
-    """TS 38.214 step 5a: a window that half duplex excludes whole is used whole, not abandoned."""
+    """TS 38.214 Sec. 8.1.4, step 5a: a window that half duplex excludes whole is used whole, not abandoned."""
     import numpy as np
     from wilabv2xsim.nr.mode2 import Mode2Params, select_resources
     params = Mode2Params(hd_rri_slots=(200,))
@@ -1175,7 +1175,8 @@ def _first_resources(s):
 
 
 def test_every_selection_more_than_t3_ahead_is_re_evaluated_once():
-    """TS 38.321 Sec. 5.22.1.2a: the resources of a new selection are re-evaluated T3 slots before them.
+    """TS 38.321 Sec. 5.22.1.2a: the resources of a new selection are re-evaluated T3 slots before the
+    SCI that first announces them.
 
     SB-DS with one transmission: every packet selects, and no SCI announces anything, so no
     re-evaluation can find a reason to move. Exactly the selections whose first slot is more
@@ -1368,10 +1369,11 @@ def test_a_replacement_is_re_evaluated_at_its_own_cut_off():
 
 
 def test_a_check_left_by_a_replaced_packet_does_not_run_on_the_next_one():
-    """With T1 >= T3 + 2 slots, outside TS 38.214, a packet can replace the previous one before its first
-    transmission and keep the reservation at a later occasion, booking no check (new_selections). The check
-    booked for the previous packet must not run on that occasion, at the wrong slot: every check that runs is
-    T3 slots before the first slot it checks, and the case does occur.
+    """With T1 >= T3 + 2 slots, outside TS 38.214 (Sec. 8.1.4: T1 <= T_proc,1 = T3), a packet can
+    replace the previous one before its first transmission and keep the reservation at a later
+    occasion, booking no check (new_selections). The check booked for the previous packet must not
+    run on that occasion, at the wrong slot: every check that runs is T3 slots before the first slot
+    it checks, and the case does occur.
 
     SB-SPS, aperiodic traffic (50 ms plus an exponential time of mean 50 ms), reservation period 20 ms,
     window 100 ms, T1 = 10 slots. Before the fix 2.4% of the checks ran at the wrong slot.

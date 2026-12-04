@@ -48,10 +48,11 @@ thresholds it survives, so the survivors of every threshold are counted
 without repeating the exclusion. With few resources the loop of step 7 costs
 less and is kept. Both give the same set, bit for bit.
 
-Re-evaluation (TS 38.321 Sec. 5.22.1.2a) runs :func:`candidate_set` again at
-slot m - T3 and checks whether the selected resources are still in S_A
-(:meth:`CandidateSet.contains`); ``nr/sidelink.py`` replaces them with
-:func:`choose`. Pre-emption is not implemented yet.
+Re-evaluation (TS 38.214 Sec. 8.1.4, TS 38.321 Sec. 5.22.1.2a) runs
+:func:`candidate_set` again at slot m - T3 and checks whether the selected
+resources are still in S_A (:meth:`CandidateSet.contains`);
+``nr/sidelink.py`` replaces them with :func:`choose`. Pre-emption is not
+implemented yet.
 """
 
 from __future__ import annotations
@@ -75,9 +76,9 @@ class Mode2Params:
     t1_slots: int = 1                  # T1, from the slot of generation n (at least 1: slot n has begun)
     t2_slots: int = 200                # T2, from n: the last slot of the window is n + T2
     sensing_slots: int = 2200          # T0: sensing window (1100 ms at 30 kHz)
-    sl_thres_rsrp_dbm: float = -94.0   # initial SL-RSRP threshold, per RE (SL-Thres-RSRP; EN 303 798)
+    sl_thres_rsrp_dbm: float = -94.0   # initial SL-RSRP threshold per RE (SL-Thres-RSRP index 18, EN 303 798 row 43)
     threshold_step_db: float = 3.0
-    sl_tx_percentage: float = 20.0     # X of TS 38.214, in percent (sl-TxPercentage: 20, 35 or 50)
+    sl_tx_percentage: float = 20.0     # X of TS 38.214 Sec. 8.1.4 in percent (TS 38.331 sl-TxPercentage: 20, 35, 50)
     half_duplex_exclusion: bool = True
     hd_rri_slots: tuple[int, ...] = ()  # RRIs used to project half-duplex slots (in slots)
     retx_max_gap_slots: int = 31        # blind retransmissions within 32 slots

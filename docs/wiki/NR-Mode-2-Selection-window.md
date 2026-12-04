@@ -14,8 +14,9 @@ from n + T1 up to n + T2, as long as they end within the delay budget:
   last slot of the window is the last one that starts by g + T2.
 - The delay budget bounds the **reception**: no transmission ends after
   g + budget. The budget is the delay from the sending to the receiving node
-  (TS 23.287 Sec. 5.4.3.4), and TS 38.214 requires T2 not to exceed the
-  remaining budget, so the window ends at whichever comes first.
+  (TS 23.287 Sec. 5.4.3.4), and TS 38.214 Sec. 8.1.4 (step 1) requires T2
+  not to exceed the remaining budget, so the window ends at whichever comes
+  first.
 
 In the figure T2 and the budget are equal, as by default. The slot that
 starts just before g + T2 ends after g + budget, so the window ends one slot

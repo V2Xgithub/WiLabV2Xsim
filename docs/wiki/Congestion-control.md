@@ -33,8 +33,9 @@ it.
 
 <details><summary>What MATLAB 6.2 does, and why 7.0 stops</summary>
 
-In 6.2 a C-V2X node keeps its CR below the limits of ETSI TS 103 574 for
-CAMs, scaled by `cv2xCbrFactor`, with fewer retransmissions and longer
+In 6.2 a C-V2X node keeps its CR below the limits of ETSI TS 103 574
+V1.1.1 for PPPP 3 to 5 (clause 4.4, Table 1), taking CAMs as PPPP 5,
+scaled by `cv2xCbrFactor`, with fewer retransmissions and longer
 intervals between packets; an 802.11p node lengthens the interval between
 its packets when the CBR exceeds 0.62. In 7.0, with `dcc_active = true`,
 `cbrUpdateCV2X.m` stops with `error('to be checked')` (C-V2X), and

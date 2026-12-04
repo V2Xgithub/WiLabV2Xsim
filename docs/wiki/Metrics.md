@@ -19,9 +19,9 @@ PRR(bin) = Σ_n X_n(bin) / Σ_n Y_n(bin)
 
 where Y_n(bin) is the number of intended receivers of packet n in the bin and
 X_n(bin) the number that decoded it: a ratio of sums over all packets, the
-average PRR of 3GPP TR 37.885, not the mean of the PRR of each packet. A
-packet decoded by 2 of its 4 receivers in a bin and one decoded by its only
-receiver give 3/5 = 0.6, not 0.75.
+average PRR of 3GPP TR 37.885 Sec. 6.1.6 (PRR type 1), not the mean of the
+PRR of each packet. A packet decoded by 2 of its 4 receivers in a bin and one
+decoded by its only receiver give 3/5 = 0.6, not 0.75.
 
 A packet that never went on air (replaced in the buffer, expired, or with no
 resource) counts as lost at every intended receiver. Nodes beyond the maximum

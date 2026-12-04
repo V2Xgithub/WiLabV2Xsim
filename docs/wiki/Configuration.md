@@ -101,9 +101,10 @@ a file (`wilabv2xsim run nr_sbsps_highway`). `wilabv2xsim presets` lists them,
 `nr_sbds_highway` warns `CFG_NR_WINDOW_LONGER_THAN_INTERVAL` on purpose: its
 100 ms window and delay budget are longer than the shortest interval of the
 aperiodic traffic (50 ms), so a packet can be replaced by the next one before
-it is sent (18% of them in the preset). TR 37.885 gives this traffic a 50 ms
-latency requirement: `--set technology.t2_ms=50 --set traffic.delay_budget_s=0.05`
-follows it and avoids the warning
+it is sent (18% of them in the preset). TR 37.885 Sec. 6.1.5 gives this
+traffic a 50 ms latency requirement:
+`--set technology.t2_ms=50 --set traffic.delay_budget_s=0.05` follows it
+and avoids the warning
 ([Examples](Examples#a-window-longer-than-the-generation-interval)).
 
 ## Overrides

@@ -122,7 +122,7 @@ Path-loss model and its parameters.
 
 | Parameter | Type | Default | Range | Description |
 |---|---|---|---|---|
-| `channel.path_loss.model` | one of `3gpp_highway`, `single_slope`, `winner_b1`, `constant` | 3gpp_highway |  | 3gpp_highway (TR 37.885 highway LOS), single_slope (L0 + 10 beta log10 d), winner_b1 (WINNER+ B1 LOS), constant (validation) |
+| `channel.path_loss.model` | one of `3gpp_highway`, `single_slope`, `winner_b1`, `constant` | 3gpp_highway |  | 3gpp_highway (TR 37.885 Table 6.2.1-1, highway LOS), single_slope (L0 + 10 beta log10 d), winner_b1 (WINNER+ B1 LOS), constant (validation) |
 | `channel.path_loss.carrier_ghz` | number | 5.9 | > 0 | Carrier frequency (3gpp_highway and winner_b1); 5.9 GHz is in the band n47, 5855 to 5925 MHz, of EN 303 798 clause 4.2 |
 | `channel.path_loss.l0_db` | number or null | null |  | Loss at 1 m, for 3gpp_highway (before the 20 log10 f term) and single_slope; null: the model's value, 32.4 dB for 3gpp_highway and 47.86 dB for single_slope. Not used by winner_b1 and constant |
 | `channel.path_loss.beta` | number or null | null | > 0 | Path-loss exponent, for 3gpp_highway and single_slope; null: the model's value, 2.0 for 3gpp_highway and 2.2 for single_slope. Not used by winner_b1 and constant |

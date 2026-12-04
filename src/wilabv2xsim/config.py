@@ -171,8 +171,8 @@ class TrafficCfg(_Model):
 
 class PathLossCfg(_Model):
     model: Literal["3gpp_highway", "single_slope", "winner_b1", "constant"] = Field(
-        "3gpp_highway", description="3gpp_highway (TR 37.885 highway LOS), single_slope (L0 + 10 beta log10 d), "
-        "winner_b1 (WINNER+ B1 LOS), constant (validation)")
+        "3gpp_highway", description="3gpp_highway (TR 37.885 Table 6.2.1-1, highway LOS), single_slope "
+        "(L0 + 10 beta log10 d), winner_b1 (WINNER+ B1 LOS), constant (validation)")
     carrier_ghz: float = Field(5.9, gt=0, description="Carrier frequency (3gpp_highway and winner_b1); 5.9 GHz "
                                "is in the band n47, 5855 to 5925 MHz, of EN 303 798 clause 4.2")
     l0_db: float | None = Field(None, description="Loss at 1 m, for 3gpp_highway (before the 20 log10 f term) "

@@ -40,11 +40,11 @@ are [below](#occasions-with-nothing-to-send).
 A draw of C therefore serves C packets. With periods of 100 ms or more a
 resource lasts on average 10 periods with p_keep = 0, and 50 with
 p_keep = 0.8 (the largest value of the standard and the default, from
-EN 303 798; other values outside 0, 0.2, ..., 0.8 are errors, except 1,
-which never reselects at the end of the counter and runs with the warning
-`CFG_NR_KEEP_NOT_3GPP`). Shorter periods have longer counters:
-at 50 ms the means are 20 and 100 periods, that is 1 s and 5 s, as at
-100 ms.
+EN 303 798 Table A.2.1, row 141; other values outside 0, 0.2, ..., 0.8
+are errors, except 1, which never reselects at the end of the counter and
+runs with the warning `CFG_NR_KEEP_NOT_3GPP`). Shorter periods have
+longer counters: at 50 ms the means are 20 and 100 periods, that is 1 s
+and 5 s, as at 100 ms.
 
 ## Occasions with nothing to send
 

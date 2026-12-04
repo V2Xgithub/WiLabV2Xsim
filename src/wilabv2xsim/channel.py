@@ -12,8 +12,8 @@ Path-loss models (ported from ``initiateChannelModelParameters`` of the MATLAB v
 
 * ``winner_b1``     WINNER+ B1 LOS (dual slope with breakpoint), WiLab model 0
 * ``single_slope``  L0 + 10 beta log10(d), WiLab model 1
-* ``3gpp_highway``  32.4 + 20 log10(f_GHz) + 10 beta log10(d) (TR 37.885 highway
-                    LOS, beta = 2); WiLab model 4, which always adds the blockage below
+* ``3gpp_highway``  32.4 + 20 log10(f_GHz) + 10 beta log10(d) (TR 37.885 Table 6.2.1-1,
+                    highway LOS, beta = 2); WiLab model 4, which always adds the blockage below
 * ``constant``      the same loss for every link, for validation scenarios
 
 Blockage (NLOSv), off by default, adds a fixed loss for each vehicle that

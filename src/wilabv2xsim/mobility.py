@@ -22,7 +22,7 @@ providers are built in:
 * :class:`FixedNodes`: nodes that never move (validation scenarios, RSUs);
 * :class:`Highway`: straight multi-lane highway, vehicles at constant speed,
   wrap-around at the end of the road (a ring), as the highway scenarios of
-  the MATLAB version and of 3GPP TR 37.885.
+  the MATLAB version and of 3GPP TR 37.885 (Annex A, Table A-1).
 
 A third, :class:`~wilabv2xsim.traces.TraceMobility`, replays a mobility trace
 (SUMO FCD output, or a table as the MATLAB version reads), with vehicles that

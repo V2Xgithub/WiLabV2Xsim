@@ -67,10 +67,11 @@ accepted.
 At the start of slot m − T3 the node runs the steps of
 [sensing and selection](NR-Mode-2-Sensing-and-selection) again: with the
 SCIs decoded up to the slot that has just ended, over the window from that
-slot plus T1 to the end of the packet's window. TS 38.214 would stop the
-sensing T_proc,0 + 1 slots earlier, as in a selection (see the departures
-in [sensing and selection](NR-Mode-2-Sensing-and-selection#the-steps)). If one of its resources is
-no longer among the candidates that survive (S_A):
+slot plus T1 to the end of the packet's window. TS 38.214 Sec. 8.1.4 (step 2,
+Table 8.1.4-1) would stop the sensing T_proc,0 + 1 slots earlier, as in a
+selection (see the departures in
+[sensing and selection](NR-Mode-2-Sensing-and-selection#the-steps)). If one of
+its resources is no longer among the candidates that survive (S_A):
 
 - the resources not yet announced are chosen again, at random among those of
   that same S_A. TS 38.321 requires it for the resource no longer in S_A,
@@ -98,10 +99,10 @@ It moves resources for three reasons.
   the configured threshold, over the window that is left. If the 20% rule
   had raised the threshold at the selection, the shorter window may not
   need it, and a reservation already known, with an RSRP between the two
-  thresholds, then excludes the resource. TS 38.214 prescribes this: the
-  resource is no longer in S_A. In SB-SPS with one transmission and a
-  period at least as long as the window, every resource moved is moved this
-  way.
+  thresholds, then excludes the resource. TS 38.214 Sec. 8.1.4 prescribes
+  this (step 3 starts again from the configured threshold): the resource is
+  no longer in S_A. In SB-SPS with one transmission and a period at least
+  as long as the window, every resource moved is moved this way.
 - **The node's own transmission excludes the occasion after skipped ones**,
   with `not_signalled`. The node last used its reservation in slot
   t, then skipped k occasions, so the occasion it re-evaluates is

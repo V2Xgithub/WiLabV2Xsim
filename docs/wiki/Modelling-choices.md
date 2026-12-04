@@ -38,7 +38,7 @@ They may change in a future release (the [Changelog](Changelog) will say so):
 
 - reusing an SB-SPS reservation only requires every reserved transmission to
   fit the window of the packet, a simplified form of the latency check of
-  TS 38.321;
+  TS 38.321 Sec. 5.22.1.2;
 - the 802.11p backoff is drawn for every new packet, in both versions, even
   on an idle channel, where IEEE 802.11 EDCA lets a node with no backoff
   pending transmit after AIFS alone; this adds on average CW/2 slots

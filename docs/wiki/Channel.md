@@ -13,7 +13,7 @@ With d in metres and f the carrier frequency in GHz (5.9 by default):
 
 | Model | Loss (dB) | Notes |
 |---|---|---|
-| 3GPP highway (default) | 32.4 + 20 log10 f + 20 log10 d | TR 37.885 highway, line of sight |
+| 3GPP highway (default) | 32.4 + 20 log10 f + 20 log10 d | TR 37.885 Table 6.2.1-1, highway, line of sight |
 | single slope | 47.86 + 22 log10 d | model 1 of the MATLAB version, used by its regression tests |
 | WINNER+ B1 | two slopes, 22.7 log10 d then 40 log10 d beyond a breakpoint (19.7 m with 1.5 m antennas) | line of sight |
 | constant | the same loss for every link | validation scenarios |
@@ -83,7 +83,7 @@ has about 5 vehicles in between (one every 60 m in each lane), so about
 ETSI TR 103 257-1 Sec. 5.4.2.4.1 gives one loss per blocked link, computed by
 knife-edge diffraction over the blocking vehicles or drawn as
 max{0 dB, a log-normal} with a mean of 5 or 9 dB up to about 540 m (the model
-of TR 37.885).
+of TR 37.885 Sec. 6.2.1).
 
 </details>
 
