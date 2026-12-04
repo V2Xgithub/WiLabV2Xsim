@@ -92,7 +92,7 @@ nothing to install.
 | `traces.py` | mobility traces (SUMO FCD output, tables): vehicles that enter, move and leave |
 | `traffic.py` | periodic and aperiodic generation, fixed / stepped / categorical packet sizes |
 | `channel.py` | WINNER+ B1, single slope, 3GPP highway, NLOSv blockage, correlated shadowing, Rayleigh fading |
-| `nr/phy.py` | TS 38.214 sidelink TBS, subchannels per packet, SINR threshold |
+| `nr/phy.py` | sidelink TBS (TS 38.214 Sec. 8.1.3.2), subchannels per packet, SINR threshold |
 | `nr/mode2.py` | Mode 2 sensing-based selection (TS 38.214 Sec. 8.1.4) shared by SB-SPS and SB-DS |
 | `nr/sidelink.py` | NR sidelink MAC (reselection counter and re-evaluation of TS 38.321), SCI and data reception |
 | `ieee80211p/` | 802.11p frame duration and threshold, CSMA/CA broadcast MAC |

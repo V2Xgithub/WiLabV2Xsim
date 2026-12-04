@@ -23,11 +23,12 @@ PRBs:
 | 40 MHz | 216 PRBs, 21 | 106 PRBs, 10 | 51 PRBs, 5 |
 
 A **resource** is one slot and a group of adjacent subchannels. The control
-channel (PSCCH), which carries the first-stage SCI, takes 3 symbols on
-10 PRBs of the first subchannel (12 at 10 MHz with 30 kHz;
-`technology.sl_freq_resource_pscch`), as EN 303 798 sets (rows 15 and 16).
-The rest of the resource carries the data, the second-stage SCI and the
-reference signals (DMRS).
+channel (PSCCH), which carries the first-stage SCI, takes 3 symbols on 10
+PRBs from the start of the first subchannel (12 at 10 MHz with 30 kHz;
+`technology.sl_freq_resource_pscch`): EN 303 798 sets 3 symbols, and 12
+PRBs at 10 MHz, 10 at 20 MHz (rows 15 and 16); TS 38.213 Sec. 16.4 sets the
+position. The rest of the resource carries the data, the second-stage SCI
+and the reference signals (DMRS).
 
 Inside the slot (TS 38.211 Sec. 8.3.1.5 and Table 8.4.1.1.2-1), symbol 0
 repeats symbol 1 for the automatic gain control, and the last symbol is a

@@ -51,16 +51,16 @@ accepted.
 - Every new selection whose first resource is more than T3 slots after the
   decision is re-evaluated: with SB-DS every packet, with SB-SPS the packets
   that reselect. A resource closer than that is not.
-- One check covers the blind retransmissions too, which only the SCI of the
-  first transmission announces: TS 38.321 (NOTE 1) allows checking them
-  early.
+- One check covers the blind retransmissions too, which no SCI announces
+  before the first transmission; a third is first announced by the SCI of
+  the second, and TS 38.321 (NOTE 1) allows checking it early.
 - The occasions of an SB-SPS reservation that an SCI has already announced
   are not re-evaluated: checking them is pre-emption.
 - The first occasion used after occasions with nothing to send
   ([SB-SPS](NR-Mode-2-SB-SPS#occasions-with-nothing-to-send)) was announced
   by no SCI. TS 38.321 (NOTE 6) leaves it to the UE whether to re-evaluate
-  it; `not_signalled` does, and the occasion is then always moved
-  ([below](#what-it-changes)).
+  it; `not_signalled` does, and the occasion is then moved, unless step 5a
+  undoes the half-duplex exclusion ([below](#what-it-changes)).
 
 ## How
 
@@ -121,10 +121,10 @@ It moves resources for three reasons.
   counter.
 
 Five seeds of each case, off and on (difference ± standard error over the
-seeds). The runs predate the defaults of EN 303 798 (30 November 2026): they
-used an RSRP threshold of −126 dBm, a keep probability of 0, no
-`sl_reselect_after` and 24 DMRS resource elements per PRB. The effect of the
-threshold is below, under *With a higher threshold*.
+seeds). The runs predate the switch to the defaults of EN 303 798 on 30
+November 2026: they used an RSRP threshold of −126 dBm, a keep probability
+of 0, no `sl_reselect_after` and 24 DMRS resource elements per PRB. The
+effect of the threshold is below, under *With a higher threshold*.
 
 | Case | Selections moved | PRR at 100 m | PRR at 300 m |
 |---|---|---|---|

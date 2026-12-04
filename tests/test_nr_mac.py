@@ -347,9 +347,9 @@ def test_occasions_with_nothing_to_send_are_skipped_up_to_sl_reselect_after(rese
     reservation is reused at a later occasion, on the same subchannels, and
     each skipped period counts as an unused transmission opportunity: with
     sl-ReselectAfter = N, two packets share a reservation only if fewer than N
-    periods went by unused between them (N = 1: never one). Absent, the
-    default of TS 38.331, skipped periods end nothing. The counter goes down
-    by one per packet sent, whatever the periods skipped.
+    periods went by unused between them (N = 1: never one). Absent
+    (sl-ReselectAfter is optional in TS 38.331), skipped periods end nothing.
+    The counter goes down by one per packet sent, whatever the periods skipped.
     """
     with pytest.warns(UserWarning):
         s = Simulation(_cfg(30, interval=APERIODIC, size=100, scheduling="sb_sps", rri_ms=100, t2_ms=100,

@@ -67,8 +67,8 @@ studies, run with a warning: `sl_prob_resource_keep: 1`
 | `CFG_NR_PACKET_TOO_LARGE` | error | the largest packet does not fit the whole pool at this MCS |
 | `CFG_NR_IMPLEMENTATION_LOSS_TOO_SMALL` | error | `implementation_loss` is so small that the SINR threshold 2^(η/α) − 1 cannot be computed (η/α above 1000: with the default pool, α below 0.0052 at MCS 28 and below 0.001 at MCS 7) |
 | `CFG_NR_NOT_SLOT_MULTIPLE` | warning (info for a default) | a time in ms is not a whole number of slots; the message says what the MAC uses |
-| `CFG_NR_T2_BELOW_T2MIN` | warning | T2 is below T2min = 20 ms (`sl-SelectionWindow` n20 of EN 303 798) with a delay budget of at least 20 ms |
-| `CFG_NR_T1_ABOVE_TPROC1` | warning | T1 is above T_proc,1, the largest value of TS 38.214 (WiLab allows up to T_proc,0 + T_proc,1) |
+| `CFG_NR_T2_BELOW_T2MIN` | warning | T2 is below T2min = 20 ms (`sl-SelectionWindow` n20, EN 303 798 Table A.2.1, row 47) with a delay budget of at least 20 ms |
+| `CFG_NR_T1_ABOVE_TPROC1` | warning | T1 is above T_proc,1, the largest value of TS 38.214 Sec. 8.1.4 (Table 8.1.4-2); WiLab allows up to T_proc,0 + T_proc,1 |
 | `CFG_NR_REEVAL_WINDOW_AFTER_RESOURCE` | warning | re-evaluation with T1 of T3 + 2 slots or more: the window of each check begins after the resource it checks, so every resource is moved at every check ([Re-evaluation](Re-evaluation#when)) |
 | `CFG_NR_EMPTY_WINDOW` | warning | the selection window holds no slot (always, or for some generation instants) |
 | `CFG_NR_WINDOW_SHORTER_THAN_TRANSMISSIONS` | warning | the window holds fewer slots than the transmissions of a packet |

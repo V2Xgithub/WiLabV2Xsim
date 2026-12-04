@@ -122,9 +122,10 @@ sent, and the failures are counted
 
 ## Difference from LTE-V2X
 
-LTE-V2X (TS 36.213 Sec. 14.1.1.6) excludes the resources announced by
-decoded SCIs in the same way, in its steps 5 to 7, and is left with the set
-S_A. Then it does two more things, which NR does not do.
+LTE-V2X (TS 36.213 Sec. 14.1.1.6) excludes candidates in the same way in
+its steps 5 to 7 (subframes not monitored, decoded SCIs, threshold raised
+by 3 dB) and is left with the set S_A. Then it does two more things, which
+NR does not do.
 
 **Step 8, the metric.** It measures the S-RSSI in every subframe of the
 sensing window, and gives each candidate left the metric E: the linear

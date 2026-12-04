@@ -20,7 +20,7 @@
 | LTE-V2X | the LTE sidelink for vehicles (Mode 4), from which NR Mode 2 descends; available in MATLAB 6.2, while MATLAB 7.0 stops if it is selected and the Python version does not have it yet ([LTE-V2X](LTE-V2X)) |
 | manifest | `manifest.json` in each run folder of the Python version: version, seed, configuration digest, diagnostics ([Results](Results#manifestjson)) |
 | MCP | Model Context Protocol: a standard way for AI clients to call the tools of a program; a server for WiLabV2Xsim is planned ([AI agents](AI-agents)) |
-| MCS | modulation and coding scheme, given as an index (`technology.mcs`): 0 to 28 in NR (table 1 of TS 38.214), 0 to 7 in 802.11p (BPSK 1/2 to 64QAM 3/4) |
+| MCS | modulation and coding scheme, given as an index (`technology.mcs`): 0 to 28 in NR (MCS index table 1, TS 38.214 Table 5.1.3.1-1), 0 to 7 in 802.11p (BPSK 1/2 to 64QAM 3/4) |
 | Mode 2 | NR sidelink mode in which vehicles choose their own resources, without the base station |
 | NLOSv | non-line-of-sight caused by vehicles: extra loss for each vehicle between transmitter and receiver |
 | outcome | for each packet, its intended receivers and which of them decoded it; the metrics are built from outcomes ([Metrics](Metrics)) |

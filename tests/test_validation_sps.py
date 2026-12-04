@@ -326,7 +326,8 @@ def test_reservation_lifetime_follows_the_counter_and_the_keep_rule(p_keep):
 @pytest.mark.parametrize("make", [lambda seed: sps_frozen_config(40, 1, seed=seed),
                                   lambda seed: sps_fixed_counter_config(40, 2, counter=5, cycles=6, seed=seed)])
 def test_simultaneous_selections_stay_blind_with_re_evaluation(make):
-    """Re-evaluation cannot see a selection made in the same slot (TS 38.214 Sec. 8.1.4).
+    """With one transmission per packet, re-evaluation cannot see a selection made in the same slot
+    (TS 38.214 Sec. 8.1.4).
 
     Every node selects in the same slot; the SCIs that arrive before m - T3 announce the next
     period, outside the window. So re-evaluation finds nothing to replace, and the runs behind

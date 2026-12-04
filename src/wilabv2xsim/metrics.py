@@ -5,7 +5,7 @@ were in range when the packet was first transmitted and which of them
 decoded it. From these outcomes the collector builds:
 
 * **PRR vs distance**: received / intended receivers, per distance bin
-  (3GPP TR 37.885 definition);
+  (average PRR of 3GPP TR 37.885 Sec. 6.1.6);
 * **PAoI** per link: for every ordered pair (tx, rx) within the PAoI range,
   the peak age of information t_k - g_(k-1), where t_k is the reception time
   of an update and g_(k-1) the generation time of the previous received one;

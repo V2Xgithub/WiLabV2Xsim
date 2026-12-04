@@ -3,9 +3,10 @@
 # NR sidelink Mode 2
 
 In Mode 2 every vehicle chooses its own radio resources, without the base
-station: it senses which resources the others have reserved and picks one
-that looks free (TS 38.214 Sec. 8.1.4, TS 38.321 Sec. 5.22). WiLabV2Xsim
-models the two schemes of this mode:
+station. With sensing, the scheme modelled here, it senses which
+resources the others have reserved and picks one that looks free
+(TS 38.214 Sec. 8.1.4, TS 38.321 Sec. 5.22.1.1). WiLabV2Xsim models the
+two schemes of this mode:
 
 ![SB-SPS reuses one resource every period; SB-DS picks a new one for every packet](images/nr_sps_vs_ds.png)
 

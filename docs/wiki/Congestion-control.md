@@ -16,10 +16,10 @@ it.
   share of subchannels it used or has been granted, over 1 s or 1000
   slots); NR defines them in TS 38.215 Sec. 5.1.27 and 5.1.26. For each
   [priority](Priorities) k, the CR summed over the packets of priority k or
-  lower must stay below a limit set for the measured CBR (`sl-CR-Limit`,
-  TS 38.214 Sec. 8.1.6; LTE: TS 36.213 Sec. 14.1.1.4B). How to stay below
-  it is up to the node: for example fewer retransmissions, a higher MCS or
-  dropped packets.
+  lower must not exceed a limit set for the measured CBR (`sl-CR-Limit`,
+  TS 38.214 Sec. 8.1.6; LTE: TS 36.213 Sec. 14.1.1.4B). How to meet it is up
+  to the node: for example fewer retransmissions, a higher MCS or dropped
+  packets.
 - **802.11p**: decentralized congestion control (DCC, ETSI TS 102 687)
   adapts the packet rate or the transmission parameters to the CBR.
 
